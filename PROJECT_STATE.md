@@ -31,7 +31,8 @@ A revisão por agente acontece no desenvolvimento. O fluxo repete como teste os 
 
 ## Situação
 - Pronto: Command Center, segmentação, licitações, carteiras, funil, áreas, homologação.
-- Em andamento: ver `BACKLOG.md`.
+- Publicação automática ativa. O ambiente `github-pages` do GitHub aceita a branch de homologação.
+- Próximas tarefas: ver `BACKLOG.md`.
 - Produção: sem alteração. Nenhum script deste repositório publica na VPS.
 
 ## Arquivos privados

@@ -5,7 +5,7 @@ Grafo de tarefas: só comece uma tarefa quando todas as de "Depende de" estivere
 | Id | Tarefa | Depende de | Pronto quando | Estado |
 |---|---|---|---|---|
 | H1 | Site de homologação com dados simulados | | suíte e trava passam numa cópia limpa | feito |
-| H2 | Publicação automática no GitHub Pages | H1 | URL abre com o commit atual | em andamento |
+| H2 | Publicação automática no GitHub Pages | H1 | URL abre com o commit atual | feito |
 | Q1 | Trava de qualidade na carga | | carga ruim é recusada com motivo | a fazer |
 | Q2 | Linhagem do número na tela | Q1 | cada KPI mostra fonte e data | a fazer |
 | C1 | Cliente 360 | Q1 | ficha única testada por perfil | a fazer |
