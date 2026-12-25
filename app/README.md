@@ -9,7 +9,8 @@ Todos os comandos partem da pasta principal do projeto. A versão de celular já
 1. Instalar: `pip install -r app/requirements.txt`
 2. Carregar a base: `python -m app.servidor.importar "base_mg.xlsx,base_nacional.xlsx,saida/municipios_cnpj.csv"`
    - Para o município e o dossiê completos, mantenha `saida/municipios_cnpj.csv` e `saida/enriquecimento/`.
-   - Divisão própria de cidades: `--areas areas.csv` (colunas `municipio;vendedor`, com o nome do usuário).
+   - Divisão própria de cidades: `--areas areas.csv` (colunas `municipio;vendedor`, com o nome do usuário; cadastre os vendedores antes). Cidade repetida ou vendedor desconhecido recusa a carga.
+   - Para só avaliar a planilha, sem gravar: acrescente `--conferir`. Os limites ficam em `painel/qualidade.py`.
 3. Criar usuários (a senha aparece uma única vez):
    `python -m app.servidor.usuarios diretor diretor "Nome"`
    `python -m app.servidor.usuarios gestor gestor "Nome"`

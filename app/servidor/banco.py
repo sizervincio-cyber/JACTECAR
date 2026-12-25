@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 from sqlalchemy import (Boolean, Column, DateTime, Float, ForeignKey, Integer, JSON, MetaData, String, Table, Text,
-                        create_engine, func)
+                        create_engine, func, inspect)
 
 md = MetaData()
 
@@ -45,6 +45,15 @@ cargas = Table("cargas", md,
     Column("id", Integer, primary_key=True), Column("referencia", String(10), nullable=False),
     Column("registros", Integer, nullable=False), Column("clientes", Integer, nullable=False),
     Column("quando", DateTime, nullable=False, server_default=func.now()))
+
+
+def existente():
+    """Banco já criado, só para leitura; None se ainda não houver."""
+    url = os.environ.get("DATABASE_URL", "sqlite:///saida/sistema.db")
+    if url.startswith("sqlite:///") and not Path(url.removeprefix("sqlite:///")).exists():
+        return None
+    motor = create_engine(url, future=True)
+    return motor if inspect(motor).has_table("cargas") else None
 
 
 def conectar(url=None):

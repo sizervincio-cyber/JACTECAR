@@ -135,7 +135,9 @@ def editais():
 def dados():
     """Mesmo caminho da carga real: devolve o que `importar.gravar` recebe."""
     df, cadastro, extra = base()
+    avisos = g.conferir(df, extra, conferir_cnpj=False)  # CNPJ fictício não tem dígito verificador
     d = g.montar(df, cadastro, cidades())
+    d["meta"]["qualidade"] = avisos
     tela = dict(d)
     g.completar(tela, extra)
     tela.pop("_raizes")

@@ -6,6 +6,7 @@ import argparse
 import importlib.util
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy import delete, func, insert, select, update
@@ -28,7 +29,9 @@ def ler(planilhas: str, pasta_cache: Path):
     ibge = g.carregar_json_opcional(pasta_cache / "cache_ibge_mg.json")
     df, extra = g.carregar(planilhas, cnpj)
     df["MUNICIPIO"] = df["MUNICIPIO"].map(lambda m: g.GRAFIAS.get(g.chave_mun(m), m), na_action="ignore")
+    avisos = g.conferir(df, extra)
     dados = g.montar(df, cnpj, ibge)
+    dados["meta"]["qualidade"] = avisos
     painel = dict(dados)
     g.completar(painel, extra)  # mesmas telas do painel em arquivo
     painel.pop("_raizes")
@@ -38,26 +41,53 @@ def ler(planilhas: str, pasta_cache: Path):
     return g, dados
 
 
+def inesperado(e):
+    return f"Falha inesperada na importação ({type(e).__name__}). Nada foi alterado."
+
+
 def validar(g, dados):
     erros = []
     if any(map(g.com_documento, dados["clientes"])):
         erros.append("há documento pessoal em nome de cliente")
     ruins = [s for s in dados["dims"]["seg"] if not s[:2].isdigit()]
     if ruins:
-        erros.append(f"segmento fora do padrão: {ruins[:3]}")
+        erros.append(f"{len(ruins)} faixas de peso fora do padrão")
     if dados["meta"]["refDia"] < 0 or not dados["linhas"]:
         erros.append("datas inválidas ou base vazia")
     if erros:
         raise ValueError("Carga rejeitada: " + "; ".join(erros))
 
 
-def gravar(motor, dados, forcar: bool = False) -> int:
+def comparar(motor, meta, alvos: int):
+    """Carga mais velha ou bem menor que a atual costuma ser arquivo trocado. Só lê o banco; devolve se havia carga."""
+    K = banco.cargas.c
+    with motor.connect() as c:
+        atual = c.execute(select(K.referencia, K.registros).order_by(K.id.desc()).limit(1)).first()
+        anteriores = c.scalar(select(func.count()).select_from(banco.clientes).where(banco.clientes.c.na_carga))
+    if not atual:
+        return False
+    dia = lambda t: datetime.strptime(t, "%d/%m/%Y")
+    if dia(meta["ref"]) < dia(atual.referencia):
+        raise ValueError(f"Carga rejeitada: a planilha vai até {meta['ref']} e a base atual até {atual.referencia}; confirme com --forcar")
+    if meta["total"] < atual.registros * .8:
+        raise ValueError(f"Carga rejeitada: registros caíram de {atual.registros} para {meta['total']}; confirme com --forcar")
+    if alvos < anteriores * .8:
+        raise ValueError(f"Carga rejeitada: clientes alvo caíram de {anteriores} para {alvos}; confirme com --forcar")
+    return True
+
+
+def contar_alvos(dados):
     base = regras.Base(dados)
     alvos = base.alvos()
-    with motor.connect() as c:
-        anteriores = c.scalar(select(func.count()).select_from(banco.clientes).where(banco.clientes.c.na_carga))
-    if len(alvos) < anteriores * .8 and not forcar:
-        raise ValueError(f"Carga rejeitada: clientes alvo caíram de {anteriores} para {len(alvos)}; confirme com --forcar")
+    if not alvos:
+        raise ValueError("Carga rejeitada: nenhum cliente alvo; confira tipo, nome, CNPJ e faixa de peso na planilha")
+    return base, alvos
+
+
+def gravar(motor, dados, forcar: bool = False, dividir: bool = False, areas: dict | None = None) -> int:
+    base, alvos = contar_alvos(dados)
+    if not forcar:
+        comparar(motor, dados["meta"], len(alvos))
     raizes = dados["_raizes"]
     linhas = [{
         "raiz": raizes[a["k"]], "nome": a["nome"], "cidade": a["cidade"], "na_area": a["cidade"] in dados["area"],
@@ -82,35 +112,68 @@ def gravar(motor, dados, forcar: bool = False) -> int:
                 {**dados["painel"], "raizes": raizes, "tetoPeso": base.teto}, ensure_ascii=False, separators=(",", ":"))))
         c.execute(insert(banco.cargas).values(referencia=dados["meta"]["ref"], registros=dados["meta"]["total"],
                                               clientes=len(linhas)))
+        if dividir:
+            _dividir(c, areas)  # na mesma transação: ou entra tudo, ou nada
     return len(linhas)
 
 
-def dividir_territorio(motor, areas_csv: str | None):
+def ler_areas(g, motor, arquivo: str, da_carga):
+    """Divisão de áreas conferida antes de gravar a carga: {cidade: vendedor}. da_carga: cidades da área com registro."""
+    nome, U = Path(arquivo).name, banco.usuarios
+    if not Path(arquivo).is_file():
+        raise ValueError(f"Carga rejeitada: {nome}: arquivo de áreas não encontrado")
+    t = g.qualidade.csv(arquivo).rename(columns=str.lower)
+    if not {"municipio", "vendedor"} <= set(t.columns):
+        raise ValueError(f"Carga rejeitada: {nome}: use as colunas municipio e vendedor, separadas por ponto e vírgula")
+    t = t.dropna(subset=["municipio", "vendedor"])
+    areas = {g.chave_mun(m): g.chave_mun(v) for m, v in zip(t["municipio"], t["vendedor"])}
+    if len(areas) < len(t):
+        raise ValueError(f"Carga rejeitada: {nome}: há cidade repetida; deixe uma linha por cidade")
+    da_carga = {g.chave_mun(m) for m in da_carga}
+    if not areas.keys() & da_carga:
+        raise ValueError(f"Carga rejeitada: {nome}: nenhuma cidade do arquivo está na área com registro na planilha")
+    if motor:
+        with motor.connect() as c:
+            vend = {g.chave_mun(n) for n in c.scalars(select(U.c.nome).where(U.c.papel == "vendedor", U.c.carteira == "rua", U.c.ativo))}
+        if not vend:
+            raise ValueError(f"Carga rejeitada: {nome}: cadastre os vendedores antes de informar a divisão de áreas")
+        if (q := sum(v not in vend for v in areas.values())):
+            raise ValueError(f"Carga rejeitada: {nome}: {q} cidades com vendedor que não é usuário ativo da carteira de rua")
+    if q := len(da_carga - areas.keys()):
+        print(f"Aviso: {q} cidades da área ficaram sem vendedor no arquivo {nome}.")
+    return areas
+
+
+def dividir_territorio(motor, areas: dict | None):
+    with motor.begin() as c:
+        _dividir(c, areas)
+
+
+def _dividir(c, areas: dict | None):
     """Sem arquivo de áreas, reparte as cidades da área entre os vendedores, equilibrando clientes A e A+."""
     U, T, C = banco.usuarios, banco.territorio, banco.clientes
-    with motor.begin() as c:
-        vend = c.execute(select(U.c.id, U.c.nome).where(U.c.papel == "vendedor", U.c.carteira == "rua", U.c.ativo).order_by(U.c.id)).all()
-        if not vend:
-            return
-        cidades = c.execute(select(C.c.cidade, func.count().filter(C.c.faixa.like("A%")), func.count())
-                            .where(C.c.na_area, C.c.na_carga, C.c.segmento == "rua").group_by(C.c.cidade)).all()
-        if areas_csv:
-            import pandas as pd
-            t = pd.read_csv(areas_csv, sep=";", dtype=str, encoding="utf-8-sig").rename(columns=str.lower).dropna()
-            chave = gerador().chave_mun
-            por_nome = {chave(n): i for i, n in vend}
-            mapa = {chave(m): por_nome.get(chave(v)) for m, v in zip(t["municipio"], t["vendedor"])}
-            c.execute(delete(T))
-            c.execute(insert(T), [{"cidade": x[0], "vendedor_id": mapa.get(chave(x[0]))} for x in cidades])
-            return
-        ja = set(c.scalars(select(T.c.cidade)))
-        carga = {i: 0 for i, _ in vend}
-        for cidade, fortes, total in sorted(cidades, key=lambda x: (-x[1], -x[2], x[0])):
-            if cidade in ja:
-                continue
-            quem = min(carga, key=carga.get)
-            carga[quem] += fortes * 10 + total
-            c.execute(insert(T).values(cidade=cidade, vendedor_id=quem))
+    vend = c.execute(select(U.c.id, U.c.nome).where(U.c.papel == "vendedor", U.c.carteira == "rua", U.c.ativo).order_by(U.c.id)).all()
+    if not vend:
+        return
+    cidades = c.execute(select(C.c.cidade, func.count().filter(C.c.faixa.like("A%")), func.count())
+                        .where(C.c.na_area, C.c.na_carga, C.c.segmento == "rua").group_by(C.c.cidade)).all()
+    if not cidades:
+        return
+    if areas:
+        chave = gerador().chave_mun
+        por_nome = {chave(n): i for i, n in vend}
+        mapa = {m: por_nome.get(v) for m, v in areas.items()}
+        c.execute(delete(T))
+        c.execute(insert(T), [{"cidade": x[0], "vendedor_id": mapa.get(chave(x[0]))} for x in cidades])
+        return
+    ja = set(c.scalars(select(T.c.cidade)))
+    carga = {i: 0 for i, _ in vend}
+    for cidade, fortes, total in sorted(cidades, key=lambda x: (-x[1], -x[2], x[0])):
+        if cidade in ja:
+            continue
+        quem = min(carga, key=carga.get)
+        carga[quem] += fortes * 10 + total
+        c.execute(insert(T).values(cidade=cidade, vendedor_id=quem))
 
 
 def main():
@@ -118,16 +181,30 @@ def main():
     p.add_argument("planilhas")
     p.add_argument("--areas")
     p.add_argument("--cache", default="saida/enriquecimento")
-    p.add_argument("--forcar", action="store_true")
+    p.add_argument("--forcar", action="store_true", help="aceita carga menor ou mais antiga; não ignora planilha com erro")
+    p.add_argument("--conferir", action="store_true", help="só avalia a planilha, sem gravar")
     a = p.parse_args()
-    motor = banco.conectar()
-    g, dados = ler(a.planilhas, Path(a.cache))
     try:
+        g, dados = ler(a.planilhas, Path(a.cache))
         validar(g, dados)
-        n = gravar(motor, dados, a.forcar)
+        _, alvos = contar_alvos(dados)
+        if a.conferir:
+            motor = banco.existente()
+            if a.areas:
+                ler_areas(g, motor, a.areas, dados["area"])
+            comparada = motor is not None and not a.forcar and comparar(motor, dados["meta"], len(alvos))
+            print(f"Planilha aprovada: {dados['meta']['total']} registros até {dados['meta']['ref']}. Nada foi gravado. "
+                  + ("Comparada com a carga atual." if comparada else "A comparação com a carga atual foi dispensada por --forcar."
+                     if motor is not None and a.forcar else "Ainda sem carga anterior para comparar."))
+            return
+        motor = banco.conectar()
+        areas = ler_areas(g, motor, a.areas, dados["area"]) if a.areas else None
+        n = gravar(motor, dados, a.forcar, dividir=True, areas=areas)
     except ValueError as e:
-        sys.exit(str(e))
-    dividir_territorio(motor, a.areas)
+        # só as recusas desta importação têm texto seguro para mostrar
+        sys.exit(str(e) if str(e).startswith("Carga rejeitada") else inesperado(e))
+    except Exception as e:
+        sys.exit(inesperado(e))
     print(f"Carga concluída: {n} clientes alvo, referência {dados['meta']['ref']}.")
 
 

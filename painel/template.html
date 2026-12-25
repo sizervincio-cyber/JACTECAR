@@ -1034,6 +1034,7 @@ function vGov(){
   const topo=Math.max(1,...cob.flatMap(c=>c.anos));
   return card("Módulos e o que cada um precisa",tabela("modulos",[["Módulo"],["Situação",v=>`<span class="tag ${v===pronto?"ok":""}">${v}</span>`],["De onde vêm os dados"]],mods),"Módulo sem fonte não aparece no menu: tela com número inventado atrapalha a decisão.")+vao+
   card("Qualidade da base",tabela("qualidade",[["Verificação"],["Resultado"],["Efeito no sistema"]],checks),`Referência: ${m.ref}.`)+vao+
+  card("Avisos da última carga",`<div id="avisos-carga">${!m.qualidade?'<p class="mu">Esta carga não foi avaliada. Importe a base de novo.</p>':m.qualidade.avisos.length?`<ul>${m.qualidade.avisos.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`:'<p class="mu">Nenhum aviso.</p>'}</div>`,"Planilha com erro de data, chassi, faixa, CNPJ ou município é recusada antes de entrar. Aviso não impede a carga.")+vao+
   card("Cobertura por marca e ano",`<div class="calor" id="cobertura"><table><thead><tr><th>Marca</th>${as.map(a=>`<th>${a}</th>`).join("")}<th>Total</th></tr></thead><tbody>${cob.map(c=>`<tr><td>${esc(c.nome)}</td>${c.anos.map(q=>`<td style="background:rgba(37,125,224,${(.55*q/topo).toFixed(2)})">${q?n(q):"sem registro"}</td>`).join("")}<td><b>${n(c.t)}</b></td></tr>`).join("")}</tbody></table></div>`,"Registros em Minas, sem filtros. Onde está sem registro, a marca pode ter vendido e não estar no arquivo.");
 }
 

@@ -2,6 +2,8 @@
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 25/12/2026 | Data em texto recusa a planilha | Converter pode trocar dia e mês sem ninguém notar |
+| 25/12/2026 | `--forcar` não ignora erro da planilha | Ele só aceita carga menor ou mais antiga |
 | 25/12/2026 | Homologação usa dados sintéticos, não anonimizados | Data, cidade e modelo de uma compra real permitem reconhecer o comprador |
 | 25/12/2026 | Marcas fictícias na homologação | Número inventado não pode ser atribuído a marca real numa página pública |
 | 25/12/2026 | As páginas saem do servidor real, com API trocada por mock | Homologar o mesmo código que irá para produção |

@@ -81,8 +81,10 @@ def test_recarga_preserva_historico(motor, entrar):
 
 
 def test_carga_que_encolhe_demais_e_recusada(motor):
+    d = dados_exemplo(n=1)
+    d["meta"]["total"] = 14  # mesmo número de registros: a queda é só de clientes
     with pytest.raises(ValueError, match="clientes"):
-        importar.gravar(motor, dados_exemplo(n=1))
+        importar.gravar(motor, d)
     importar.gravar(motor, dados_exemplo(n=1), forcar=True)
 
 

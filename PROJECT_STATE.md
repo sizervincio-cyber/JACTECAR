@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**Versão:** 5.1.0 | **Atualizado:** 25/12/2026 | **Homologação:** https://sizervincio-cyber.github.io/JACTECAR/
+**Versão:** 5.2.0 | **Atualizado:** 25/12/2026 | **Homologação:** https://sizervincio-cyber.github.io/JACTECAR/
 
 ## O que é
 Inteligência de mercado para caminhões, vans e utilitários JAC na concessionária Tecar: onde está a demanda, quem visitar e com qual modelo.
@@ -30,7 +30,7 @@ flowchart LR
 A revisão por agente acontece no desenvolvimento. O fluxo repete como teste os defeitos que ela já encontrou.
 
 ## Situação
-- Pronto: Command Center, segmentação, licitações, carteiras, funil, áreas, homologação.
+- Pronto: trava de qualidade na carga, Command Center, segmentação, licitações, carteiras, funil, áreas, homologação.
 - Publicação automática ativa. O ambiente `github-pages` do GitHub aceita a branch de homologação.
 - Próximas tarefas: ver `BACKLOG.md`.
 - Produção: sem alteração. Nenhum script deste repositório publica na VPS.

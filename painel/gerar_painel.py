@@ -42,9 +42,10 @@ from typing import Any
 import pandas as pd
 
 try:
-    from painel import produtos, segmentos  # dentro do sistema
+    from painel import produtos, qualidade, segmentos  # dentro do sistema
 except ImportError:
     import produtos  # rodando o arquivo direto
+    import qualidade
     import segmentos  # rodando o arquivo direto
 
 ABA = "Planilha2"
@@ -198,13 +199,39 @@ def segmento(marca: str, modelo: str, classe: str, tracao: str) -> str:
     return "10 - 23 Ton On-Road"
 
 
+OBRIG_NACIONAL = ["Data", "UF", "Marca", "Modelo", "Classificação", "Tração", "Chassi", "Preço", "Tipo", "C_CPFCNPJPROPRIETARIO", "Cliente"]
+
+
+def abrir(arq: str, ler: Any) -> Any:
+    """Abre o arquivo ou para com o motivo, sem repetir conteúdo dele na mensagem."""
+    nome = Path(arq).name
+    if not Path(arq).is_file():
+        sys.exit(f"{nome}: arquivo não encontrado. Nada foi alterado.")
+    try:
+        return ler(arq)
+    except Exception:
+        sys.exit(f"{nome}: não foi possível abrir; o arquivo está corrompido ou não é do tipo esperado. Nada foi alterado.")
+
+
 def nacional(arq: str) -> tuple[pd.DataFrame, bool]:
-    df = pd.read_excel(arq, dtype={"C_CPFCNPJPROPRIETARIO": str, "Chassi": str})
+    df = abrir(arq, lambda a: pd.read_excel(a, dtype={"C_CPFCNPJPROPRIETARIO": str, "Chassi": str}))
+    if faltam := [c for c in OBRIG_NACIONAL if c not in df.columns]:
+        sys.exit(f"{Path(arq).name}: sem a aba {ABA} da base detalhada e sem estas colunas da exportação nacional: {faltam}. Nada foi alterado.")
+    qualidade.limpar(df, [c for c in OBRIG_NACIONAL if c != "Data"])
+    df["Chassi"] = df["Chassi"].map(qualidade.chassi)
+    df["UF"] = df["UF"].map(qualidade.uf)
     cortado = bool(df["Data"].astype(str).str.contains("exceeded the allowed volume", case=False).any())
     df["Data"] = pd.to_datetime(df["Data"].where(df["Data"].map(lambda v: hasattr(v, "year"))), errors="coerce")
+    lidas = len(df)
     df = df.dropna(subset=["Data", "UF", "Marca", "Modelo"])
     df = df[~(df["Chassi"].notna() & df["Chassi"].duplicated())].reset_index(drop=True)
     df["seg"] = [segmento(*x) for x in zip(df["Marca"], df["Modelo"], df["Classificação"], df["Tração"])]
+    df.attrs["descartadas"] = lidas - len(df)
+    if not lidas or df.attrs["descartadas"] / lidas > qualidade.DESCARTE_NACIONAL:
+        sys.exit(qualidade.mensagem([f"{lidas - len(df)} de {lidas} linhas da exportação nacional seriam descartadas: "
+                                     "sem data, com data em texto, sem UF válida (como MG), marca ou modelo, ou com chassi repetido"]))
+    if not (df["UF"] == "MG").any():
+        sys.exit(qualidade.mensagem(["a exportação nacional não tem nenhuma linha com UF igual a MG"]))
     return df, cortado
 
 
@@ -228,13 +255,15 @@ def carregar(caminho: str, cnpj_cache: dict[str, Any]) -> tuple[pd.DataFrame, di
         if not arq:
             continue
         if arq.lower().endswith(".csv"):
-            t = pd.read_csv(arq, sep=";", dtype=str).dropna()
+            t = abrir(arq, qualidade.csv).dropna()
+            if faltam := [c for c in ("cnpj", "uf", "municipio") if c not in t.columns]:
+                sys.exit(f"{Path(arq).name}: faltam as colunas {faltam}; use ponto e vírgula como separador. Nada foi alterado.")
             for c, u, m in zip(t["cnpj"], t["uf"], t["municipio"]):
                 c_norm = cnpj14(c)
                 if c_norm and c_norm not in receita:
                     receita[c_norm] = (limpa(u).upper(), limpa(m).upper())
             continue
-        if ABA not in pd.ExcelFile(arq).sheet_names:
+        if ABA not in abrir(arq, lambda a: pd.ExcelFile(a).sheet_names):
             nac.append(arq)
             continue
         parte = pd.read_excel(arq, sheet_name=ABA, dtype={"CNPJ_RAZAO SOCIAL": str, "C_CPFCNPJPROPRIETARIO": str})
@@ -244,9 +273,19 @@ def carregar(caminho: str, cnpj_cache: dict[str, Any]) -> tuple[pd.DataFrame, di
         partes.append(parte)
     if not partes:
         sys.exit("Falta a base detalhada (aba Planilha2). Nada foi gerado.")
+    if len(nac) > 1:
+        sys.exit(f"Há mais de um arquivo sem a aba {ABA}: {', '.join(Path(n).name for n in nac)}. "
+                 "Só a exportação nacional pode vir sem ela. Nada foi alterado.")
     df = pd.concat(partes, ignore_index=True)
+    qualidade.limpar(df, ["CHASSI", "PREÇO", "DATA_COMPLETA", "MODELO", "MARCA_COMPLETA", "MUNICIPIO",
+                          "C_CPFCNPJPROPRIETARIO", "C_TIPOCNPJPROPRIETARIO", "C_NOMEPROPRIETARIO"])
+    df["CHASSI"] = df["CHASSI"].map(qualidade.chassi)
+    df["MUNICIPIO"] = df["MUNICIPIO"].map(lambda m: GRAFIAS.get(chave_mun(m), m), na_action="ignore")
     extra = None
     if nac:
+        # a detalhada é avaliada antes de juntar: a conversão de data abaixo esconderia texto e número de série
+        if erros := qualidade.avaliar(df)["erros"]:
+            sys.exit(qualidade.mensagem(erros))
         br, cortado = nacional(nac[0])
         df["DATA_COMPLETA"] = pd.to_datetime(df["DATA_COMPLETA"])
         conhecido_filial: dict[str, Counter] = {}
@@ -263,7 +302,8 @@ def carregar(caminho: str, cnpj_cache: dict[str, Any]) -> tuple[pd.DataFrame, di
         conhecido_raiz_top = {k: v.most_common(1)[0][0] for k, v in conhecido_raiz.items()}
 
         mg = br[(br["UF"] == "MG") & br["Data"].between(df["DATA_COMPLETA"].min(), df["DATA_COMPLETA"].max())]
-        mg = mg[~mg["Chassi"].isin(df["CHASSI"])]
+        sem_chassi = int(mg["Chassi"].isna().sum())
+        mg = mg[mg["Chassi"].notna() & ~mg["Chassi"].isin(df["CHASSI"])]
 
         def cidade(doc: Any, tipo: Any) -> str | None:
             if "FIS" in str(tipo).upper().replace("Í", "I"):
@@ -293,13 +333,33 @@ def carregar(caminho: str, cnpj_cache: dict[str, Any]) -> tuple[pd.DataFrame, di
             "C_NOMEPROPRIETARIO": mg["Cliente"],
         })
         extra = {
+            "descartadas": br.attrs.get("descartadas", 0), "semChassi": sem_chassi,
             "brasil": cubo(br), "cortado": cortado, "outras": len(novo),
             "comMun": int(sum(m is not None and m != "SEDE FORA DE MG" for m in mun)),
         }
         df = pd.concat([df, novo], ignore_index=True)
-    if df.empty or df["CHASSI"].duplicated().any():
-        sys.exit("Planilha vazia ou com chassi repetido. Nada foi gerado.")
     return df, extra
+
+
+def conferir(df: pd.DataFrame, extra: dict[str, Any] | None, **opcoes: Any) -> dict[str, Any]:
+    """Trava de qualidade: para com o motivo ou devolve os avisos, que vão para a tela Governança."""
+    r = qualidade.avaliar(df, **opcoes)
+    if r["erros"]:
+        if any("sem município" in e for e in r["erros"]):
+            r["erros"].append("para completar os municípios, informe também o CSV de municípios (municipios_cnpj.csv)")
+        sys.exit(qualidade.mensagem(r["erros"]))
+    # aprovada: preço vira número e modelo vazio ganha rótulo, para o cálculo não quebrar
+    df["PREÇO"] = pd.to_numeric(df["PREÇO"], errors="coerce")
+    df["MODELO"] = df["MODELO"].fillna("NÃO INFORMADO")
+    if extra and not extra.get("outras", 1):
+        r["avisos"].append("a exportação nacional não acrescentou nenhum registro de Minas no período da base detalhada")
+    if extra and extra.get("semChassi"):
+        r["avisos"].append(f"{extra['semChassi']} linhas de Minas na exportação nacional sem chassi: fora da base do estado")
+    if extra and extra.get("descartadas"):
+        r["avisos"].append(f"{extra['descartadas']} linhas da exportação nacional descartadas: sem data, UF, marca ou modelo, ou com chassi repetido")
+    for a in r["avisos"]:
+        print(f"Aviso de qualidade: {a}")
+    return {"avisos": r["avisos"]}
 
 
 def com_documento(nome: str) -> bool:
@@ -527,9 +587,14 @@ def main() -> None:
     cnpj_cache = carregar_json_opcional(cnpj_cache_path)
     ibge_cache = carregar_json_opcional(ibge_cache_path)
 
-    df, extra = carregar(args.planilhas, cnpj_cache)
-    df["MUNICIPIO"] = df["MUNICIPIO"].map(lambda m: GRAFIAS.get(chave_mun(m), m), na_action="ignore")
-    dados = montar(df, cnpj_cache, ibge_cache)
+    try:
+        df, extra = carregar(args.planilhas, cnpj_cache)
+        df["MUNICIPIO"] = df["MUNICIPIO"].map(lambda m: GRAFIAS.get(chave_mun(m), m), na_action="ignore")
+        avisos = conferir(df, extra)
+        dados = montar(df, cnpj_cache, ibge_cache)
+    except Exception as e:  # o texto do erro pode trazer conteúdo da planilha
+        sys.exit(qualidade.inesperado(e))
+    dados["meta"]["qualidade"] = avisos
 
     # Trava LGPD: falha imediatamente se sobrar documento pessoal em nome de cliente ou sócio
     if any(map(com_documento, dados["clientes"])):
