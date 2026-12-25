@@ -1,0 +1,9 @@
+
+#hml{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;padding:6px 16px;background:#fff4d6;color:#4a3200;border-bottom:2px solid #b97a00;font-size:13px;line-height:1.4}
+#hml p{margin:0}
+#hml a{color:#4a3200;padding:6px 2px;text-underline-offset:3px}
+#hml select{font:inherit;color:#4a3200;background:#fff;border:1px solid #b97a00;border-radius:8px;min-height:36px;padding:0 8px;width:auto}
+#hml button{font:inherit;color:inherit;background:none;border:0;min-height:36px;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:760px){#hml{font-size:12px;padding:6px 12px}#hml select,#hml button{min-height:44px}}
+@media print{#hml label,#hml button{display:none}}
+.sis-barra button{display:none}

@@ -1,0 +1,6 @@
+:root{color-scheme:light dark;font:16px/1.45 system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:Canvas;color:CanvasText}
+main{width:min(360px,92vw)}form{display:flex;flex-direction:column;gap:14px}h1{font-size:1.4rem}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+input,button{min-height:46px;border-radius:8px;border:1px solid #8884;font:inherit;padding:0 12px}
+button{background:#1d4ed8;color:#fff;font-weight:600;cursor:pointer}#erro{color:#c0392b;margin:0;min-height:1.4em}

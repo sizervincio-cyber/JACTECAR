@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Inteligência de Mercado JAC · MG</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--sf:#fff;--sf2:#eef0f3;--tx:#0f1623;--mu:#5b6678;--bd:#e4e7ec;--ac:#1d4ed8;--acs:#e8efff;--on:#fff;--s1:#257de0;--nav:#0b1220;--navt:#cbd5e1;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.04)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1220;--sf:#131c2e;--sf2:#1d2b47;--tx:#eef2f8;--mu:#a9b4c7;--bd:#2c3950;--ac:#9dbdff;--acs:#1d2b47;--on:#0b1220;--s1:#338ced;--nav:#070c17}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--sf:#131c2e;--sf2:#1d2b47;--tx:#eef2f8;--mu:#a9b4c7;--bd:#2c3950;--ac:#9dbdff;--acs:#1d2b47;--on:#0b1220;--s1:#338ced;--nav:#070c17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;min-height:44px}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1{font-size:20px;line-height:1.25;margin:0}h2{font-size:15px;margin:0 0 12px}
+.mu{color:var(--mu);font-size:12px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.lado{background:var(--nav);color:var(--navt);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:16px 10px;gap:4px;z-index:30}
+.marca{font-weight:700;color:#fff;font-size:16px;padding:4px 10px 14px}.marca small{display:block;font-weight:400;font-size:12px;color:var(--navt)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:var(--navt);width:100%}
+nav button svg{width:20px;height:20px;flex:none}
+nav button[aria-current=page]{background:#1d4ed8;color:#fff;font-weight:600}
+.lado{overflow-y:auto}nav button{min-height:38px;padding:6px 10px}
+nav .grupo-nav{justify-content:space-between;color:#94a3b8;font-size:12px;font-weight:600;min-height:30px;margin-top:8px}.grupo-nav span{font-weight:400}.grupo-nav[aria-expanded=false] span{color:#fff}
+.conteudo{padding:20px 24px;min-width:0;max-width:1680px;width:100%}
+header{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.acoes-topo{display:flex;gap:8px}
+#abrir{display:none}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:var(--sh)}
+.filtros label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px;min-width:0}
+.filtros select,.filtros input{width:100%}
+.filtros .botoes{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;grid-column:1/-1}
+.filtros:not(.tudo) .extra{display:none}
+.folha-topo,.folha-pe{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips:empty{margin:6px}
+.chips button{min-height:32px;padding:4px 10px;border-radius:999px;background:var(--acs);border-color:transparent;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;min-width:0;box-shadow:var(--sh)}
+.kpi b{display:block;font-size:28px;line-height:1.2;margin:4px 0 2px}
+.kpi>.mu{display:block}button.kpi{text-align:left;font:inherit}button.kpi:hover{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px;margin-bottom:12px}
+.barra{display:grid;grid-template-columns:minmax(90px,38%) 1fr 72px;gap:8px;align-items:center;padding:4px 0;width:100%;border:0;background:none;text-align:left;min-height:32px;border-radius:6px}
+.barra:hover{background:var(--sf2)}
+.barra span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra i{display:block;height:12px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.barra em{font-style:normal;text-align:right;color:var(--mu)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px;align-items:center}
+.ordenar{display:none}
+.tab{overflow:auto;max-height:560px;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:190px;position:sticky;left:0;background:var(--sf)}
+th{position:sticky;top:0;background:var(--sf2);font-size:12px;cursor:pointer;z-index:1}th:first-child{background:var(--sf2);z-index:2}
+tbody tr:hover td{background:var(--sf2)}
+.ver{display:none}
+.rodape{margin-top:16px}
+li{margin-bottom:6px}
+#veu{display:none}
+@media(max-width:1500px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px) and (min-width:761px){
+ .app{grid-template-columns:72px minmax(0,1fr)}.marca{font-size:13px;padding:4px 4px 12px}.marca small{display:none}
+ nav button{flex-direction:column;gap:2px;font-size:11px;text-align:center;padding:6px 2px;min-height:52px;justify-content:center;overflow-wrap:anywhere}nav .grupo-nav{min-height:0;margin:6px 0 0;padding:4px 0;font-size:11px;border-top:1px solid #2c3950;border-radius:0}.grupo-nav span{display:none}
+ .app{grid-template-columns:104px minmax(0,1fr)}}
+@media(max-width:760px){
+ body{font-size:16px}
+ .app{display:block}
+ .lado{position:fixed;inset:auto 0 0 0;height:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid #2c3950}
+ .marca{display:none}
+ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+ nav button{flex-direction:column;justify-content:center;gap:2px;font-size:11px;line-height:1.15;text-align:center;padding:4px 2px;min-height:54px}
+ .lado{overflow:visible}
+ .folha-nav{display:none;grid-column:1/-1;max-height:65vh;overflow:auto;padding:4px 4px 10px}nav.aberto .folha-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+ .folha-nav button{flex-direction:row;justify-content:flex-start;text-align:left;font-size:14px;background:#1d2b47;min-height:48px;padding:6px 10px}
+ .folha-nav .grupo-nav{grid-column:1/-1;background:none;min-height:28px;margin:4px 0 0;pointer-events:none}.folha-nav .grupo-nav span{display:none}
+ .conteudo{padding:12px 12px 92px}
+ h1{font-size:18px}
+ #abrir{display:inline-block;width:100%;background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+ .filtros{position:fixed;inset:auto 0 0 0;max-height:85vh;overflow:auto;z-index:50;border-radius:18px 18px 0 0;grid-template-columns:1fr 1fr;padding:12px 14px calc(12px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .2s}
+ body.folha .filtros{transform:none;visibility:visible}
+ body.folha #veu{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
+ .filtros:not(.tudo) .extra{display:flex}
+ #mais-filtros{display:none}
+ .folha-topo{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1}
+ .folha-pe{display:block;grid-column:1/-1;position:sticky;bottom:-12px;background:var(--sf);padding:8px 0}
+ .folha-pe button{width:100%;background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+ .filtros .botoes{grid-column:1/-1}
+ .kpis{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px 10px;padding:0 12px 4px}.kpi{flex:0 0 46%;padding:10px 12px;scroll-snap-align:start;scroll-margin-left:12px}.kpi b{font-size:22px}
+ .card{padding:12px}
+ .barra{grid-template-columns:1fr auto;gap:2px 8px;min-height:44px}
+ .barra span:first-child{grid-column:1}.barra em{grid-column:2;grid-row:1}.barra span:nth-child(2){grid-column:1/-1}
+ .ordenar{display:flex;gap:8px;align-items:center;width:100%;font-size:12px;color:var(--mu)}.ordenar select{flex:1;min-width:0}
+ .tab{overflow:visible;max-height:none;border:0}
+ table,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+ td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:right}
+ td::before{content:attr(data-l);color:var(--mu);font-size:13px;text-align:left}
+ td:first-child{position:static;min-width:0;font-weight:700;background:none;padding-bottom:6px}td:first-child::before{content:none}
+ tbody tr:hover td{background:none}
+ tr:not(.aberta) td:nth-child(n+6):not(.ver){display:none}
+ td.ver{display:block;text-align:left}td.ver::before{content:none}
+ .ver button{width:100%;min-height:40px;margin-top:4px;font-size:13px}
+ .mais-linhas{width:100%}
+}
+.catalogo .filtros,.catalogo .chips,.catalogo .kpis,.catalogo #abrir{display:none}
+.aviso{border-color:#d97706;margin:0 0 12px}
+.filtros-br{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filtros-br label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);min-width:150px;flex:1;max-width:260px}.aviso p{margin:4px 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.cats button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.busca{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu);max-width:420px;margin-bottom:12px}
+.modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start;margin-bottom:12px}
+.modelo h2{font-size:18px;margin:2px 0}
+dl{margin:8px 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--bd)}dt{color:var(--mu)}dd{margin:0;text-align:right;font-weight:600}
+summary{cursor:pointer;padding:11px 0;font-weight:600}details{border-bottom:1px solid var(--bd)}details>button{margin-bottom:10px}
+.fonte{overflow-wrap:anywhere}a{color:var(--ac)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.lado,.filtros,#abrir{display:none}.app{display:block}}
+.mapa{width:100%;height:auto;max-height:72vh;display:block}
+.mapa .mun{stroke:var(--sf);stroke-width:.6;cursor:pointer;vector-effect:non-scaling-stroke}
+.mapa .mun.area{stroke:var(--tx);stroke-width:.7}
+.mapa .mun.sel{stroke:#f59e0b;stroke-width:3}
+.n0{fill:var(--sf2);background:var(--sf2)}
+.n1{--c:22%}.n2{--c:40%}.n3{--c:60%}.n4{--c:80%}.n5{--c:100%}
+.n1,.n2,.n3,.n4,.n5{fill:color-mix(in srgb,var(--ac) var(--c),var(--sf));background:color-mix(in srgb,var(--ac) var(--c),var(--sf))}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px;color:var(--mu)}
+.leg i{display:inline-block;width:14px;height:10px;margin-right:4px;border:1px solid var(--bd)}
+.mapa-acoes{flex-wrap:wrap}.mapa-acoes label{min-width:0;max-width:100%;flex:1 1 220px}.mapa-acoes select{width:100%;min-width:0}
+.mapa text{fill:var(--tx);stroke:var(--sf);stroke-width:4px;paint-order:stroke;text-anchor:middle;font-weight:600;pointer-events:none}
+body.sem-kpi #kpis{display:none}
+details.aviso{margin-bottom:10px}details.aviso summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--mu)}
+.manchete{margin-bottom:12px;border-left:6px solid var(--ac)}.manchete h2{font-size:clamp(20px,3vw,30px);line-height:1.2}
+.grid.mesa{align-items:start}
+.lista{list-style:none;margin:0;padding:0}
+.visita{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;margin-bottom:6px;min-height:56px;padding:8px 10px}
+.visita span{grid-column:1;font-size:12px;color:var(--mu)}.visita em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:700;color:var(--ac)}
+.clusters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.clusters div{border:1px solid var(--bd);border-radius:10px;padding:10px}.clusters b,.clusters span{display:block}.clusters span{font-size:12px;color:var(--mu);margin-bottom:6px}.clusters button{margin:0 4px 4px 0}
+button.link{border:0;background:none;padding:0;color:var(--ac);text-align:left;text-decoration:underline;font:inherit}
+#dossie{margin:0 0 0 auto;height:100%;max-height:100%;width:min(560px,100%);max-width:100%;border:0;padding:16px;background:var(--sf);color:var(--tx);overflow-y:auto}
+#dossie::backdrop{background:rgba(0,0,0,.45)}
+#dossie h3{margin:18px 0 6px;font-size:14px}
+.dcab{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tag{display:inline-block;background:var(--acs);border-radius:6px;padding:2px 8px;font-size:12px}
+#dossie dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}#dossie dt{color:var(--mu)}#dossie dd{margin:0;overflow-wrap:anywhere}
+#dossie .tab{overflow-x:auto}#dossie table{width:100%;font-size:13px}#dossie th,#dossie td{text-align:left;padding:6px;border-bottom:1px solid var(--bd)}
+#dossie textarea{width:100%;font:inherit;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px}
+.tco{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.tco label{font-size:12px;color:var(--mu)}.tco input{width:100%}
+.alerta{font-size:13px}
+#dossie table{display:table}#dossie thead{display:table-header-group}#dossie tbody{display:table-row-group}#dossie tr{display:table-row;border:0;padding:0;margin:0}#dossie td,#dossie th{display:table-cell;text-align:left!important}#dossie td::before{content:none!important}
+@media(max-width:500px){#dossie table{font-size:12px}#dossie th,#dossie td{padding:5px 3px;overflow-wrap:anywhere}}
+.objeto{display:inline-block;width:100%;min-width:min(44ch,100%);max-width:52ch;white-space:normal;text-align:left;overflow-wrap:break-word;font-size:13px}
+@media(min-width:761px){th:first-child:has(+th+th+th+th+th),td:first-child:has(~td .objeto){min-width:0;white-space:nowrap}}
+@media(max-width:760px){.objeto{width:auto;min-width:0;flex:1;text-align:right;overflow-wrap:anywhere}}
+.calor{overflow-x:auto;max-width:100%}.calor table{width:100%;border-collapse:collapse;font-size:12px}.calor th,.calor td{padding:6px;text-align:right;white-space:nowrap}
+.calor th:first-child,.calor td:first-child{text-align:left;position:sticky;left:0;background:var(--sf)}
+@media(max-width:760px){.calor table{display:table;width:max-content}.calor thead{display:table-header-group;position:static;width:auto;height:auto;clip:auto;overflow:visible}
+.calor tbody{display:table-row-group}.calor tr{display:table-row;border:0;padding:0;margin:0;background:none}.calor th,.calor table tbody tr td:nth-child(n):not(.ver){display:table-cell;width:auto}.calor td::before{content:none}}
+.ct{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:12px;margin-bottom:12px;align-items:start}.ct-b,.ct-a{min-width:0}.ct-a{display:grid;gap:12px}
+@media(max-width:1100px){.ct{grid-template-columns:minmax(0,1fr)}}
+.alerta-ct{padding:10px 0;border-bottom:1px solid var(--bd);margin:0}.alerta-ct:last-child{border:0}.alerta-ct b{display:block;margin-top:4px}.alerta-ct p{margin:2px 0 0;font-size:13px;color:var(--mu)}.alerta-ct .link{min-height:32px}
+.p0{fill:var(--s1);background:var(--s1)}.p1{fill:#0f766e;background:#0f766e}.p2{fill:#c2710c;background:#c2710c}.p3{fill:#94a3b8;background:#94a3b8}
+.serie{width:100%;height:auto;display:block}.serie line{stroke:var(--bd)}.serie text{fill:var(--mu);font-size:12px}.serie g:hover rect{opacity:.8}
+.pontos circle{fill:var(--s1);fill-opacity:.55;stroke:var(--sf);cursor:pointer}.pontos circle:hover{fill-opacity:1}
+.simul fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}.simul legend{font-weight:600;padding:0 0 8px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}.campos label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:12px;color:var(--mu);min-width:0}.campos input,.campos select{width:100%;min-width:0}
+.lado-a-lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:14px}
+.placar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:12px}.placar div{border:1px solid var(--bd);border-radius:10px;padding:12px}.placar b{display:block;font-size:26px}
+.fio{display:inline-block;height:8px;border-radius:2px;margin-right:8px}.s0{background:var(--s1)}.s1{background:#94a3b8}h2.sub{margin-top:16px}
+.alerta{border-left:3px solid #d97706;padding:4px 10px;margin:8px 0}.tag.ok{background:#dcfce7;color:#14532d}
+#briefing{max-width:820px}#briefing h2{font-size:24px}#briefing h3{font-size:15px;margin:18px 0 4px}#briefing ul{margin:0;padding-left:18px}#briefing .link{min-height:28px;padding:0}#briefing+div+.acoes{justify-content:flex-start}
+#origem{border:0;border-radius:14px;padding:18px;width:min(560px,calc(100% - 24px));background:var(--sf);color:var(--tx)}#origem::backdrop{background:rgba(0,0,0,.45)}#origem dt{margin-top:10px;font-size:12px}#origem dd{text-align:left;font-weight:400}
+@media print{:root{color-scheme:light!important;--bg:#fff!important;--sf:#fff!important;--sf2:#eef0f3!important;--tx:#0f1623!important;--mu:#475467!important;--bd:#d0d5dd!important;--ac:#1d4ed8!important;--s1:#257de0!important}nav,.lado{display:none!important}.app{display:block!important}header,.chips,.acoes,.rodape,#kpis,details.aviso,.sis-barra{display:none!important}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.conteudo{padding:0}}
+#titulo:focus{outline:0}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="lado">
+  <div class="marca">JAC Market Intelligence<small>Command Center · Tecar</small></div>
+  <nav id="abas" aria-label="Seções"></nav>
+</aside>
+<div class="conteudo">
+<header>
+  <div><div class="mu" id="trilha"></div><h1 id="titulo" tabindex="-1">Control Tower</h1><div class="mu" id="marcas"></div><div class="mu" id="periodo"></div></div>
+  <div class="acoes-topo"><button id="tema" type="button" aria-label="Alternar tema claro e escuro">◐</button></div>
+</header>
+<button id="abrir" type="button" aria-controls="filtros">Filtros</button>
+<div id="veu"></div>
+<div class="filtros" id="filtros" role="group" aria-label="Filtros"></div>
+<div class="chips" id="chips"></div>
+<div class="kpis" id="kpis"></div>
+<main id="corpo" aria-live="polite"></main>
+<p class="mu rodape">Uso interno e confidencial. Os números valem para as marcas presentes nas bases carregadas.</p>
+</div>
+</div>
+<script>
+"use strict";
+const D=/*DADOS*/null;
+if(!D){ // molde aberto direto: explica em vez de mostrar a tela em branco
+  document.getElementById("corpo").innerHTML='<section class="card"><h2>Este arquivo é o molde, sem dados</h2><p>Para ver o sistema, abra <b>inteligencia_jac.html</b> com dois cliques, ou rode <b>INICIAR.bat</b> da pasta extraída de <b>teste_jac.zip</b>.</p></section>';
+  throw new Error("painel sem dados");
+}
+const INFO=/*INFOJAC*/null;
+const LIC=/*LICIT*/null;
+// colunas da linha
+const DIA=0,ANO=1,MES=2,CONC=3,CANAL=4,TIPO=5,MUN=6,MOD=7,SEG=8,TRA=9,CLI=10,PRECO=11,MARCA=12;
+const TELAS_EXTRA=[]; // o sistema (app/) acrescenta telas aqui
+const ABAS=["Mesa de Ataque","Alvos de conquista","Praças","InfoJAC","Oportunidade JAC","Share por segmento","Concorrência","Produtos concorrentes","Método e premissas","Visão Brasil","Evolução e compradores","Control Tower","Inteligência Geo","Simulador TCO","Teste em campo","Briefing","Governança","Segmentação"];
+const F={ativ:"",periodo:"",escopo:D.area.some(Boolean)?"area":"",marca:"",vend:"",ano:"",jac:"",ader:"",conc:"",canal:"",seg:"",mun:"",tipo:"",loc:""};
+let linha="ambas", meta=1.5;
+const GESTAO=window.USUARIO?.papel!=="vendedor";
+let aba=0, ordem={}, busca="";
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=v=>v==null?"não informado":v.toLocaleString("pt-BR",{maximumFractionDigits:0});
+const pct=(a,b)=>b?(100*a/b).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"não informado";
+const mi=v=>"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi";
+const soma=(rs,i)=>rs.reduce((s,r)=>s+(r[i]||0),0);
+const grupo=(rs,i)=>{const m=new Map();for(const r of rs){const k=r[i];(m.get(k)||m.set(k,[]).get(k)).push(r)}return m};
+const iLoc=D.dims.tipo.indexOf("LOCADORA");
+
+// Catálogo JAC. Fonte: imprensa especializada (2025/2026). CONFIRMAR com ficha técnica oficial.
+// segmento por peso (2 primeiros dígitos) -> [modelo JAC, tração do modelo, aderência]
+const CATALOGO={
+ diesel:{"05":["N 9.170","4x2","Direta"],"06":["N 9.170","4x2","Aproximada"],"07":["N 13.210","4x2","Direta"],
+         "08":["N 13.210","4x2","Aproximada"],"09":["A 18.290","4x2","Direta"],"10":["A 25.290","6x2","Direta"]},
+ eletrico:{"05":["E-JT 9.5","4x2","Direta"],"06":["E-JT 9.5","4x2","Aproximada"],"07":["E-JT 12.5","4x2","Direta"],
+           "09":["E-JT 18","4x2","Aproximada"],
+           "01":["E-JV (van)","4x2","Aproximada"],"02":["E-JT 3.5","4x2","Aproximada"]}};
+// nas faixas com diesel, o diesel dimensiona o alvo e o elétrico só sinaliza; vans e leves (01, 02) só têm elétrico
+CATALOGO.ambas={"01":CATALOGO.eletrico["01"],"02":CATALOGO.eletrico["02"],...CATALOGO.diesel};
+const MODELOS=()=>[...new Set(Object.values(CATALOGO[linha]).map(x=>x[0]))];
+const ADER=["Direta","Aproximada","Sem oferta"];
+const AMBULANCIA=/AMB(\d|\b)|AMBUL/i;
+function oferta(r,l=linha){
+  if(ehJac(r))return [null,"Já é JAC"];
+  const c=CATALOGO[l][D.dims.seg[r[SEG]].slice(0,2)];
+  if(!c)return [null,"Sem oferta"];
+  if(D.dims.seg[r[SEG]].startsWith("01")&&AMBULANCIA.test(D.dims.modelo[r[MOD]]))return [null,"Sem oferta"];
+  const t=D.dims.tracao[r[TRA]];
+  if(t===c[1])return [c[0],c[2]];
+  // eixo a mais ou a menos: só vale como aproximação quando o JAC é 4x2 e o concorrente é 6x2 leve/médio
+  if(c[1]==="4x2"&&t==="6x2"&&["07","08"].includes(D.dims.seg[r[SEG]].slice(0,2)))return [c[0],"Aproximada"];
+  return [null,"Sem oferta"];
+}
+const alvo_=r=>oferta(r)[0]!==null;
+const ehJac=r=>/^JAC\b/.test(D.dims.marca[r[MARCA]]);
+const iSemConc=D.dims.conc.indexOf("Não informado");
+const rotMarcas=()=>D.dims.marca.filter(m=>!/^JAC\b/.test(m)).join(", ");
+// "nenhum" engana quando o filtro é diesel e a JAC disputa a faixa com elétrico
+const soEletrico=v=>{const m=[...new Set(v.map(r=>oferta(r,"eletrico")[0]).filter(Boolean))];return m.length?"só elétrico: "+m.join(", "):"nenhum"};
+const eletrico_=r=>r[CLI]>=0&&D.urbano[r[CLI]]===1&&oferta(r,"eletrico")[0]!==null;
+
+const PERIODOS=[["ltm","Últimos 12 meses"],["ytd","Acumulado do ano"],["mtd","Mês de referência"],
+  ...[1,2,3,4].map(t=>["t"+t,t+"º trimestre"]),..."jan fev mar abr mai jun jul ago set out nov dez".split(" ").map((m,i)=>["m"+(i+1),m])];
+function noPeriodo(r){
+  const p=F.periodo;
+  if(!p)return true;
+  if(p==="ltm")return r[DIA]>D.meta.refDia-365;
+  if(p==="ytd"||p==="mtd")return r[ANO]===+(F.ano||D.meta.refAno)&&noTrecho(r)&&(p==="ytd"||r[MES]===D.meta.refMD[0]);
+  return p[0]==="t"?Math.ceil(r[MES]/3)===+p.slice(1):r[MES]===+p.slice(1);
+}
+// segmento do cliente pela atividade econômica; o sistema pode trazer a correção manual
+const segCli=k=>D.clientesInfo?.[k]?.ativ||"Sem cadastro";
+function filtrar(semAno){
+  return D.linhas.filter(r=>(semAno||noPeriodo(r))&&
+    (F.escopo!=="area"||D.area[r[MUN]])&&(F.marca===""||r[MARCA]==F.marca)&&(F.vend===""||!D.vend||D.munVend[r[MUN]]==F.vend)&&(!F.jac||oferta(r)[0]===F.jac)&&(!F.ader||oferta(r)[1]===F.ader)&&(semAno||!F.ano||r[ANO]==F.ano)&&(F.conc===""||r[CONC]==F.conc)&&(F.canal===""||r[CANAL]==F.canal)&&
+    (F.ativ===""||(r[CLI]>=0&&segCli(r[CLI])===F.ativ))&&(F.seg===""||r[SEG]==F.seg)&&(F.mun===""||r[MUN]==F.mun)&&(F.tipo===""||r[TIPO]==F.tipo)&&(!F.loc||r[TIPO]!==iLoc));
+}
+// Comparação justa: mesmo trecho (até o dia/mês de referência) do ano alvo e do anterior
+const noTrecho=r=>r[MES]<D.meta.refMD[0]||(r[MES]===D.meta.refMD[0]&&diaDoMes(r[DIA])<=D.meta.refMD[1]);
+const diaDoMes=d=>new Date(Date.UTC(2022,0,1+d)).getUTCDate();
+
+function barras(pares,filtro,max=12){
+  const top=Math.max(1,...pares.map(p=>p[1]));
+  return pares.slice(0,max).map(([k,v,rot,id])=>`<button type="button" class="barra" ${filtro?`data-f="${filtro}" data-v="${id}"`:""} title="${esc(k)}: ${n(v)} ${rot||"unidades"}"><span>${esc(k)}</span><span><i style="width:${100*v/top}%"></i></span><em>${n(v)}</em></button>`).join("")||'<p class="mu">Sem registros para este filtro.</p>';
+}
+const ranking=(rs,i,dim)=>[...grupo(rs,i)].map(([k,v])=>[D.dims[dim][k],v.length,"unidades",k]).sort((a,b)=>b[1]-a[1]);
+const card=(t,h,nota)=>`<section class="card"><h2>${t}</h2>${h}${nota?`<p class="mu">${nota}</p>`:""}</section>`;
+
+const tabelas={};
+const celular=()=>matchMedia("(max-width:760px)").matches;
+let visiveis={};
+function tabela(id,cab,linhas,limite=200){
+  const o=ordem[id];
+  if(o)linhas.sort((a,b)=>(typeof a[o[0]]==="string"?a[o[0]].localeCompare(b[o[0]]):(a[o[0]]??-1)-(b[o[0]]??-1))*o[1]);
+  tabelas[id]={cab,linhas};
+  const lim=celular()?Math.min(limite,visiveis[id]||10):limite;
+  const sobra=linhas.length-lim;
+  return `<div class="acoes"><span class="mu">${n(linhas.length)} linhas${sobra>0?`, exibindo ${n(lim)}. O CSV leva todas.`:""}</span><button type="button" data-csv="${id}">Exportar CSV</button>
+  <label class="ordenar">Ordenar<select data-ord="${id}"><option value="">padrão</option>${cab.map((c,i)=>`<option value="${i}" ${o&&o[0]===i?"selected":""}>${esc(c[0])}</option>`).join("")}</select></label></div>
+  <div class="tab"><table><thead><tr>${cab.map((c,i)=>`<th scope="col" tabindex="0" aria-sort="${o&&o[0]===i?(o[1]>0?"ascending":"descending"):"none"}" data-t="${id}" data-c="${i}">${esc(c[0])}${o&&o[0]===i?(o[1]>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead>
+  <tbody>${linhas.slice(0,lim).map(l=>`<tr>${cab.map((c,i)=>`<td data-l="${esc(c[0])}">${c[1]?c[1](l[i],l):esc(l[i])}</td>`).join("")}${cab.length>5?'<td class="ver"><button type="button" data-ver aria-expanded="false">Ver mais</button></td>':""}</tr>`).join("")}</tbody></table></div>
+  ${celular()&&sobra>0&&lim<limite?`<button type="button" class="mais-linhas" data-mais="${id}">Mostrar mais 10</button>`:""}`;
+}
+
+function kpis(rs){
+  const alv=rs.filter(alvo_), base=filtrar(true).filter(alvo_);
+  const ult12=base.filter(r=>r[DIA]>D.meta.refDia-365).length;
+  const ano=D.meta.refAno, a=base.filter(r=>r[ANO]===ano&&noTrecho(r)).length, b=base.filter(r=>r[ANO]===ano-1&&noTrecho(r)).length;
+  const k=[["Endereçável pela JAC",n(alv.length),pct(alv.length,rs.length)+" das unidades do filtro"],
+    ["Últimos 12 meses",n(ult12),"unidades endereçáveis"],
+    [`${ano} x ${ano-1}`,D.meta.cortado?"não comparável":b?(a>=b?"+":"")+(100*(a/b-1)).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"sem base",D.meta.cortado?"base cortada na exportação":`${n(a)} x ${n(b)}, mesmo período`],
+    ["Clientes PJ alvo",n(new Set(alv.filter(r=>r[CLI]>=0).map(r=>r[CLI])).size),"compraram o que a JAC pode substituir"],
+    ["Avaliar elétrico",n(new Set(alv.filter(eletrico_).map(r=>r[CLI])).size),n(alv.filter(eletrico_).length)+" unidades, perfil urbano"],
+    [`Cenário ${meta.toLocaleString("pt-BR")}%`,n(Math.round(deRua(base.filter(r=>r[DIA]>D.meta.refDia-365)).length*meta/100)),"unidades JAC por ano no mercado de rua"]];
+  if(window.USUARIO?.papel==="vendedor")for(const i of [3,4])k[i][2]+=" (da sua carteira)";
+  $("#kpis").innerHTML=k.map(([t,v,s],i)=>`<button type="button" class="card kpi" data-kpi="${i}" title="Ver de onde vem este número"><span class="mu">${t}</span><b>${v}</b><span class="mu">${s}</span></button>`).join("");
+}
+const GRANDE_CONTA=10;
+const LOCADORA_NOME=/\bLOCA(CAO|ÇÃO|DORA)/i, ORGAO_NOME=/^(MINISTERIO|MUNICIPIO|PREFEITURA|ESTADO|SECRETARIA|FUNDO)\b|\bCONS[OÓ]RCIO\b.*\bINTERMUNICIPAL\b/i;
+// no sistema, cliente alheio chega só com o código do público
+const ANONIMO={"-2":"rua","-3":"corporativo","-4":"licitacao","-5":"fora"};
+let _publico=null;
+function publicoClientes(){
+  if(_publico)return _publico; _publico=new Map();
+  for(const [k,v] of grupo(D.linhas.filter(r=>r[CLI]>=0),CLI)){
+    const i=infoCli(k), t=D.dims.tipo[v.slice().sort((a,b)=>a[DIA]-b[DIA]).pop()[TIPO]], q=v.filter(r=>oferta(r,"ambas")[0]).length;
+    const nome=D.clientes[k];
+    _publico.set(k,naoAlvo(t,k)?"fora":t==="GOVERNO"||i?.ehPublico||i?.vertical==="Setor Público"||ORGAO_NOME.test(nome)?"licitacao":
+      t==="LOCADORA"||i?.vertical==="Locação de Veículos"||q>=GRANDE_CONTA||LOCADORA_NOME.test(nome)?"corporativo":"rua");
+  }
+  return _publico;
+}
+function publico(r){
+  if(r[CLI]>=0)return publicoClientes().get(r[CLI]);
+  if(ANONIMO[r[CLI]])return ANONIMO[r[CLI]];
+  const t=D.dims.tipo[r[TIPO]];
+  return NAO_ALVO.includes(t)?"fora":t==="GOVERNO"?"licitacao":t==="LOCADORA"?"corporativo":"rua";
+}
+const deRua=rs=>rs.filter(r=>publico(r)==="rua");
+const ultimos12=()=>filtrar(true).filter(r=>r[DIA]>D.meta.refDia-365);
+// quem só aparece nos 12 meses continua na tabela, mesmo que o ano ou o período o escondam
+const comUltimos12=(g,u)=>new Map([...g.keys(),...u.keys()].map(k=>[k,g.get(k)||[]]));
+const porModelo=rs=>MODELOS().map(m=>[m,rs.filter(r=>oferta(r)[0]===m).length,"unidades",m]).sort((a,b)=>b[1]-a[1]);
+
+function vOport(rs){
+  const alv=rs.filter(alvo_);
+  const duo=[...grupo(rs.filter(r=>oferta(r,"diesel")[0]||oferta(r,"eletrico")[0]),SEG)].map(([k,v])=>{
+    const m=l=>[...new Set(v.map(r=>oferta(r,l)[0]).filter(Boolean))].join(", ")||"nenhum";
+    return [D.dims.seg[k],m("diesel"),v.filter(r=>oferta(r,"diesel")[0]).length,m("eletrico"),v.filter(r=>oferta(r,"eletrico")[0]).length,v.filter(eletrico_).length];
+  }).sort((a,b)=>a[0].localeCompare(b[0]));
+  const anos=[...new Set(D.linhas.map(r=>r[ANO]))].sort();
+  const cob=[...grupo(rs,SEG)].map(([k,v])=>{
+    const q=a=>v.filter(r=>oferta(r)[1]===a).length, m=MODELOS().filter(m=>v.some(r=>oferta(r)[0]===m));
+    return [D.dims.seg[k],v.length,m.join(", ")||soEletrico(v),q("Direta"),q("Aproximada"),q("Sem oferta")];
+  }).sort((a,b)=>a[0].localeCompare(b[0]));
+  const tend=MODELOS().map(m=>[m,...anos.map(a=>alv.filter(r=>r[ANO]===a&&oferta(r)[0]===m).length),
+    ultimos12().filter(r=>oferta(r)[0]===m).length]).map(l=>[...l,Math.round(deRua(ultimos12()).filter(r=>oferta(r)[0]===l[0]).length*meta/100)]);
+  const marcas=[...comUltimos12(grupo(rs,MARCA),grupo(ultimos12().filter(alvo_),MARCA))].map(([k,v])=>{const al=v.filter(alvo_), comp=v.filter(r=>ehJac(r)||alvo_(r));
+    return [D.dims.marca[k],v.length,al.length,ultimos12().filter(r=>r[MARCA]===k&&alvo_(r)).length,comp.length];}).sort((a,b)=>b[2]-a[2]||b[1]-a[1]);
+  const compTotal=rs.filter(r=>ehJac(r)||alvo_(r)).length, variasMarcas=D.dims.marca.length>1;
+  const quadro=card("Mercado comparável por marca",tabela("marcas",[["Marca"],["Unidades",n],["Comparáveis à linha JAC",n],["Comparáveis 12 meses",n],["% do comparável",v=>v==null?"não informado":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"]],
+    marcas.map(l=>[l[0],l[1],l[2],l[3],variasMarcas&&compTotal&&!parcial()&&!D.meta.cortado?100*(/^JAC\b/.test(l[0])?l[4]:l[2])/compTotal:null])),
+    variasMarcas?(D.meta.cortado?"Sem percentual: com a base cortada ele distorce a comparação entre marcas.":"Participação calculada sobre as marcas presentes na base."):`Atenção: a base carregada só tem ${esc(D.dims.marca[0])}. Faltam as demais marcas para medir o mercado comparável.`)+'<div style="height:12px"></div>';
+  return quadro+`<div class="grid">${card("Demanda endereçável por modelo JAC",barras(porModelo(alv),"jac"),"Unidades de concorrentes que o modelo poderia disputar. Clique para filtrar.")}
+  ${card("Aderência da linha JAC ao que os concorrentes venderam",barras(ADER.map(a=>[a,rs.filter(r=>oferta(r)[1]===a).length,"unidades",a]),"ader"),"Sem oferta: fora de estrada 6x4, 8x2/8x4, cavalo mecânico e faixas sem modelo.")}</div>
+  ${card("Tendência por modelo JAC",tabela("tend",[["Modelo JAC"],...anos.map(a=>[a===D.meta.refAno?a+" (parcial)":a,n]),["Últimos 12 meses",n],[`Cenário ${meta}% na rua`,n]],tend))}
+  <div style="height:12px"></div>
+  ${card("Diesel e elétrico por segmento",tabela("duo",[["Segmento"],["JAC diesel"],["Unid. diesel",n],["JAC elétrico"],["Unid. com elétrico",n],["Com perfil urbano",n]],duo),"Perfil urbano vem da atividade econômica do cliente. Rota, autonomia e recarga precisam ser confirmadas na visita.")}
+  <div style="height:12px"></div>
+  ${card("Cobertura por segmento",tabela("cob",[["Segmento"],["Unidades",n],["JAC que disputa"],["Direta",n],["Aproximada",n],["Sem oferta",n]],cob))}`;
+}
+
+// Prioridade de conquista 0 a 100
+const NAO_ALVO=["CONCESSIONÁRIA","MONTADORA","BANCO","BANCO MONTADORA","CONSÓRCIO"];
+// consórcio público compra por edital; só o financeiro fica fora
+const naoAlvo=(t,k)=>NAO_ALVO.includes(t)&&!(t==="CONSÓRCIO"&&(infoCli(k)?.ehPublico||ORGAO_NOME.test(D.clientes[k])));
+const PESOS={vol:40,ciclo:30,ader:20,rec:10};
+const VCICLO={"Atrasado":1,"Janela aberta":.85,"Adormecido":.4,"Lote único":.6,"No ritmo":.45,"Cliente novo":.3,"Histórico curto":.25};
+const mensal=r=>D.dims.canal[r[CANAL]]==="NÃO INFORMADO"&&diaDoMes(r[DIA])===1;
+const fimDoMes=r=>(Date.UTC(r[ANO],r[MES],0)-Date.UTC(2022,0,1))/864e5;
+const mediana=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function perfil(v){
+  const c=v.slice().sort((a,b)=>a[DIA]-b[DIA]), ev=[];let ant=-999;
+  let antes=null;
+  for(const r of c){
+    const novo=!antes||(mensal(r)||mensal(antes)?r[ANO]!==antes[ANO]||r[MES]!==antes[MES]:r[DIA]-ant>30);
+    if(novo)ev.push({dia:r[DIA],q:0});ev[ev.length-1].q++;ant=r[DIA];antes=r}
+  const ref=D.meta.refDia, ult_=c[c.length-1], sem=ref-(mensal(ult_)?Math.min(ref,fimDoMes(ult_)):ult_[DIA]);
+  let ciclo;
+  if(ref-c[0][DIA]<365)ciclo="Cliente novo";
+  else if(ev.length<3)ciclo=ev.length===1&&ev[0].q>=5?"Lote único":"Histórico curto";
+  else{const q=sem/mediana(ev.slice(1).map((e,i)=>e.dia-ev[i].dia));ciclo=q>=3?"Adormecido":q>=1.5?"Atrasado":q>=.8?"Janela aberta":"No ritmo"}
+  return {c,ev:ev.length,sem,ciclo};
+}
+const maisComum=a=>{const m=new Map();for(const x of a)m.set(x,(m.get(x)||0)+1);return [...m].sort((x,y)=>y[1]-x[1])[0]?.[0]};
+function listaAlvos(rs,nome=""){
+  // o vendedor é aplicado pela cidade principal do cliente, não por unidade
+  if(F.vend!==""&&D.vend){const v=F.vend;F.vend="";rs=filtrar();F.vend=v}
+  // O ciclo usa todo o histórico do cliente; o filtro escolhe quem aparece
+  const todos=grupo(D.linhas.filter(r=>r[CLI]>=0),CLI), vis=new Set(rs.filter(r=>r[CLI]>=0&&alvo_(r)).map(r=>r[CLI]));
+  const base=[...todos].map(([k,v])=>[k,perfil(v),v.filter(alvo_)]).filter(x=>x[2].length&&!inativa(x[0])&&!naoAlvo(D.dims.tipo[x[1].c[x[1].c.length-1][TIPO]],x[0]));
+  // volume com decaimento: compra de hoje vale 1, de 12 meses atrás 0,5, de 24 meses 0,25
+  const peso=al=>al.reduce((t,r)=>t+Math.pow(.5,(D.meta.refDia-r[DIA])/365),0);
+  // teto no percentil 99: uma única frota gigante não pode achatar a nota das demais
+  const pesos_=base.map(x=>peso(x[2])).sort((a,b)=>a-b), // no sistema o teto vem do servidor, para a nota do vendedor ser a mesma da gestão
+    maxPeso=(linha==="ambas"&&D.tetoPeso)||Math.max(1,pesos_[Math.floor(.99*(pesos_.length-1))]||1);
+  const linhas=base.filter(([k])=>vis.has(k)&&D.clientes[k].toLowerCase().includes(nome.toLowerCase())).map(([k,p,al])=>{
+    // sem registro recente numa base parcial não prova atraso: vale menos e é rotulado
+    const incerto=D.meta.cortado&&(p.ciclo==="Atrasado"||p.ciclo==="Adormecido");
+    const bruto=PESOS.vol*Math.min(1,Math.log(1+peso(al))/Math.log(1+maxPeso))+PESOS.ciclo*VCICLO[p.ciclo]*(incerto?.7:1)+PESOS.ader*al.length/p.c.length+PESOS.rec*Math.min(1,p.ev/6);
+    const s=Math.round(bruto*10)/10;
+    const faixa=s>=80?"A+":s>=65?"A":s>=45?"B":"C";
+    const velhas=al.filter(r=>r[DIA]<=D.meta.refDia-1095).length;
+    const ult=p.c[p.c.length-1];
+    const acao=faixa[0]!=="A"?"Nutrir":p.ciclo==="Janela aberta"||(p.ciclo==="Atrasado"&&!incerto)?"Visitar agora":velhas?"Propor renovação":"Visitar";
+    return [D.clientes[k],s,faixa,acao,maisComum(al.map(r=>oferta(r)[0])),al.length,al.filter(eletrico_).length,maisComum(al.filter(eletrico_).map(r=>oferta(r,"eletrico")[0]))||"não indicado",velhas,incerto?"Sem registro recente":p.ciclo,p.sem,D.dims.mun[maisComum(p.c.map(r=>r[MUN]))],D.dims.marca[ult[MARCA]],D.dims.conc[ult[CONC]],D.dims.tipo[ult[TIPO]],k,sinais(p).join(" · ")];
+  }).filter(l=>(linha!=="eletrico"||l[6]>0)&&(F.escopo!=="area"||D.area[D.dims.mun.indexOf(l[11])])).sort((a,b)=>b[1]-a[1]||b[5]-a[5]||a[10]-b[10]);
+  // com vendedor filtrado, o cliente fica só com quem atende a cidade principal dele
+  return F.vend===""||!D.vend?linhas:linhas.filter(l=>D.munVend[D.dims.mun.indexOf(l[11])]==F.vend);
+}
+function vAlvos(rs){
+  const linhas=listaAlvos(rs,busca);
+  return card("Quem a JAC deve abordar",`<p><label class="mu">Buscar cliente <input id="busca" type="search" value="${esc(busca)}" autocomplete="off"></label></p>`+
+    tabela("alvos",[["Cliente",(v,l)=>`<button type="button" class="link" data-dos="${l[16]}">${esc(v)}</button>`],["Prioridade",v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1})],["Faixa"],["Ação"],["JAC a ofertar"],["Unid. alvo",n],["Unid. p/ elétrico",n],["Elétrico a avaliar"],["Com 3+ anos",n],["Ciclo"],["Dias sem comprar",n],["Município"],["Marca atual"],["Tipo"],["Sinais"],["Segmento do cliente"]],linhas.map(l=>[...l.slice(0,13),l[14],l[16],segCli(l[15]),l[15]])),
+    `Prioridade = volume endereçável ${PESOS.vol} + ciclo de recompra ${PESOS.ciclo} + aderência da frota comprada ${PESOS.ader} + recorrência ${PESOS.rec}. "Com 3+ anos" são unidades candidatas a renovação. Só aparece a frota registrada nesta base. Revendas, montadoras, bancos e consórcios ficam fora da lista.`);
+}
+
+// Reparte um total inteiro na proporção dos pesos (maiores restos), para a soma fechar
+function repartir(total,pesos){
+  const soma_=pesos.reduce((a,b)=>a+b,0); if(!soma_)return pesos.map(()=>0);
+  const ex=pesos.map(p=>total*p/soma_), r=ex.map(Math.floor);
+  ex.map((x,i)=>[x-r[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,total-r.reduce((a,b)=>a+b,0)).forEach(([,i])=>r[i]++);
+  return r;
+}
+// ---------- Sinais comerciais, dossiê e Mesa de Ataque ----------
+const infoCli=k=>(D.clientesInfo||[])[k]||null;
+const inativa=k=>{const i=infoCli(k);return !!i&&!i.ativa};
+const COD=m=>D.munInfo&&D.munInfo[m]||null;
+const TRIM=["jan a mar","abr a jun","jul a set","out a dez"];
+function sinais(p){
+  const tags=[];
+  const anos_=new Set(p.c.map(r=>r[ANO])), eventos=new Map();
+  for(const r of p.c)eventos.set(r[ANO]+"-"+r[MES],Math.floor((r[MES]-1)/3));
+  if(eventos.size>=3&&anos_.size>=2){
+    const q=[0,0,0,0];for(const t of eventos.values())q[t]++;
+    const i=q.indexOf(Math.max(...q));if(q[i]>=eventos.size*.5)tags.push("Compra mais de "+TRIM[i]);
+  }
+  if(p.c.length>=3&&new Set(p.c.map(r=>r[MOD])).size===1)tags.push("Monomodelo");
+  if(anos_.size>=3)tags.push("Renovador recorrente");
+  else if(p.ev===1&&p.c.length>=3)tags.push("Lote único");
+  return tags;
+}
+
+// Dossiê de visita
+const JAC_FICHA={"E-JV (van)":"E-JV5.5"};
+const ficha=nome=>INFO&&INFO.modelos.find(m=>m.nome===(JAC_FICHA[nome]||nome));
+const spec=(f,k)=>f&&(f.specs.find(s=>s[0].startsWith(k))||[])[1];
+const num=t=>t?parseFloat(String(t).replace(/\./g,"").replace(",",".")):NaN;
+let dossieK=null, ofertaDossie="";
+// a lista pode ter sido redesenhada atrás do dossiê: devolve o foco ao cliente
+document.addEventListener("close",e=>{if(e.target.id==="dossie"&&!document.activeElement?.closest("#corpo"))(document.querySelector(`#corpo [data-dos="${dossieK}"]`)||$("#titulo")).focus()},true);
+function ofertas(k){
+  const v=D.linhas.filter(r=>r[CLI]===k);
+  const m=new Set();for(const r of v){for(const l of ["ambas","eletrico"]){const o=oferta(r,l)[0];if(o)m.add(o)}}
+  return [...m];
+}
+function roteiro(k,f){
+  const v=D.linhas.filter(r=>r[CLI]===k).sort((a,b)=>b[DIA]-a[DIA]), u=v[0];
+  return [`Olá! Sou da Tecar, concessionária JAC.`,
+    `${["Serviços e outros","Sem cadastro"].includes(segCli(k))?"Acompanho as empresas da":`Acompanho o segmento de ${segCli(k).toLowerCase()} na`} sua região e gostaria de apresentar o JAC ${f.nome}: ${f.resumo}`,
+    ...(f.args||[]).slice(0,2).map(a=>"• "+a),
+    `Para indicar a versão certa: ${(f.perguntas||[])[0]||"qual é a operação típica do veículo?"}`,
+    `Posso passar aí para uma conversa de 20 minutos esta semana?`].join("\n");
+}
+function tco(){
+  const g=id=>parseFloat(($("#tco-"+id)||{}).value), km=g("km"), d=g("pd")/g("kml"), e=g("pe")*g("kwh");
+  const md=g("md")||0, me=g("me")||0, dif=g("vei"), anos_=g("anos")||5;
+  const sai=$("#tco-res");if(!sai)return;
+  if(!(km>0&&d>0&&e>0)){sai.textContent="Preencha km, preços e consumos.";return}
+  const eco=km*((d+md)-(e+me)), rs=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+  sai.innerHTML=`<b>${rs(eco)}</b> por mês de diferença de operação (diesel ${rs(km*(d+md))}, elétrico ${rs(km*(e+me))}). Em ${anos_} anos: ${rs(eco*12*anos_)}.`+
+    (dif>0?(eco>0?` A diferença de preço se paga em ${(dif/eco).toLocaleString("pt-BR",{maximumFractionDigits:0})} meses.`:" A diferença de preço não se paga com esses números."):" Informe a diferença de preço para ver o retorno.");
+}
+function abrirDossie(k,escolha){
+  dossieK=k;
+  const v=D.linhas.filter(r=>r[CLI]===k).sort((a,b)=>b[DIA]-a[DIA]), p=perfil(v), i=infoCli(k), u=v[0];
+  const lista=ofertas(k), principal=maisComum(v.filter(alvo_).map(r=>oferta(r)[0]))||lista[0];
+  ofertaDossie=escolha||principal||"";
+  const f=ficha(ofertaDossie), tags=sinais(p);
+  const base=v.find(r=>["ambas","eletrico"].some(l=>oferta(r,l)[0]===ofertaDossie))||u;
+  const ader=["ambas","eletrico"].map(l=>oferta(base,l)).find(o=>o[0]===ofertaDossie);
+  const modelo=D.dims.modelo[base[MOD]], ref=(D.ref||{})[modelo]||{};
+  const idade=(v.reduce((t,r)=>t+D.meta.refDia-r[DIA],0)/v.length/365).toLocaleString("pt-BR",{maximumFractionDigits:1});
+  const hist=[...grupo(v,MOD)].map(([m,l])=>[D.dims.modelo[m],D.dims.marca[l[0][MARCA]],l.length,Math.max(...l.map(r=>r[ANO]))]).sort((a,b)=>b[3]-a[3]||b[2]-a[2]);
+  const dl=ps=>`<dl>${ps.filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+  const perfilHtml=dl([["Segmento",D.segCli?segCli(k)+(i?.ativManual?" (corrigido)":""):i?.vertical],["Atividade",i?.cnaeDesc],["Porte",i?.porte],["Situação",i?.situacao],
+    ["Capital social",i?.capital?i.capital.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}):""],
+    ["Cidade do estabelecimento",i?.munFilial?i.munFilial+(i.uf?" / "+i.uf:""):D.dims.mun[maisComum(v.map(r=>r[MUN]))]],["Bairro",i?.bairro],["CEP",i?.cep],["Telefone cadastral",i?.tel],
+    ["Sócios",(i?.socios||[]).join(", ")]])||'<p class="mu">Sem dados cadastrais.</p>';
+  const comp=f?`<div class="tab"><table><thead><tr><th>Item</th><th>JAC ${esc(f.nome)}</th><th>${esc(modelo)} (atual)</th></tr></thead><tbody>${[
+      ["Faixa do atual","",D.dims.seg[base[SEG]].replace(/^\d+ - /,"")],["Tração",ofertaDossie==="A 25.290"?"6x2":ofertaDossie.startsWith("E-JV")?"":"4x2",D.dims.tracao[base[TRA]]],["PBT",spec(f,"PBT"),ref.pbt_kg?ref.pbt_kg+" kg":""],["Carga útil",spec(f,"Carga"),""],
+      ["Motor / potência",spec(f,"Motor"),ref.potencia?ref.potencia+" cv":""],["Autonomia",spec(f,"Autonomia"),""]].map(l=>`<tr><th scope="row">${l[0]}</th><td>${esc(l[1]||"-")}</td><td>${esc(l[2]||"não informado")}</td></tr>`).join("")}</tbody></table></div>`+
+      (ader&&ader[1]==="Aproximada"?`<p class="alerta">Aderência aproximada: confirme carga útil, implemento e tração antes de propor a troca do ${esc(modelo)}.</p>`:""):'<p class="mu">Sem ficha no InfoJAC para este modelo.</p>';
+  const ele=ofertaDossie.startsWith("E-"), aut=num(spec(f,"Autonomia")), bat=num(spec(f,"Bateria")), kwh=ele&&aut&&bat?(bat/aut).toFixed(2):"";
+  const campo=(id,rot,val)=>`<label>${rot}<input id="tco-${id}" type="number" step="any" min="0" value="${val}"></label>`;
+  const calc=`<div class="tco">${campo("km","Km por mês",2500)}${campo("pd","Diesel R$/litro",6)}${campo("kml","Diesel km/litro",ref.km_l||(ofertaDossie.startsWith("E-JV")||ofertaDossie==="E-JS1 City Cargo"?10:ofertaDossie==="E-JT 3.5"?8:5))}${campo("pe","Energia R$/kWh",0.95)}${campo("kwh","Elétrico kWh/km",kwh||0.6)}${campo("md","Manutenção diesel R$/km","")}${campo("me","Manutenção elétrico R$/km","")}${campo("vei","Diferença de preço R$","")}${campo("anos","Anos",5)}</div><p id="tco-res" aria-live="polite"></p><p class="mu">Valores iniciais são exemplos: troque pelos números do cliente. ${kwh?"Consumo elétrico vem da bateria e autonomia do InfoJAC.":""} Não promete economia.</p>`;
+  const d=$("#dossie");
+  d.innerHTML=`<div class="dcab"><div><h2>${esc(D.clientes[k])}</h2><p class="mu">${tags.map(t=>`<span class="tag">${t}</span>`).join(" ")||"Sem sinais especiais"}</p></div><button type="button" id="fecha-dossie" aria-label="Fechar dossiê">Fechar</button></div>
+  <h3>Empresa</h3>${perfilHtml}
+  <h3>Frota registrada</h3><p class="mu">${n(v.length)} unidades, idade média ${idade} anos, última há ${n(p.sem)} dias.${D.meta.cortado?" A base é parcial: pergunte pela compra mais recente.":""}</p>
+  <div class="tab"><table><thead><tr><th>Modelo</th><th>Marca</th><th>Unid.</th><th>Último ano</th></tr></thead><tbody>${hist.slice(0,8).map(l=>`<tr>${l.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <h3>Comparativo</h3>${lista.length>1?`<label class="mu">Modelo JAC <select id="oferta-dossie">${lista.map(m=>`<option ${m===ofertaDossie?"selected":""}>${esc(m)}</option>`).join("")}</select></label>`:""}${comp}
+  ${f?`<h3>Argumentos</h3><ul>${f.args.map(a=>`<li>${esc(a)}</li>`).join("")}</ul><h3>Perguntas</h3><ul>${f.perguntas.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+  <h3>Objeções</h3>${f.objecoes.map(([o,r])=>`<details><summary>${esc(o)}</summary><p>${esc(r)}</p></details>`).join("")}
+  <h3>Calculadora diesel x elétrico</h3>${calc}
+  <h3>Mensagem para WhatsApp</h3><textarea id="msg" rows="7" aria-label="Mensagem para WhatsApp">${esc(roteiro(k,f))}</textarea><button type="button" id="copiar-msg">Copiar roteiro</button> <span id="copiado" role="status" class="mu"></span>`:""}`;
+  if(!d.open)d.showModal?d.showModal():d.setAttribute("open","");
+  tco();
+}
+document.addEventListener("click",e=>{
+  const abre=e.target.closest("[data-dos]");
+  if(abre){abrirDossie(+abre.dataset.dos);return}
+  if(e.target.id==="fecha-dossie"){$("#dossie").close();return}
+  if(e.target.id==="copiar-msg"){const t=$("#msg");const ok=()=>$("#copiado").textContent="Copiado.";const manual=()=>{t.select();$("#copiado").textContent=document.execCommand("copy")?"Copiado.":"Selecione o texto e copie."};
+    navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,manual):manual()}
+});
+document.addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("tco-"))tco()});
+document.addEventListener("change",e=>{if(e.target.id==="oferta-dossie")abrirDossie(dossieK,e.target.value)});
+
+function vMesa(rs){
+  // carteira de licitação ou corporativa (sistema): a lista já vem só com o público dela
+  const L=listaAlvos(filtrar(true)), bom=bomAlvo; // prioridade de visita não muda com Ano e Período
+  const top=visitarAgora(L).slice(0,5);
+  const base=filtrar(true).filter(alvo_), u12=base.filter(r=>r[DIA]>D.meta.refDia-365).length;
+  const clusters=new Map();
+  for(const l of L.filter(l=>bom(l)&&l[2][0]==="A")){
+    const m=D.dims.mun.indexOf(l[11]), inf=COD(m), reg=inf?.regiao||"Sem região";
+    const c=clusters.get(reg)||{n:0,cid:new Map(),km:[]};c.n++;c.cid.set(m,(c.cid.get(m)||0)+1);if(inf?.distKm!=null)c.km.push(inf.distKm);clusters.set(reg,c);
+  }
+  const item=itemVisita;
+  const u=base.filter(r=>r[DIA]>D.meta.refDia-365), diesel=u.filter(r=>oferta(r,"diesel")[0]).length, p={rua:0,corporativo:0,licitacao:0};
+  for(const r of u){const q=publico(r);if(q in p)p[q]++}
+  const divisao=` Por público: ${n(p.rua)} rua, ${n(p.corporativo)} corporativo, ${n(p.licitacao)} licitação.`;
+  return `<section class="card manchete"><h2>${n(u12)} veículos que a JAC pode disputar foram emplacados em 12 meses</h2><p class="mu">${F.escopo==="area"?"Área Tecar":"Minas Gerais"}. ${n(diesel)} têm equivalente a diesel e ${n(u.length-diesel)} só com elétrico.${divisao} Base parcial, não é o mercado total.</p></section>
+  <div class="mesa">${card("Visitar esta semana",top.length?`<ol class="lista">${top.map(item).join("")}</ol>`:'<p class="mu">Nenhum cliente neste filtro.</p>',"Toque no cliente para abrir o dossiê. Só clientes de rua: locadoras, grandes contas (10 unidades ou mais), órgãos públicos e sedes fora de Minas ficam fora.")}
+</div>
+  <div style="height:12px"></div>${card("Roteiros por região",`<div class="clusters">${[...clusters].sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([r,c])=>`<div><b>${esc(r)}</b><span>${n(c.n)} clientes A e A+${c.km.length?` · cerca de ${n(Math.min(...c.km))} a ${n(Math.max(...c.km))} km de BH`:""}</span>${[...c.cid].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([m,q])=>`<button type="button" data-ir="${m}">${esc(D.dims.mun[m])} (${q})</button>`).join("")}</div>`).join("")}</div>`,"Região imediata do IBGE. Distância em linha reta até o centro de Belo Horizonte.")}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(!b)return;F.mun=b.dataset.ir;aba=1;render();scrollTo(0,0)});
+
+// Mapa: cor pela medida escolhida, contorno forte nos municípios da Área Tecar
+let medida="u12";
+const MEDIDAS={u12:"Caminhões que a JAC disputa, últimos 12 meses",cli:"Clientes PJ alvo"+(GESTAO?"":" da sua carteira"),ele:"Clientes com perfil para elétrico"+(GESTAO?"":" da sua carteira")};
+let doMapa=[];
+function dadosMapa(){
+  const mun=F.mun;F.mun="";const rs=filtrar().filter(alvo_), u=ultimos12().filter(alvo_);F.mun=mun;
+  const g=grupo(rs,MUN), u12m=grupo(u,MUN), clientes=v=>new Set(v.filter(r=>r[CLI]>=0).map(r=>r[CLI])).size;
+  return D.mapa.map(m=>{const v=g.get(m.i)||[];
+    return {m,u12:(u12m.get(m.i)||[]).length,cli:clientes(v),ele:clientes(v.filter(eletrico_))}});
+}
+function cartaoMapa(){
+  if(!D.mapa)return "";
+  doMapa=dadosMapa();
+  const foco=doMapa.filter(d=>F.escopo!=="area"||d.m.a), pts=foco.flatMap(d=>d.m.p.flat());
+  const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const k=Math.cos((y0+y1)/2*Math.PI/180), W=1000, esc_=W/((x1-x0)*k), H=Math.round((y1-y0)*esc_);
+  const caminho=m=>m.p.map(a=>"M"+a.map(([x,y])=>((x-x0)*k*esc_).toFixed(1)+" "+((y1-y)*esc_).toFixed(1)).join("L")+"Z").join("");
+  // cortes por quantil entre os municípios com valor, para a capital não apagar os demais
+  const vals=foco.map(d=>d[medida]).filter(v=>v>0).sort((a,b)=>a-b);
+  const cortes=[...new Set([.4,.65,.85,.95].map(q=>vals[Math.floor(q*(vals.length-1))]||0))].filter(c=>c>0);
+  const nivel=v=>v?1+cortes.filter(c=>v>c).length:0;
+  const formas=[...doMapa].sort((a,b)=>a.m.a-b.m.a).map(d=>`<path d="${caminho(d.m)}" class="mun n${nivel(d[medida])}${d.m.a?" area":""}${d.m.i>=0&&String(F.mun)===String(d.m.i)?" sel":""}" data-m="${d.m.i}"><title>${esc(d.m.n)}${d.m.a?" (Área Tecar)":""}: ${n(d.u12)} em 12 meses, ${n(d.cli)} ${GESTAO?"clientes alvo":"clientes da sua carteira"}, ${n(d.ele)} para elétrico</title></path>`).join("");
+  // nomes das maiores, sem sobrepor; o corpo da letra acompanha a largura da tela
+  const fs=celular()?30:15, postos=[];
+  for(const d of [...foco].sort((a,b)=>b[medida]-a[medida])){
+    if(!d[medida]||postos.length>=(celular()?4:8))break;
+    const anel=d.m.p.reduce((a,b)=>b.length>a.length?b:a), x=anel.reduce((t,p)=>t+p[0],0)/anel.length, y=anel.reduce((t,p)=>t+p[1],0)/anel.length;
+    const px=Math.min(W-fs*4,Math.max(fs*4,(x-x0)*k*esc_)), py=(y1-y)*esc_;
+    if(postos.some(q=>Math.abs(q.px-px)<fs*9&&Math.abs(q.py-py)<fs*1.6))continue;
+    postos.push({px,py,n:d.m.n});
+  }
+  const rotulos=postos.map(q=>`<text x="${q.px.toFixed(0)}" y="${q.py.toFixed(0)}" font-size="${fs}">${esc(q.n)}</text>`).join("");
+  const faixas=cortes.length?[`1 a ${n(cortes[0])}`,...cortes.slice(1).map((c,i)=>`${n(cortes[i]+1)} a ${n(c)}`),`acima de ${n(cortes[cortes.length-1])}`]:["1 ou mais"];
+  const legenda=["sem registro",...faixas].map((r,i)=>`<span><i class="n${i}"></i>${r}</span>`).join("");
+  return card("Mapa da demanda",`<div class="acoes mapa-acoes"><label>Cor por <select id="medida">${Object.entries(MEDIDAS).map(([v,r])=>`<option value="${v}" ${v===medida?"selected":""}>${r}</option>`).join("")}</select></label><button type="button" id="geo">Baixar para QGIS</button></div>
+  <svg class="mapa" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa: ${MEDIDAS[medida]}. A tabela de cidades abaixo traz os mesmos municípios.">${formas}${rotulos}</svg><div class="leg">${legenda}</div>`,
+  "Toque em um município para filtrar; toque de novo para voltar. Malha: IBGE. A base de emplacamentos é parcial.")+'<div style="height:12px"></div>';
+}
+function geojson(){
+  const fc={type:"FeatureCollection",features:doMapa.map(d=>({type:"Feature",properties:{codigo_ibge:d.m.cod,municipio:d.m.n,area_tecar:d.m.a,disputaveis_12m:d.u12,clientes_alvo:d.cli,perfil_eletrico:d.ele},geometry:{type:"MultiPolygon",coordinates:d.m.p.map(a=>[a])}}))};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(fc)],{type:"application/geo+json"}));a.download="mapa_jac_mg.geojson";a.click();URL.revokeObjectURL(a.href);
+}
+document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest("path[data-m]");if(!p||+p.dataset.m<0)return;F.mun=String(F.mun)===p.dataset.m?"":p.dataset.m;render()});
+
+function vPracas(rs){
+  const alvos=new Map();
+  for(const l of listaAlvos(rs)){
+    const c=alvos.get(l[11])||[0,0,0];
+    if(l[2][0]==="A")c[0]++; if(l[3]==="Visitar agora")c[1]++; if(l[6]>0)c[2]++;
+    alvos.set(l[11],c);
+  }
+  const u12m=grupo(ultimos12().filter(alvo_),MUN);
+  const linhas=[...comUltimos12(grupo(rs.filter(alvo_),MUN),u12m)].map(([m,v])=>{
+    const semLoc=v.filter(r=>r[TIPO]!==iLoc), lider=maisComum(semLoc.filter(r=>!ehJac(r)).map(r=>r[MARCA]));
+    const nome=D.dims.mun[m], c=alvos.get(nome)||[0,0,0];
+    return [nome,"",(u12m.get(m)||[]).length,0,v.length,c[0],c[1],c[2],maisComum((v.length?v:u12m.get(m)).map(r=>oferta(r)[0])),lider===undefined?"sem registro":D.dims.marca[lider]];
+  }).sort((a,b)=>b[2]-a[2]||b[4]-a[4]||a[0].localeCompare(b[0]));
+  // Curva ABC pelos últimos 12 meses: A até 50% do acumulado, B até 80%, C o restante
+  const tot=linhas.reduce((t,l)=>t+l[2],0); let ac=0;
+  const porCidade=grupo(deRua(ultimos12().filter(alvo_)),MUN), cidades=[...porCidade.keys()].sort((a,b)=>porCidade.get(b).length-porCidade.get(a).length||a-b);
+  const quota=repartir(Math.round(cidades.reduce((t,m)=>t+porCidade.get(m).length,0)*meta/100),cidades.map(m=>porCidade.get(m).length));
+  const metaDe=new Map(cidades.map((m,i)=>[D.dims.mun[m],quota[i]])), metas=linhas.map(l=>metaDe.get(l[0])||0);
+  linhas.forEach((l,i)=>{l[1]=l[2]&&ac<tot*.5?"A":l[2]&&ac<tot*.8?"B":"C";ac+=l[2];l[3]=metas[i]});
+  const resumo=["A","B","C"].map(k=>{const x=linhas.filter(l=>l[1]===k), t=i=>x.reduce((a,l)=>a+l[i],0);return [k,x.length,t(2),t(3),t(6),t(7)]});
+  const porVend=!D.vend?"":card("Carteira por vendedor",tabela("vend",[["Vendedor"],["Cidades",n],["Cidades A",n],["Unid. alvo 12 meses",n],["Meta cenário",n],["Visitar agora",n],["Clientes p/ elétrico",n]],
+    D.vend.map((nome,i)=>{const x=linhas.filter(l=>D.munVend[D.dims.mun.indexOf(l[0])]===i), t=c=>x.reduce((a,l)=>a+l[c],0);return [nome,x.length,x.filter(l=>l[1]==="A").length,t(2),t(3),t(6),t(7)]}).filter(l=>l[1])),"Use para equilibrar a divisão.")+'<div style="height:12px"></div>';
+  return `<p><button type="button" class="link" data-vai="Inteligência Geo">Ver o mapa e como abordar cada cidade</button></p>`+porVend+`<div class="grid">${card("Curva ABC das praças",tabela("abc",[["Curva"],["Cidades",n],["Unid. alvo 12 meses",n],["Cenário (unid./ano)",n],["Visitar agora",n],["Clientes p/ elétrico",n]],resumo),"A: cidades que somam metade da demanda dos últimos 12 meses. B: até 80%. C: o restante.")}
+  ${card("Praças com mais demanda endereçável",barras(ranking(rs.filter(alvo_),MUN,"mun"),"mun"),"Belo Horizonte concentra registros de locadoras e venda direta. Use \"Excluir locadoras\".")}</div>`+
+  card("Carteira e meta por cidade",tabela("pracas",[["Município"],["Curva"],["Unid. alvo 12 meses",n],["Meta cenário",n],["Unid. alvo total",n],["Clientes A/A+",n],["Visitar agora",n],["Clientes p/ elétrico",n],["JAC principal"],["Concorrente líder"]],linhas,600),
+    `Meta = ${meta.toLocaleString("pt-BR")}% do mercado de rua dos últimos 12 meses, repartida em unidades inteiras. Cliente conta na cidade onde mais emplacou. É cenário, não compromisso.`);
+}
+
+function vConc(rs){
+  const linhas=[...comUltimos12(grupo(rs.filter(r=>!ehJac(r)),MARCA),grupo(ultimos12().filter(r=>alvo_(r)&&!ehJac(r)),MARCA))].map(([k,v])=>{
+    const al=v.filter(alvo_);
+    return [D.dims.marca[k],v.length,al.length,v.length?100*al.length/v.length:0,ultimos12().filter(r=>r[MARCA]===k&&alvo_(r)).length,
+      new Set(al.filter(r=>r[CLI]>=0).map(r=>r[CLI])).size,D.dims.mun[maisComum(al.map(r=>r[MUN]))]||"nenhum"];
+  }).sort((a,b)=>b[2]-a[2]);
+  return card("Quem defende o mercado que a JAC quer",tabela("conc",[["Marca"],["Unidades",n],["Disputáveis pela JAC",n],["% disputável",v=>v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"],["Últimos 12 meses",n],[GESTAO?"Clientes PJ":"Clientes da sua carteira",n],["Principal praça"]],linhas),
+    "Registros disponíveis por marca, não é share de mercado: algumas marcas estão incompletas na base.");
+}
+
+function vProd(rs){
+  return `<div class="grid">${card("Modelos concorrentes a enfrentar",barras(ranking(rs.filter(alvo_),MOD,"modelo"),null,15))}${card("Segmentos",barras(ranking(rs,SEG,"seg"),"seg"),"Clique para filtrar.")}${card("Tração",barras(ranking(rs,TRA,"tracao"),null))}</div>`+
+  card("Comparativo de preço de referência",tabela("preco",[["Modelo concorrente"],["Marca"],["JAC equivalente"],["Unidades",n],["Preço médio",v=>"R$ "+n(v)]],
+    [...grupo(rs.filter(alvo_),MOD)].map(([k,v])=>[D.dims.modelo[k],D.dims.marca[v[0][MARCA]],maisComum(v.map(r=>oferta(r)[0])),v.length,Math.round(soma(v,PRECO)/v.filter(r=>r[PRECO]!=null).length)]).sort((a,b)=>b[3]-a[3])),
+    "A coluna PREÇO tem valores repetidos em bloco. Confirmar a origem antes de montar proposta.");
+}
+
+let infoCat="",infoBusca="";
+const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function infoCards(){
+  const lista=INFO.modelos.map((m,i)=>[m,i]).filter(([m])=>(!infoCat||m.cat===infoCat)&&semAcento(JSON.stringify([m.cat,m.nome,m.resumo,m.specs,m.usos,m.args])).includes(semAcento(infoBusca)));
+  const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  return lista.length?lista.map(([m,i])=>`<article class="card modelo"><div class="mu">${esc(m.cat)} · confiança ${esc(m.conf.toLowerCase())}</div><h2>${esc(m.nome)}</h2><p>${esc(m.resumo)}</p>
+  <dl>${m.specs.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+  <details><summary>Argumentos de venda</summary><p><b>Aplicação:</b> ${esc(m.usos)}</p>${ul(m.args)}<button type="button" data-copiar="${i}">Copiar argumentos</button></details>
+  <details><summary>Perguntas ao cliente</summary>${ul(m.perguntas)}</details>
+  <details><summary>Objeções e respostas</summary>${m.objecoes.map(([a,b])=>`<p><b>${esc(a)}</b><br>${esc(b)}</p>`).join("")}</details>
+  <details><summary>Atenção e fontes</summary>${ul(m.atencao)}${m.fontes.map(u=>`<p class="mu fonte"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></p>`).join("")}</details></article>`).join(""):'<p class="card">Nenhum modelo encontrado. Limpe a busca.</p>';
+}
+function vInfo(){
+  const cats=[...new Set(INFO.modelos.map(m=>m.cat))];
+  return `<h2>InfoJAC: produtos e argumentação</h2><p class="card aviso">${esc(INFO.aviso)} Atualizado em ${esc(INFO.atualizado)}.</p>
+  <div class="cats">${["",...cats].map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${infoCat===c}">${esc(c||"Todos")}</button>`).join("")}</div>
+  <label class="busca">Buscar modelo ou aplicação<input id="info-busca" type="search" value="${esc(infoBusca)}"></label>
+  <div class="modelos" id="modelos">${infoCards()}</div>`;
+}
+document.addEventListener("input",e=>{if(e.target.id==="info-busca"){infoBusca=e.target.value;$("#modelos").innerHTML=infoCards()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cat],[data-copiar]");if(!b)return;
+  if(b.dataset.cat!==undefined){infoCat=b.dataset.cat;render();return}
+  const m=INFO.modelos[+b.dataset.copiar],t=`JAC ${m.nome}\n${m.resumo}\n\n${m.args.map(a=>"• "+a).join("\n")}`;
+  const falha=()=>b.textContent="Cópia bloqueada: abra no Chrome";
+  try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copiado",falha)}catch(err){falha()}
+});
+
+// Limites da base mostrados na própria tela, para ninguém levar share incompleto adiante
+const parcial=()=>!!D.brasil&&F.escopo==="area"&&D.meta.comMun/D.meta.outras<.85;
+function alerta(){
+  const m=D.meta;
+  if(!D.brasil||ABAS[aba]==="InfoJAC"||ABAS[aba]==="Visão Brasil")return "";
+  const t=[];
+  if(F.escopo==="area")t.push(`<b>Área Tecar:</b> parte da base já traz município. No restante, ${m.comMun/m.outras<.85?"só ":""}${pct(m.comMun,m.outras)} têm município estimado pelo CNPJ (endereço atual na Receita Federal, que pode não ser onde o veículo roda). ${m.comMun/m.outras<.85?"Não use esta visão como share: ela favorece as marcas que já trazem município. Para share, escolha Minas Gerais.":"O share da área é estimativa."}`);
+  if(m.cortado)t.push("<b>Base nacional cortada na exportação:</b> o arquivo avisa que há dados omitidos, e faltam marcas e faixas de peso inteiras. Em 2025 ela traz cerca de 12% dos caminhões oficiais do país: <b>a participação por marca não é share de mercado</b> e distorce a comparação entre elas.");
+  return t.length?`<div class="card aviso">${t.map(x=>`<p>${x}</p>`).join("")}</div>`:"";
+}
+const B={uf:"",ano:"",classe:""};
+function vBrasil(){
+  const b=D.brasil;
+  if(!b)return '<p class="card">Carregue a exportação nacional para ver o país.</p>';
+  const somar=(rs,i)=>{const m=new Map();for(const r of rs)m.set(r[i],(m.get(r[i])||0)+r[5]);return [...m].sort((x,y)=>y[1]-x[1])};
+  const total=rs=>rs.reduce((t,r)=>t+r[5],0), p1=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+  const anos=[...new Set(b.linhas.map(r=>r[0]))].sort();
+  const semAno=b.linhas.filter(r=>(B.uf===""||r[2]==B.uf)&&(B.classe===""||b.seg[r[4]].slice(0,2)===B.classe));
+  const rs=semAno.filter(r=>B.ano===""||r[0]==B.ano);
+  const sel=(k,rot,ops)=>`<label>${rot}<select data-b="${k}"><option value="">Todos</option>${ops.map(([v,t])=>`<option value="${esc(v)}" ${String(B[k])===String(v)?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const marcas=somar(rs,3).map(x=>x[0]);
+  const porSeg=somar(rs,4).sort((x,y)=>b.seg[x[0]].localeCompare(b.seg[y[0]])).map(([s,q])=>{const v=rs.filter(r=>r[4]===s);
+    return [b.seg[s],q,...marcas.map(m=>100*total(v.filter(r=>r[3]===m))/q)]});
+  const porAno=somar(rs.length?semAno:[],3).map(([m])=>[b.marca[m],...anos.map(a=>total(semAno.filter(r=>r[3]===m&&r[0]===a)))]);
+  return `<h2>Visão Brasil: ${b.ini} a ${b.fim}</h2>
+  <div class="card aviso"><p><b>Leitura macro, com buracos conhecidos:</b> o arquivo traz cerca de 12% dos caminhões do país em 2025. Faltam marcas e faixas de peso inteiras, e a exportação foi cortada. A participação vale só dentro deste arquivo.</p></div>
+  <div class="filtros-br">${sel("uf","Estado",b.uf.map((u,i)=>[i,u]))}${sel("ano","Ano",anos.map(a=>[a,a]))}${sel("classe","Segmento",b.seg.map(x=>[x.slice(0,2),x]))}</div>
+  <div class="grid">${card(`Marcas no arquivo (${n(total(rs))} unidades)`,barras(somar(rs,3).map(([k,v])=>[b.marca[k],v]),null))}${card("Estados com mais emplacamentos",barras(somar(rs,2).map(([k,v])=>[b.uf[k],v]),null,15))}</div>
+  ${card("Participação por segmento (dentro do arquivo)",tabela("brseg",[["Segmento"],["Unidades",n],...marcas.map(m=>[b.marca[m],p1])],porSeg))}<div style="height:12px"></div>
+  ${card("Unidades por marca e ano",tabela("brano",[["Marca"],...anos.map(a=>[String(a),n])],porAno),`O último ano vai só até ${b.fim}.`)}`;
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-mg]")){F.escopo="";render()}});
+document.addEventListener("change",e=>{if(e.target.dataset.b){B[e.target.dataset.b]=e.target.value;render()}});
+
+function vDados(){
+  const m=D.meta;
+  const mapa=Object.entries(CATALOGO[linha]).map(([k,c])=>`<li>Segmento ${k} → ${c[0]} (${c[1]}, ${c[2].toLowerCase()})</li>`).join("");
+  return `<div class="grid">${card("Método",`<ul>
+  <li><b>${n(m.total)}</b> emplacamentos (${m.marcas.map(esc).join(", ")}) de ${m.ini} a ${m.ref}.</li>
+  <li>Endereçável: unidade de outra marca cujo segmento e tração têm um JAC equivalente.</li>
+  <li>Cenário: percentual de conquista sobre o mercado de rua dos últimos 12 meses. É hipótese, não previsão.</li>
+  <li>${n(m.pf)} registros de pessoa física contam em volume e ficam fora da lista de clientes.</li>
+  <li>Sem placa, chassi ou CPF. Pessoa física e empresário individual identificado pelo nome ficam fora da lista de clientes.</li>
+  <li>Área Tecar: municípios da área de distribuição da concessionária.</li>
+  ${D.brasil?"<li>Exportação nacional: segmento deduzido do nome do modelo (quando o nome não informa o peso, pela tração). Em MG, só o período da base detalhada.</li>":""}</ul>`)}
+  ${card("De-para segmento → JAC ("+(linha==="eletrico"?"elétrico":"diesel")+")",`<ul>${mapa}</ul>`,"Especificações de imprensa, com divergência de PBT entre fontes. Validar com a engenharia de produto JAC.")}</div>
+  ${card("Limites",`<ul><li>${D.dims.marca.length>1?"Participação vale só para as marcas presentes na base.":"A base tem uma única marca: não há participação de mercado."}</li><li>Sem estoque e custo JAC: não há rentabilidade.</li><li>Sem área e equipe definidas: não há meta por vendedor.</li><li>Elétrico depende de rota e recarga, que a base não informa.</li></ul>`)}`;
+}
+
+// Share = unidades da marca no segmento / unidades do segmento, no mesmo recorte.
+// Ignora os filtros de marca, modelo JAC e aderência: eles tirariam o próprio denominador.
+function vShare(){
+  if(parcial())return card("Share por segmento",'<p>Na Área Tecar o share sairia errado, porque falta município na maior parte das outras marcas.</p><button type="button" data-mg>Ver share de Minas Gerais</button>',"Para liberar o share da área, peça a exportação com a coluna de município.");
+  const salvo={marca:F.marca,jac:F.jac,ader:F.ader}; F.marca=F.jac=F.ader="";
+  const rs=filtrar(), hist=filtrar(true); Object.assign(F,salvo);
+  const p1=v=>v==null?"não informado":v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+  const pp=v=>v==null?"sem base":(v>0?"+":"")+v.toLocaleString("pt-BR",{maximumFractionDigits:1})+" p.p.";
+  const parte=(a,b)=>b?100*a/b:null;
+  const segs=D.dims.seg.map((nome,i)=>[i,nome]).filter(([i])=>rs.some(r=>r[SEG]===i)).sort((a,b)=>a[1].localeCompare(b[1]));
+  const jacDe=i=>MODELOS().filter(m=>rs.some(r=>r[SEG]===i&&!ehJac(r)&&oferta(r)[0]===m)).join(", ")||soEletrico(rs.filter(r=>r[SEG]===i));
+  const contar=(i,dim)=>[...grupo(rs.filter(r=>r[SEG]===i),dim)].map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]);
+  const marcas=[...grupo(rs,MARCA)].sort((a,b)=>b[1].length-a[1].length).map(x=>x[0]);
+  const iJac=D.dims.marca.findIndex(m=>/^JAC\b/.test(m));
+  if(iJac>=0&&marcas.includes(iJac)){marcas.splice(marcas.indexOf(iJac),1);marcas.unshift(iJac)}
+  const porMarca=segs.map(([i,nome])=>{const v=rs.filter(r=>r[SEG]===i);
+    return [nome,jacDe(i),v.length,...marcas.map(m=>parte(v.filter(r=>r[MARCA]===m).length,v.length))]});
+  porMarca.push(["TOTAL","",rs.length,...marcas.map(m=>parte(rs.filter(r=>r[MARCA]===m).length,rs.length))]);
+  // evolução do peso de cada segmento, sempre no mesmo trecho do ano
+  const ano=+(F.ano||D.meta.refAno), a=hist.filter(r=>r[ANO]===ano&&noTrecho(r)), b=hist.filter(r=>r[ANO]===ano-1&&noTrecho(r));
+  const peso=segs.map(([i,nome])=>{const qa=a.filter(r=>r[SEG]===i).length, qb=b.filter(r=>r[SEG]===i).length, pa=parte(qa,a.length), pb=parte(qb,b.length);
+    return [nome,parte(rs.filter(r=>r[SEG]===i).length,rs.length),qb,pb,qa,pa,pa==null||pb==null?null:pa-pb]});
+  const aviso=D.dims.marca.length>1?"Participação sobre as marcas presentes na base carregada.":`Atenção: a base só tem ${esc(D.dims.marca[0])}. Os 100% abaixo não são share de mercado. Carregue as demais marcas para ter a comparação.`;
+  return card(D.meta.cortado?"Participação entre os registros disponíveis (não é share de mercado)":"Share por marca em cada segmento",tabela("share",[["Segmento"],["JAC que disputa"],["Unidades",n],...marcas.map(m=>[D.dims.marca[m],p1])],porMarca),aviso)+'<div style="height:12px"></div>'+
+    card(`Peso de cada segmento no total: ${ano} x ${ano-1}`,tabela("peso",[["Segmento"],["% no recorte",p1],[`Unid. ${ano-1}`,n],[`% ${ano-1}`,p1],[`Unid. ${ano}`,n],[`% ${ano}`,p1],["Variação",pp]],peso),`Ignora o filtro de Período. Compara o mesmo trecho dos dois anos, até ${String(D.meta.refMD[1]).padStart(2,"0")}/${String(D.meta.refMD[0]).padStart(2,"0")}.`);
+}
+
+const MESES="jan fev mar abr mai jun jul ago set out nov dez".split(" ");
+// ano completo: a referência já passou de dezembro
+const anosCompletos=()=>anos().filter(a=>a<D.meta.refAno||D.meta.refMD[0]===12);
+function calor(cab,linhas,formato){
+  const topo=Math.max(1,...linhas.flatMap(l=>l.valores.filter(v=>v!=null)));
+  return `<div class="calor"><table><thead><tr><th>${cab}</th>${MESES.map(m=>`<th>${m}</th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas.map(l=>`<tr><td>${esc(String(l.rotulo))}</td>${
+    l.valores.map(v=>v==null?"<td></td>":`<td style="background:rgba(37,125,224,${(.55*v/topo).toFixed(2)})">${formato(v)}</td>`).join("")}<td><b>${n(l.total)}</b></td></tr>`).join("")}</tbody></table></div>`;
+}
+function curvaABC(rs){
+  const por=[...grupo(rs.filter(r=>r[CLI]>=0),CLI)].map(([k,v])=>({k,unidades:v.length,linhas:v})).sort((a,b)=>b.unidades-a.unidades||a.k-b.k);
+  const total=por.reduce((t,x)=>t+x.unidades,0); let ac=0;
+  for(const x of por){x.curva=ac<total*.5?"A":ac<total*.8?"B":"C";ac+=x.unidades;x.acumulado=100*ac/total}
+  return por;
+}
+function vEvol(rs){
+  const hist=filtrar(true).filter(alvo_), p1=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+  const mensal=anos().map(a=>{const v=hist.filter(r=>r[ANO]===a);return {rotulo:a,total:v.length,
+    valores:MESES.map((_,i)=>a===D.meta.refAno&&i+1>D.meta.refMD[0]?null:v.filter(r=>r[MES]===i+1).length)}}).filter(l=>l.total);
+  const completos=anosCompletos(), base=hist.filter(r=>completos.includes(r[ANO]));
+  const saz=[...grupo(base,SEG)].map(([k,v])=>({rotulo:D.dims.seg[k],total:v.length,valores:MESES.map((_,i)=>100*v.filter(r=>r[MES]===i+1).length/v.length)})).sort((a,b)=>b.total-a.total);
+  const abc=curvaABC(rs.filter(alvo_)), tot=abc.reduce((t,x)=>t+x.unidades,0);
+  const resumo=["A","B","C"].map(c=>{const x=abc.filter(y=>y.curva===c), u=x.reduce((t,y)=>t+y.unidades,0);return [c,x.length,u,tot?100*u/tot:0]});
+  const linhas=abc.map(x=>[D.clientes[x.k],x.curva,x.unidades,100*x.unidades/tot,x.acumulado,
+    ({rua:"Rua",corporativo:"Corporativo",licitacao:"Licitação",fora:"Fora da lista"})[publicoClientes().get(x.k)],D.dims.marca[maisComum(x.linhas.map(r=>r[MARCA]))],x.k]);
+  const soMeus=window.USUARIO?.papel==="vendedor"?"Mostra só os clientes da sua carteira. ":"";
+  return card("Emplacamentos que a JAC pode disputar, mês a mês",calor("Ano",mensal,n),"Este quadro e a sazonalidade ignoram os filtros de Ano e Período. Cor mais forte, mais unidades. Marcas com cobertura incompleta na base distorcem a comparação entre anos.")+'<div style="height:12px"></div>'+
+    card("Sazonalidade por segmento",saz.length?calor("Segmento",saz,v=>Math.round(v)+"%"):'<p class="mu">Sem ano completo neste filtro.</p>',completos.length?`Peso de cada mês no total do segmento, somando ${completos[0]} a ${completos[completos.length-1]}.`:"")+'<div style="height:12px"></div>'+
+    card("Curva ABC de compradores",tabela("abcres",[["Curva"],["Clientes",n],["Unidades",n],["% das unidades",p1]],resumo),"A: quem soma metade das unidades. B: até 80%. C: o restante.")+'<div style="height:12px"></div>'+
+    card("Maiores compradores",tabela("abccli",[["Cliente",(v,l)=>`<button type="button" class="link" data-dos="${l[7]}">${esc(v)}</button>`],["Curva"],["Unidades",n],["%",p1],["% acumulado",p1],["Público"],["Marca principal"]],linhas),soMeus+"Só clientes pessoa jurídica. Respeita os filtros e o período.");
+}
+
+// licitações: a aba só existe quando há coleta
+const dataBR=t=>t?t.slice(0,10).split("-").reverse().join("/"):"não informado";
+function vLicit(){
+  const linhas=LIC.editais.filter(editalAberto).map(e=>[e.encerra,e.municipio,e.objeto,e.tipo+(e.eletrico?", elétrico":""),e.valor,e.link,e.orgao]);
+  const nota=`Coleta de ${dataBR(LIC.coletado)} no PNCP (portal nacional de contratações), ${LIC.uf}. O filtro lê o texto do objeto: confira o edital. Encerrados não aparecem.`+
+    (LIC.atualizando?" Atualizando agora: recarregue a página em alguns minutos.":"")+
+    (LIC.falhas.length?` Coleta incompleta: ${LIC.falhas.length} consulta(s) falharam.`:"");
+  if(!linhas.length)return card("Licitações abertas",'<p class="mu">Nenhum edital aberto nesta coleta. Rode o coletor de novo.</p>',nota);
+  return card("Licitações abertas",tabela("licit",[["Encerra",dataBR],["Município"],["Objeto e órgão",(v,l)=>`<span class="objeto" title="${esc(v)}">${esc(v.length>160?v.slice(0,160)+"…":v)}<br><span class="mu">${esc(l[6])}</span></span>`],["Tipo"],["Valor estimado",v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"não informado"],
+    ["Edital",v=>String(v).startsWith("https://pncp.gov.br/")?`<a class="link" href="${esc(v)}" target="_blank" rel="noopener noreferrer">Abrir</a>`:"sem link"]],linhas,300),nota);
+}
+
+// ---------- Command Center ----------
+const MESES_NOME="janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
+const PUBLICOS=[["rua","Rua"],["corporativo","Corporativo"],["licitacao","Licitação"],["fora","Revendas e bancos"]];
+const dec=(v,c=1)=>v.toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
+const reais=(v,c=0)=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:c,maximumFractionDigits:c});
+const vao='<div style="height:12px"></div>';
+const ondeEstou=()=>F.mun!==""?D.dims.mun[F.mun]:F.escopo==="area"?"Área Tecar":"Minas Gerais";
+
+// Demanda dos últimos meses por público; ignora Ano e Período, respeita os demais filtros
+function serieMensal(qtd){
+  const fim=D.meta.refAno*12+D.meta.refMD[0]-1, s=Array.from({length:qtd},(_,i)=>{const t=fim-qtd+1+i;return {ano:Math.floor(t/12),mes:t%12+1,rua:0,corporativo:0,licitacao:0,fora:0}});
+  for(const r of filtrar(true)){const i=r[ANO]*12+r[MES]-1-fim+qtd-1;if(i>=0&&i<qtd&&alvo_(r))s[i][publico(r)]++}
+  return s;
+}
+function graficoMensal(){
+  const s=serieMensal(24), tot=m=>PUBLICOS.reduce((t,[k])=>t+m[k],0), topo=Math.max(1,...s.map(tot)), W=celular()?480:960, H=240, x0=44, base=H-30, alt=base-14, passo=(W-x0)/24;
+  const grade=[0,.5,1].map(f=>`<line x1="${x0}" x2="${W}" y1="${base-alt*f}" y2="${base-alt*f}"/><text x="${x0-6}" y="${base-alt*f+4}" text-anchor="end">${n(Math.round(topo*f))}</text>`).join("");
+  const colunas=s.map((m,i)=>{let y=base;const x=x0+i*passo+2;
+    return `<g><title>${MESES_NOME[m.mes-1]} de ${m.ano}: ${n(tot(m))} (${PUBLICOS.filter(([k])=>m[k]).map(([k,r])=>r.toLowerCase()+" "+n(m[k])).join(", ")||"sem registro"})</title><rect x="${x-2}" y="0" width="${passo}" height="${base}" fill="transparent"/>${
+      PUBLICOS.map(([k],j)=>{const h=alt*m[k]/topo;y-=h;return h?`<rect class="p${j}" x="${x}" y="${y.toFixed(1)}" width="${(passo-4).toFixed(1)}" height="${Math.max(.5,h-1).toFixed(1)}"/>`:""}).join("")}${
+      i%(celular()?6:3)===2?`<text x="${x+passo/2-2}" y="${H-8}" text-anchor="middle">${MESES[m.mes-1]}/${String(m.ano).slice(2)}</text>`:""}</g>`}).join("");
+  return `<svg class="serie" viewBox="0 0 ${W} ${H}" role="img" aria-label="Demanda mensal que a JAC pode disputar, por público, nos últimos 24 meses">${grade}${colunas}</svg><div class="leg">${PUBLICOS.map(([,r],j)=>`<span><i class="p${j}"></i>${r}</span>`).join("")}</div>`;
+}
+// quem visitar primeiro: a mesma regra na Mesa, na Control Tower e no Briefing
+const bomAlvo=l=>D.carteiraEspecial||(publicoClientes().get(l[15])==="rua"&&l[11]!=="SEDE FORA DE MG");
+const visitarAgora=L=>{const b=L.filter(bomAlvo);return [...b.filter(l=>l[3]==="Visitar agora"),...b.filter(l=>l[3]!=="Visitar agora")]};
+const itemVisita=l=>`<li><button type="button" class="visita" data-dos="${l[15]}"><b>${esc(l[0])}</b><span>${esc(l[11])} · ${esc(l[4])} · ${n(l[5])} unid. · ${esc(l[9])}</span><em>${l[2]}</em></button></li>`;
+const agoraISO=(dias=0)=>{const d=new Date(Date.now()+dias*864e5);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)};
+// edital sem hora vale até o fim do dia
+const fimEdital=e=>e.encerra&&(e.encerra.length>10?e.encerra:e.encerra+"T23:59:59"), editalAberto=e=>!e.encerra||fimEdital(e)>=agoraISO();
+const editaisAte=dias=>LIC?LIC.editais.filter(e=>e.encerra&&editalAberto(e)&&e.encerra.slice(0,10)<=agoraISO(dias).slice(0,10)):[];
+const maiores=(rs,i)=>[...grupo(rs,i)].map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+
+function atencoes(L){
+  const u=ultimos12().filter(alvo_), out=[], por=(tag,tit,txt,vai,rot,filtro)=>out.push({tag,tit,txt,vai,rot,filtro});
+  const agora=L.filter(l=>bomAlvo(l)&&l[3]==="Visitar agora"), fortes=L.filter(l=>bomAlvo(l)&&l[2][0]==="A");
+  if(fortes.length)por("Conquista",agora.length?`${n(agora.length)} clientes ${agora.length>1?"estão":"está"} na hora de visitar`:`${n(fortes.length)} clientes têm prioridade A ou A+`,agora.length?`Prioridade A ou A+ e dentro do ritmo de recompra. Ao todo, ${n(fortes.length)} têm prioridade alta.`:"Nenhum está na janela de recompra pela base atual. Comece pelos de maior nota.","Mesa de Ataque","Abrir a Mesa");
+  const ed=editaisAte(15);
+  if(LIC)por("Licitação",ed.length?`${n(ed.length)} ${ed.length>1?"editais encerram":"edital encerra"} em até 15 dias`:"Nenhum edital encerra em 15 dias",ed.length?`O primeiro fecha em ${dataBR(ed[0].encerra)}, em ${ed[0].municipio}. Vale para Minas inteira.`:`Última coleta em ${dataBR(LIC.coletado)}.`,"Licitações","Ver editais");
+  const cid=maiores(u,MUN);let ac=0,q=0;while(q<cid.length&&ac<u.length*.5)ac+=cid[q++][1];
+  if(cid.length>1)por("Território",q===1?`Uma cidade concentra metade da demanda`:`${n(q)} de ${n(cid.length)} cidades somam metade da demanda`,`A maior é ${D.dims.mun[cid[0][0]]}, com ${n(cid[0][1])} unidades em 12 meses.`,"Inteligência Geo","Ver onde entrar");
+  const mod=maiores(u.map(r=>[oferta(r)[0]]),0);
+  if(mod.length)por("Produto",`${mod[0][0]} é o modelo com mais espaço`,`${n(mod[0][1])} de ${n(u.length)} unidades em 12 meses estão na faixa dele.`,"Oportunidade JAC","Ver o mercado dele",["jac",mod[0][0]]);
+  const so=linha==="ambas"?u.filter(r=>!oferta(r,"diesel")[0]).length:0;
+  if(so)por("Elétrico",`${n(so)} unidades só têm resposta com JAC elétrico`,"Vans e leves até 3,9 t. Confirme rota e recarga antes de propor.","Simulador TCO","Simular o custo");
+  if(GESTAO){const pj=u.filter(r=>r[CLI]>=0), c=maiores(pj,CLI), t10=c.slice(0,10).reduce((t,x)=>t+x[1],0);
+    if(c.length>10)por("Concentração",`Dez compradores levam ${pct(t10,u.length)} da demanda em 12 meses`,"Contas desse porte pedem negociação uma a uma, não rota de visita.","Evolução e compradores","Ver compradores")}
+  por("Dados","A base não cobre todas as marcas por igual","Use volume para escolher onde e quem atacar. Não leia como participação de mercado.","Governança","Ver a cobertura");
+  return out;
+}
+function vTorre(rs){
+  const L=listaAlvos(filtrar(true)), u=ultimos12().filter(alvo_), p={rua:0,corporativo:0,licitacao:0,fora:0};
+  for(const r of u)p[publico(r)]++;
+  const top=visitarAgora(L).slice(0,5), cid=maiores(u,MUN);
+  const compradores=maiores(u.filter(r=>r[CLI]>=0),CLI).slice(0,8), maior=PUBLICOS.map(([k,r])=>[r,p[k]]).sort((a,b)=>b[1]-a[1])[0];
+  return `<section class="card manchete"><h2>${n(u.length)} veículos em disputa em 12 meses, ${n(p.rua)} no mercado de rua</h2><p class="mu">${esc(ondeEstou())}. Maior público: ${maior[0].toLowerCase()}, ${pct(maior[1],u.length)}. Base parcial, não é o mercado total.</p></section>
+  <div class="ct"><div class="ct-a">${card("Demanda mês a mês, por público",graficoMensal(),"Últimos 24 meses da base. Ignora Ano e Período. A cobertura das marcas muda entre os meses: não leia como tendência do mercado.")}
+  ${card("Cidades com mais demanda",barras(cid.map(([k,q])=>[D.dims.mun[k],q,"unidades em 12 meses",k]),"mun",8),"Últimos 12 meses. Clique para filtrar.")}
+  ${card("Demanda por modelo JAC",barras(porModelo(u),"jac",8),"Unidades de concorrentes na faixa de cada modelo, últimos 12 meses.")}
+</div>
+  <div class="ct-b">${card("O que merece sua atenção",`<ol class="lista">${atencoes(L).map(a=>`<li class="alerta-ct"><span class="tag">${a.tag}</span><b>${esc(a.tit)}</b><p>${esc(a.txt)}</p><button type="button" class="link" data-vai="${esc(a.vai)}"${a.filtro?` data-vf="${a.filtro[0]}" data-vv="${esc(a.filtro[1])}"`:""}>${a.rot}</button></li>`).join("")}</ol>`)}</div></div>
+  <div class="grid">${card("Visitar esta semana",top.length?`<ol class="lista">${top.map(itemVisita).join("")}</ol>`:'<p class="mu">Nenhum cliente neste filtro.</p>',"Toque no cliente para abrir o dossiê.")}
+  ${card("Maiores compradores",compradores.length?`<ol class="lista">${compradores.map(([k,q])=>`<li><button type="button" class="visita" data-dos="${k}"><b>${esc(D.clientes[k])}</b><span>${PUBLICOS.find(x=>x[0]===publicoClientes().get(k))[1]}</span><em>${n(q)}</em></button></li>`).join("")}</ol>`:'<p class="mu">Nenhum comprador identificado.</p>',(GESTAO?"":"Só a sua carteira. ")+"Unidades em 12 meses que a JAC pode disputar.")}</div>`;
+}
+
+// Origem de cada indicador: fórmula, fonte e o que fica de fora
+const ORIGEM=[
+  ["Unidades de outras marcas cujo segmento e tração têm um JAC equivalente.","Ambulâncias, fora de estrada 6x4, 8x2, 8x4, cavalo mecânico e faixas sem modelo JAC.","Respeita todos os filtros."],
+  ["Endereçável com data nos 365 dias até a referência.","O mesmo do endereçável.","Ignora Ano e Período."],
+  ["Endereçável do ano até a referência, dividido pelo mesmo trecho do ano anterior, menos 1.","Não é exibido com a base cortada na exportação: a queda seria do arquivo, não do mercado.","Ignora Ano e Período."],
+  ["Empresas diferentes, pela raiz do CNPJ, com ao menos uma unidade endereçável.","Pessoa física e registros sem CNPJ. Para o vendedor, só a carteira dele.","Respeita todos os filtros."],
+  ["Clientes cuja atividade econômica indica uso urbano e que compraram na faixa de um JAC elétrico.","Rota, autonomia e recarga: a base não informa. Para o vendedor, só a carteira dele.","Respeita todos os filtros."],
+  ["Unidades de clientes de rua nos últimos 12 meses, vezes o percentual do cenário.","Locadoras, contas com 10 unidades ou mais, órgãos públicos, revendas e bancos. É hipótese, não previsão.","Ignora Ano e Período."]];
+function abrirOrigem(i){
+  const c=$(`#kpis [data-kpi="${i}"]`), [formula,fora,filtro]=ORIGEM[i], d=$("#origem"), ativos=[...document.querySelectorAll("#chips button")].map(b=>b.textContent.replace(" ✕",""));
+  d.innerHTML=`<div class="dcab"><div><p class="mu">De onde vem</p><h2>${c.children[0].innerHTML}: ${c.children[1].innerHTML}</h2></div><button type="button" id="fecha-origem">Fechar</button></div>
+  <dl>${[["Fórmula",formula],["Fonte",`${n(D.meta.total)} emplacamentos de ${D.meta.ini} a ${D.meta.ref}, com cadastro da Receita Federal e malha do IBGE.`],["Fica de fora",fora],["Filtros ativos",[ondeEstou(),linha==="ambas"?"diesel e elétrico":"só "+(linha==="diesel"?"diesel":"elétrico"),...ativos].join(", ")+". "+filtro]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+  d.showModal();
+}
+
+// Inteligência Geo: onde e como entrar
+function vGeo(){
+  const u=ultimos12().filter(alvo_);
+  const linhas=[...grupo(u,MUN)].map(([m,v])=>{
+    const c=maiores(v.filter(r=>r[CLI]>=0),CLI), peso=100*(c[0]?.[1]||0)/v.length, rua=v.filter(r=>publico(r)==="rua").length, pub=maisComum(v.map(publico)), km=COD(m)?.distKm??null, nome=D.dims.mun[m];
+    const sem=/^(NÃO INFORMADO|SEDE FORA)/.test(nome);
+    const como=sem?"Sem cidade definida":rua>=10?"Rota de visitas":v.length>=10?"Conta a conta":v.length>=3?"Encaixar em rota vizinha":"Contato remoto";
+    return GESTAO?[nome,v.length,c.length,peso,PUBLICOS.find(x=>x[0]===pub)[1],rua,km,como]:[nome,v.length,c.length,rua,km,como];
+  }).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const fim=linhas[0]?.length-1, resumo=["Rota de visitas","Conta a conta","Encaixar em rota vizinha","Contato remoto","Sem cidade definida"].map(k=>{const x=linhas.filter(l=>l[fim]===k);return [k,x.length,x.reduce((t,l)=>t+l[1],0),x.reduce((t,l)=>t+l[fim-2],0)]}).filter(l=>l[1]);
+  const p1=v=>dec(v)+"%";
+  return cartaoMapa()+`<div class="grid">${card("Como abordar o território",tabela("geores",[["Abordagem"],["Cidades",n],["Unidades em 12 meses",n],["De rua",n]],resumo),"Rota: 10 unidades ou mais de clientes de rua em 12 meses. Conta a conta: 10 ou mais no total, com pouca rua. Rota vizinha: 3 a 9. Remoto: até 2.")}
+  ${GESTAO?card("Volume x concentração",dispersao(linhas.filter(l=>l[fim]!=="Sem cidade definida")),"Cada ponto é uma cidade. À direita, mais demanda. No alto, um só comprador pesa mais. Clique para filtrar."):""}</div>`+
+  card("Cidades",tabela("geo",GESTAO?[["Município"],["Unid. 12 meses",n],["Compradores PJ",n],["Peso do maior",p1],["Público principal"],["De rua",n],["Km de BH",n],["Como abordar"]]:[["Município"],["Unid. 12 meses",n],["Clientes seus",n],["De rua",n],["Km de BH",n],["Como abordar"]],linhas,600),
+    "Ignora Ano e Período. "+(GESTAO?"Peso do maior: parte da demanda da cidade que veio de um único CNPJ.":"A concentração por comprador aparece só na visão da gestão."));
+}
+function dispersao(linhas){
+  const W=celular()?480:760, H=320, x0=44, y0=16, base=H-34, mx=Math.log10(Math.max(10,...linhas.map(l=>l[1]))), X=v=>x0+(W-x0-12)*Math.log10(v)/mx, Y=v=>base-(base-y0)*v/100;
+  const marcasX=[1,10,100,1000,10000].filter(v=>Math.log10(v)<=mx);
+  return `<svg class="serie pontos" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cidades por volume e peso do maior comprador. Os mesmos dados estão na tabela abaixo.">${[0,40,100].map(v=>`<line x1="${x0}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`).join("")}${marcasX.map(v=>`<text x="${X(v)}" y="${H-12}" text-anchor="middle">${n(v)}</text>`).join("")}${
+    linhas.map(l=>`<circle data-f="mun" data-v="${D.dims.mun.indexOf(l[0])}" cx="${X(l[1]).toFixed(1)}" cy="${Y(l[3]).toFixed(1)}" r="${l[1]>=10?6:4}"><title>${esc(l[0])}: ${n(l[1])} unidades, maior comprador ${dec(l[3])}%</title></circle>`).join("")}${
+    linhas.slice(0,3).map(l=>`<text x="${Math.min(X(l[1]),W-60).toFixed(0)}" y="${(Y(l[3])-10).toFixed(0)}" text-anchor="middle">${esc(l[0])}</text>`).join("")}</svg>`;
+}
+
+// Segmentação: que ramo compra, quanto é de rua e com qual JAC responder
+function vSegm(){
+  if(!D.segCli)return card("Segmentação",'<p class="mu">Esta carga não tem segmentos. Importe a base de novo.</p>');
+  const u=ultimos12().filter(alvo_), pj=u.filter(r=>r[CLI]>=0), rua=v=>v.filter(r=>publico(r)==="rua").length;
+  const g=new Map();for(const r of pj){const s=segCli(r[CLI]);g.has(s)?g.get(s).push(r):g.set(s,[r])}
+  const linhas=[...g].map(([s,v])=>{const c=new Set(v.map(r=>r[CLI])).size;return [s,c,v.length,rua(v),v.length/c,maisComum(v.map(r=>oferta(r)[0])),100*maiores(v,CLI)[0][1]/v.length]}).sort((a,b)=>b[3]-a[3]||b[2]-a[2]||a[0].localeCompare(b[0]));
+  const lider=linhas.find(l=>l[3]), totRua=rua(pj), mods=porModelo(pj).filter(x=>x[1]).slice(0,8).map(x=>x[0]);
+  const quadro=linhas.filter(l=>l[2]>=10).map(l=>{const v=g.get(l[0]);return [l,mods.map(m=>v.filter(r=>oferta(r)[0]===m).length)]});
+  const cidadeDe=k=>maisComum(D.linhas.filter(r=>r[CLI]===k).map(r=>r[MUN]));
+  // só quem o sistema deixa corrigir: alvo da JAC, com cidade principal na área
+  const corrigivel=k=>publicoClientes().get(k)!=="fora"&&!inativa(k)&&(!window.USUARIO||D.area[cidadeDe(k)]);
+  const fraco=["Serviços e outros","Sem cadastro"], rev=maiores(pj.filter(r=>fraco.includes(segCli(r[CLI]))),CLI).filter(x=>x[1]>1&&corrigivel(x[0])).map(([k,q])=>[D.clientes[k],q,infoCli(k)?.cnaeDesc||"não informado",PUBLICOS.find(x=>x[0]===publicoClientes().get(k))[1],k]);
+  return `<section class="card manchete"><h2>${F.ativ&&lider?`${esc(lider[0])}: ${n(lider[3])} unidades de rua em 12 meses`:lider?`${esc(lider[0])} lidera a demanda de rua: ${n(lider[3])} de ${n(totRua)} unidades`:"Nenhuma demanda de rua neste filtro"}</h2><p class="mu">${esc(ondeEstou())}, últimos 12 meses. ${GESTAO?"Só empresas: pessoa física fica fora.":"Só os clientes da sua carteira."} Base parcial, não é o mercado total.</p></section>
+  ${card("Demanda de rua por segmento",barras(linhas.filter(l=>l[3]).map(l=>[l[0],l[3],"unidades de rua",l[0]]),"ativ",12),"Clique para filtrar todas as telas por esse segmento.")}${vao}
+  ${card("Com qual JAC responder",quadro.length?`<div class="calor"><table><thead><tr><th>Segmento</th>${mods.map(m=>`<th>${esc(m)}</th>`).join("")}</tr></thead><tbody>${quadro.map(([l,v])=>{const t=Math.max(1,...v);return `<tr><td>${esc(l[0])}</td>${v.map(q=>`<td style="background:rgba(37,125,224,${(.55*q/t).toFixed(2)})">${n(q)}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>`:'<p class="mu">Nenhum segmento com 10 unidades neste filtro.</p>',"Unidades compradas na faixa de cada modelo JAC. Cor mais forte: o modelo com mais espaço dentro do segmento. Só segmentos com 10 unidades ou mais. Inclui grandes contas e órgãos públicos.")}${vao}`+
+  card("Segmentos",tabela("segm",[["Segmento",(v,l)=>`<button type="button" class="link" data-f="ativ" data-v="${esc(v)}">${esc(v)}</button>`],["Clientes",n],["Unid. 12 meses",n],["De rua",n],["Unid. por cliente",v=>dec(v)],["JAC com mais espaço"],["Peso do maior",v=>dec(v)+"%"]],linhas),
+    "Segmento vem da atividade econômica principal na Receita Federal. Ela pode não ser o uso real do veículo: confirme na visita. Ignora Ano e Período. Não muda a carteira do vendedor. Peso do maior: parte das unidades que veio de um único cliente.")+vao+
+  card("Atividade pouco clara: conferir",rev.length?tabela("segrev",[["Cliente",(v,l)=>`<button type="button" class="link" data-dos="${l[4]}">${esc(v)}</button>`],["Unid. 12 meses",n],["Atividade na Receita"],["Público"]],rev,30):'<p class="mu">Nenhum caso neste filtro.</p>',
+    "Clientes com 2 unidades ou mais em \"Serviços e outros\" ou sem cadastro. "+(window.USUARIO?"Abra o dossiê para corrigir o segmento.":"A correção é feita no sistema com login."));
+}
+
+// ---------- Simulador TCO ----------
+const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const lerGuardado=(k,padrao)=>{try{return JSON.parse(localStorage.getItem(k))||padrao}catch(e){return padrao}};
+// o que veio do navegador pode estar velho ou estragado: só entra o que tem a forma certa
+const limpo=(o,energia)=>{const r=energia?{energia:["diesel","eletrico"].includes(o?.energia)?o.energia:energia}:{};
+  for(const [k,v] of Object.entries(o&&typeof o==="object"?o:{}))if(k==="modelo"?typeof v==="string":Number.isFinite(v)&&v>=0)r[k]=k==="modelo"?v.slice(0,60):v;return r};
+const tcoPadrao=()=>({a:{energia:"eletrico"},b:{energia:"diesel"},c:{meses:60}});
+const lerTco=g=>g&&typeof g==="object"?{a:limpo(g.a,"eletrico"),b:limpo(g.b,"diesel"),c:{meses:60,...limpo(g.c)}}:tcoPadrao();
+let TCO=lerTco(lerGuardado("jac_tco",null));
+// custo de um veículo no período; o que falta é devolvido, nunca estimado
+function tcoCalc(v,c){
+  const faltam=[], z=x=>+x||0, energia=v.energia==="eletrico"?c.kwh:c.diesel;
+  for(const [ok,nome] of [[v.preco>0,"preço do veículo"],[v.consumo>0,"consumo"],[energia>0,v.energia==="eletrico"?"preço do kWh":"preço do diesel"],[c.km>0,"km por mês"],[c.meses>0,"meses de uso"]])if(!ok)faltam.push(nome);
+  if(z(c.taxa)>0&&!(c.prazo>0))faltam.push("prazo do financiamento");
+  if(faltam.length)return {faltam};
+  const km=c.km*c.meses, i=z(c.taxa)/100, P=i&&c.prazo>0?v.preco*(1-Math.min(100,z(c.entrada))/100):0, q=c.prazo, k=Math.min(q||0,c.meses);
+  let juros=0;
+  if(P>0){const pmt=P*i/(1-Math.pow(1+i,-q)), saldo=P*Math.pow(1+i,k)-pmt*(Math.pow(1+i,k)-1)/i;juros=pmt*k-(P-saldo)}
+  const porKm=(v.energia==="eletrico"?v.consumo*energia:energia/v.consumo), anos_=c.meses/12;
+  const partes={"Compra menos revenda":v.preco*(1-Math.min(100,z(v.revenda))/100),"Juros":juros,"Energia ou diesel":km*porKm,"Manutenção":km*z(v.manut),"Pneus":km*z(v.pneus),"Seguro":v.preco*z(v.seguro)/100*anos_,"Impostos e taxas":z(v.imposto)*anos_};
+  const total=Object.values(partes).reduce((t,x)=>t+x,0), variavel=porKm+z(v.manut)+z(v.pneus);
+  return {faltam,partes,total,porKm:total/km,mensal:total/c.meses,variavel,fixo:total-variavel*km};
+}
+// km por mês em que os dois custam o mesmo; null quando não há cruzamento
+function tcoEquilibrio(a,b,c){
+  const A=tcoCalc(a,c), B=tcoCalc(b,c);if(A.faltam.length||B.faltam.length||A.variavel===B.variavel)return null;
+  const k=(A.fixo-B.fixo)/((B.variavel-A.variavel)*c.meses);return k>0&&isFinite(k)?k:null;
+}
+const CAMPOS_V=[["preco","Preço do veículo (R$)"],["consumo","Consumo"],["manut","Manutenção (R$/km)"],["pneus","Pneus (R$/km)"],["seguro","Seguro (% do preço ao ano)"],["imposto","IPVA e taxas (R$/ano)"],["revenda","Valor de revenda (% do preço)"]];
+const CAMPOS_C=[["km","Km por mês"],["meses","Meses de uso"],["pior","Km no pior dia"],["diesel","Diesel (R$/litro)"],["kwh","Energia (R$/kWh)"],["entrada","Entrada (%)"],["taxa","Juros (% ao mês)"],["prazo","Prazo (meses)"]];
+const campoNum=(nome,rot,val)=>`<label>${rot}<input name="${nome}" type="number" step="any" min="0" inputmode="decimal" value="${esc(val??"")}"></label>`;
+const seletorEnergia=(nome,val)=>`<label>Energia<select name="${nome}"><option value="diesel">Diesel</option><option value="eletrico" ${val==="eletrico"?"selected":""}>Elétrico</option></select></label>`;
+const modelosJac=val=>`<option value="">Escolha</option>${(INFO?.modelos||[]).map(m=>`<option ${m.nome===val?"selected":""}>${esc(m.nome)}</option>`).join("")}`;
+const rotConsumo=e=>e==="eletrico"?"Consumo (kWh/km)":"Consumo (km/litro)";
+function vTco(){
+  const bloco=(id,tit)=>`<fieldset><legend>${tit}</legend><div class="campos">${id==="a"?`<label>Modelo<select name="a.modelo">${modelosJac(TCO.a.modelo)}</select></label>`:`<label>Modelo<input name="b.modelo" value="${esc(TCO.b.modelo||"")}" maxlength="60" autocomplete="off"></label>`}${seletorEnergia(id+".energia",TCO[id].energia)}${CAMPOS_V.map(([k,r])=>campoNum(id+"."+k,k==="consumo"?rotConsumo(TCO[id].energia):r,TCO[id][k])).join("")}</div></fieldset>`;
+  return card("Custo total: JAC x concorrente",`<form id="tco2" class="simul">${`<fieldset><legend>Operação e financiamento</legend><div class="campos">${CAMPOS_C.map(([k,r])=>campoNum("c."+k,r,TCO.c[k])).join("")}</div></fieldset>`}<div class="lado-a-lado">${bloco("a","JAC")}${bloco("b","Concorrente")}</div></form>`,
+    "Use números da proposta e da operação do cliente. O simulador não preenche valores por você: campo opcional vazio conta como zero nos dois lados. Os dados ficam só neste navegador.")+vao+
+    `<section class="card" id="tco2-res" aria-live="polite">${tcoResultado()}</section>`+vao+'<div class="acoes"><button type="button" id="imprimir">Imprimir ou salvar PDF</button><button type="button" id="limpa-tco">Limpar simulação</button></div>';
+}
+let avisoTco="";
+// só completa um lado que já é do mesmo modelo; modelo diferente começa do zero
+function levarAoTco(t){
+  const precos={};avisoTco="";
+  for(const x of ["a","b"]){
+    const v=t[x], modelo=x==="b"||(INFO?.modelos||[]).some(m=>m.nome===v.modelo)?v.modelo||"":"";
+    TCO[x]={...(modelo&&modelo===TCO[x].modelo?TCO[x]:{}),modelo,energia:v.energia,consumo:Math.round(testeVeiculo(v).consumo*1000)/1000};
+    if(v.preco>0)(precos[v.energia==="eletrico"?"kwh":"diesel"]??=new Set()).add(v.preco);
+  }
+  for(const [k,q] of Object.entries(precos))if(q.size===1)TCO.c[k]=[...q][0];else{delete TCO.c[k];avisoTco="O teste tinha preços diferentes de "+(k==="kwh"?"energia":"diesel")+" para os dois veículos. Informe um só."}
+}
+function tcoResultado(){
+  const nota=avisoTco?`<p class="alerta">${avisoTco}</p>`:"";
+  const {a,b,c}=TCO, A=tcoCalc(a,c), B=tcoCalc(b,c), nA=esc("JAC "+(a.modelo||"")).trim(), nB=esc(b.modelo||"Concorrente");
+  if(A.faltam.length||B.faltam.length)return nota+`<h2>Resultado</h2><p>Preencha para calcular:</p><ul>${[...new Set([...A.faltam.map(x=>x+(/preço do veículo|consumo/.test(x)?" (JAC)":"")),...B.faltam.map(x=>x+(/preço do veículo|consumo/.test(x)?" (concorrente)":""))])].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  const dif=B.total-A.total, eq=tcoEquilibrio(a,b,c), topo=Math.max(...Object.values(A.partes),...Object.values(B.partes),1), f=ficha(a.modelo), aut=a.energia==="eletrico"?num((spec(f,"Autonomia")||"").replace(/^\D+/,"")):NaN;
+  const soUm=CAMPOS_V.slice(2).filter(([k])=>!!+a[k]!==!!+b[k]).map(([,r])=>r.replace(/ \(.*/,"").toLowerCase()), avisos=[];
+  if(soUm.length)avisos.push(`Preenchido só de um lado: ${soUm.join(", ")}. A comparação fica desigual.`);
+  if(aut&&+c.pior>aut*.8)avisos.push(`O pior dia (${n(+c.pior)} km) passa de 80% da autonomia de ficha (${n(aut)} km). Preveja recarga no meio do dia ou outro modelo.`);
+  if(a.energia==="eletrico"&&!+c.pior)avisos.push("Informe o km no pior dia para conferir a autonomia do elétrico.");
+  const varia=(rot,m)=>{const x={...c,...m};return [rot,tcoCalc(b,x).total-tcoCalc(a,x).total]}, sens=[varia("Rodando 20% menos",{km:c.km*.8}),varia("Rodando 20% mais",{km:c.km*1.2}),...(+c.diesel?[varia("Diesel 10% mais caro",{diesel:c.diesel*1.1})]:[]),...(+c.kwh?[varia("Energia 10% mais cara",{kwh:c.kwh*1.1})]:[])];
+  const frase=d=>Math.abs(d)<1?"empate":(d>0?"JAC economiza ":"JAC custa mais ")+reais(Math.abs(d));
+  // fora desta faixa o cruzamento existe na conta, não na operação
+  const quando=eq&&eq>=100&&eq<=30000?`Os dois custam o mesmo rodando ${n(eq)} km por mês. ${A.variavel<B.variavel?"Acima disso, o JAC ganha.":"Abaixo disso, o JAC ganha."}`:
+    Math.abs(dif)<1?"Os dois têm o mesmo custo com estes valores.":`Entre 100 e 30.000 km por mês não há virada: o ${dif>0?"JAC":"concorrente"} é mais barato em toda a faixa.`;
+  return nota+`<h2>${frase(dif)} em ${n(+c.meses)} meses</h2><div class="placar"><div><span class="mu">${nA}</span><b>${reais(A.total)}</b><span class="mu">${reais(A.porKm,2)} por km · ${reais(A.mensal)} por mês</span></div><div><span class="mu">${nB}</span><b>${reais(B.total)}</b><span class="mu">${reais(B.porKm,2)} por km · ${reais(B.mensal)} por mês</span></div></div>
+  ${avisos.map(x=>`<p class="alerta">${esc(x)}</p>`).join("")}
+  <div class="tab calor"><table><thead><tr><th>Custo</th><th>${nA}</th><th>${nB}</th><th>Diferença</th></tr></thead><tbody>${Object.keys(A.partes).map(k=>`<tr><td>${k}</td>${[A,B].map((x,i)=>`<td><i class="fio s${i}" style="width:${(60*x.partes[k]/topo).toFixed(0)}px"></i>${reais(x.partes[k])}</td>`).join("")}<td>${reais(B.partes[k]-A.partes[k])}</td></tr>`).join("")}</tbody></table></div>
+  <h2 class="sub">Quando vale a pena</h2><p>${quando}</p>
+  <ul>${sens.map(([r,d])=>`<li>${r}: ${frase(d)}.</li>`).join("")}</ul>`;
+}
+
+// ---------- Teste em campo ----------
+let TESTE={a:{energia:"diesel"},b:{energia:"diesel"}};
+function testeVeiculo(v){
+  if(!(v.km>0&&v.gasto>0))return null;
+  const ele=v.energia==="eletrico", custo=v.preco>0?v.gasto*v.preco/v.km:null;
+  return {consumo:ele?v.gasto/v.km:v.km/v.gasto,rot:ele?"kWh/km":"km/l",custo,tkm:custo!=null&&v.carga>0?custo/(v.carga/1000):null,vel:v.tempo>0?v.km/v.tempo:null};
+}
+const lerTestes=g=>(Array.isArray(g)?g:[]).filter(t=>t&&typeof t==="object").map(t=>({rota:String(t.rota??"").slice(0,120),data:/^\d{4}-\d\d-\d\d$/.test(t.data)?t.data:"",a:limpo(t.a,"diesel"),b:limpo(t.b,"diesel")})).filter(t=>testeVeiculo(t.a)&&testeVeiculo(t.b));
+let TESTES=lerTestes(lerGuardado("jac_testes",[]));
+const CAMPOS_T=[["carga","Carga transportada (kg)"],["km","Km rodados"],["gasto","Litros ou kWh gastos"],["tempo","Tempo rodando (horas)"],["preco","Preço do litro ou kWh (R$)"]];
+function testeResultado(){
+  const A=testeVeiculo(TESTE.a), B=testeVeiculo(TESTE.b);
+  if(!A||!B)return "<h2>Resultado</h2><p>Preencha km rodados e consumo dos dois veículos.</p>";
+  const avisos=[], dif=(x,y)=>x>0&&y>0&&Math.abs(x-y)/Math.max(x,y);
+  if(dif(+TESTE.a.km,+TESTE.b.km)>.05)avisos.push("As distâncias diferem mais de 5%: o teste não é comparável. Repita na mesma rota.");
+  if(!(TESTE.a.carga>0&&TESTE.b.carga>0))avisos.push("Informe a carga dos dois: sem isso o consumo não é comparável.");
+  else if(dif(+TESTE.a.carga,+TESTE.b.carga)>.1)avisos.push("As cargas diferem mais de 10%: compare o custo por tonelada-km, não o consumo.");
+  const v=(x,f)=>x==null?"não informado":f(x);
+  return `<h2>${A.custo!=null&&B.custo!=null?`Energia do JAC custou ${dec(100*Math.abs(A.custo/B.custo-1),0)}% ${A.custo<=B.custo?"menos":"mais"} por km`:"Resultado"}</h2>${avisos.map(x=>`<p class="alerta">${x}</p>`).join("")}
+  <div class="tab calor"><table><thead><tr><th>Medida</th><th>JAC</th><th>Concorrente</th></tr></thead><tbody>${[["Consumo",x=>dec(x.consumo,2)+" "+x.rot],["Energia por km",x=>v(x.custo,y=>reais(y,2))],["Energia por tonelada-km",x=>v(x.tkm,y=>reais(y,2))],["Velocidade média",x=>v(x.vel,y=>dec(y,0)+" km/h")]].map(([r,f])=>`<tr><td>${r}</td><td>${f(A)}</td><td>${f(B)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function vTeste(){
+  const bloco=(id,tit)=>`<fieldset><legend>${tit}</legend><div class="campos"><label>Modelo<input name="${id}.modelo" value="${esc(TESTE[id].modelo||"")}" maxlength="60" autocomplete="off"${id==="a"?' list="lista-jac"':""}></label>${seletorEnergia(id+".energia",TESTE[id].energia)}${CAMPOS_T.map(([k,r])=>campoNum(id+"."+k,r,TESTE[id][k])).join("")}</div></fieldset>`;
+  return card("Coleta do teste",`<form id="campo-teste" class="simul"><datalist id="lista-jac">${(INFO?.modelos||[]).map(m=>`<option value="${esc(m.nome)}">`).join("")}</datalist><div class="campos"><label>Data<input name="data" type="date" value="${esc(TESTE.data||"")}"></label><label>Empresa e rota<input name="rota" value="${esc(TESTE.rota||"")}" maxlength="120" autocomplete="off"></label></div><div class="lado-a-lado">${bloco("a","JAC")}${bloco("b","Concorrente")}</div></form>`,
+    "Mesma rota, mesma carga e motoristas orientados do mesmo jeito. Não registre CPF nem dado pessoal. Fica só neste navegador: exporte o CSV para guardar.")+vao+
+  `<section class="card" id="teste-res" aria-live="polite">${testeResultado()}</section>`+vao+'<div class="acoes"><button type="button" id="salva-teste">Salvar teste</button><span id="teste-aviso" class="mu" role="status"></span><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>'+
+  card("Testes salvos",TESTES.length?tabela("testes",[["Rota",v=>esc(v||"sem descrição")],["Data",dataBR],["JAC"],["Consumo JAC"],["Concorrente"],["Consumo concorrente"],["Ações",v=>`<button type="button" class="link" data-teste-tco="${v}">Levar ao TCO</button> <button type="button" class="link" data-teste-fora="${v}">Excluir</button>`]],
+    TESTES.map((t,i)=>{const A=testeVeiculo(t.a),B=testeVeiculo(t.b);return [t.rota||"",t.data||"",t.a.modelo||"JAC",dec(A.consumo,2)+" "+A.rot,t.b.modelo||"Concorrente",dec(B.consumo,2)+" "+B.rot,i]})):'<p class="mu">Nenhum teste salvo neste navegador.</p>');
+}
+
+// ---------- Briefing ----------
+function vBriefing(rs){
+  const [mes]=D.meta.refMD, ano=D.meta.refAno, doMes=filtrar(true).filter(r=>alvo_(r)&&r[ANO]===ano&&r[MES]===mes), u=ultimos12().filter(alvo_);
+  const lista=(a,f)=>a.length?`<ul>${a.map(f).join("")}</ul>`:'<p class="mu">Sem registro neste recorte.</p>', top=visitarAgora(listaAlvos(filtrar(true))).slice(0,5), ed=editaisAte(15);
+  return `<article class="card" id="briefing"><p class="mu">Briefing comercial JAC · ${esc(ondeEstou())} · dados até ${D.meta.ref}</p><h2>${n(doMes.length)} unidades em disputa em ${MESES_NOME[mes-1]} de ${ano}</h2>
+  <p>Em 12 meses foram ${n(u.length)}, média de ${n(u.length/12)} por mês.</p>
+  <h3>Onde aconteceu</h3>${lista(maiores(doMes,MUN).slice(0,5),([k,q])=>`<li>${esc(D.dims.mun[k])}: ${n(q)}</li>`)}
+  <h3>Quem comprou mais${GESTAO?"":" na sua carteira"}</h3>${lista(maiores(doMes.filter(r=>r[CLI]>=0),CLI).slice(0,5),([k,q])=>`<li><button type="button" class="link" data-dos="${k}">${esc(D.clientes[k])}</button>: ${n(q)}, ${PUBLICOS.find(x=>x[0]===publicoClientes().get(k))[1].toLowerCase()}</li>`)}
+  <h3>Modelo JAC para responder</h3>${lista(porModelo(doMes).filter(x=>x[1]).slice(0,5),([m,q])=>`<li>${esc(m)}: ${n(q)}</li>`)}
+  <h3>Visitar esta semana</h3>${lista(top,l=>`<li><button type="button" class="link" data-dos="${l[15]}">${esc(l[0])}</button>, ${esc(l[11])}: levar ${esc(l[4])}. ${esc(l[9])}.</li>`)}
+  ${LIC?`<h3>Editais que encerram em 15 dias</h3>${lista(ed,e=>`<li>${dataBR(e.encerra)}, ${esc(e.municipio)}: ${esc(e.objeto.length>110?e.objeto.slice(0,110)+"…":e.objeto)}</li>`)}`:""}
+  <h3>Cuidados</h3><ul><li>A base é parcial: use para decidir onde agir, não como participação de mercado.</li>${doMes.length>2*u.length/12?"<li>O mês está bem acima da média. Pode ser compra concentrada ou cobertura maior do arquivo: confira os compradores.</li>":""}<li>Ciclo de recompra é estimativa pelo histórico registrado.</li><li>O briefing ignora os filtros Ano e Período.</li></ul></article>`+vao+
+  '<div class="acoes"><button type="button" id="imprimir">Imprimir ou salvar PDF</button><button type="button" id="copia-briefing">Copiar texto</button><span id="copiou" class="mu" role="status"></span></div>';
+}
+
+// ---------- Governança ----------
+function vGov(){
+  const m=D.meta, semMun=D.linhas.filter(r=>D.dims.mun[r[MUN]]==="NÃO INFORMADO").length, sede=D.linhas.filter(r=>/^SEDE FORA/.test(D.dims.mun[r[MUN]])).length, jac=D.linhas.filter(ehJac).length, as=anos();
+  const cob=D.dims.marca.map((nome,k)=>{const v=D.linhas.filter(r=>r[MARCA]===k);return {nome,anos:as.map(a=>v.filter(r=>r[ANO]===a).length),t:v.length}}).sort((a,b)=>b.t-a.t);
+  const checks=[["Registros JAC",`${n(jac)} emplacamentos JAC`,jac?"Já dá para medir conquista":"Esperado em marca entrante. O sistema mede o que há para conquistar"],
+    ["Exportação nacional",m.cortado?"Cortada no limite do arquivo":"Completa",m.cortado?"Sem variação anual e sem percentual por marca":"Sem restrição"],
+    ["Sem município",n(semMun),"Contam no total, não no território"],["Sede fora de Minas",n(sede),"Compra registrada no estado, cliente de fora"],
+    ["Pessoa física",n(m.pf),"Conta em volume, fora das listas"],["Preço repetido",n(m.precoRepetido),"Preço da base não é usado"],
+    ["Cadastro da Receita",`${n(m.enriquecimento?.cnpjEnriquecidos)} de ${n(m.enriquecimento?.cnpjTotal)} empresas`,"Inativas saem da lista de alvos"],
+    ["Licitações",LIC?`${n(LIC.editais.length)} editais, coleta de ${dataBR(LIC.coletado)}`:"Sem coleta",LIC?.falhas.length?"Coleta incompleta":"Filtro lê o texto do objeto"]];
+  const pronto="Pronto", falta="Falta fonte", mods=[["Control Tower, Mercado e Território",pronto,"Emplacamentos"],["Segmentação de clientes, alvos e recorrência",pronto,"Emplacamentos e Receita Federal"],["Inteligência Geo",pronto,"Emplacamentos e IBGE"],["Simulador TCO e Teste em campo",pronto,"Valores digitados na proposta"],["Licitações abertas",pronto,"PNCP"],["Briefing",pronto,"Emplacamentos e PNCP"],
+    ["Carteira e funil","No sistema com login","Visitas e propostas registradas pela equipe"],["Faturamento",falta,"Planilha de vendas JAC da Tecar"],["Estoque",falta,"Planilha de estoque JAC da Tecar"],["Preços · Comparativo",falta,"Tabela JAC e propostas de concorrentes: o preço da base se repete em bloco"],["Preços vencedores em licitação","A construir","Resultados do PNCP"]];
+  const quadro=(id,cab,l)=>`<div class="calor" id="${id}"><table><thead><tr>${cab.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${l.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const topo=Math.max(1,...cob.flatMap(c=>c.anos));
+  return card("Módulos e o que cada um precisa",tabela("modulos",[["Módulo"],["Situação",v=>`<span class="tag ${v===pronto?"ok":""}">${v}</span>`],["De onde vêm os dados"]],mods),"Módulo sem fonte não aparece no menu: tela com número inventado atrapalha a decisão.")+vao+
+  card("Qualidade da base",tabela("qualidade",[["Verificação"],["Resultado"],["Efeito no sistema"]],checks),`Referência: ${m.ref}.`)+vao+
+  card("Cobertura por marca e ano",`<div class="calor" id="cobertura"><table><thead><tr><th>Marca</th>${as.map(a=>`<th>${a}</th>`).join("")}<th>Total</th></tr></thead><tbody>${cob.map(c=>`<tr><td>${esc(c.nome)}</td>${c.anos.map(q=>`<td style="background:rgba(37,125,224,${(.55*q/topo).toFixed(2)})">${q?n(q):"sem registro"}</td>`).join("")}<td><b>${n(c.t)}</b></td></tr>`).join("")}</tbody></table></div>`,"Registros em Minas, sem filtros. Onde está sem registro, a marca pode ter vendido e não estar no arquivo.");
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,circle");if(!b)return;const d=b.dataset;
+  if(d.kpi!==undefined)abrirOrigem(+d.kpi);
+  else if(b.id==="fecha-origem")$("#origem").close();
+  else if(d.vai){aba=ABAS.indexOf(d.vai);if(d.vf)F[d.vf]=d.vv;visiveis={};render();scrollTo(0,0)}
+  else if(b.tagName==="circle"){F.mun=String(F.mun)===d.v?"":d.v;render()}
+  else if(b.id==="imprimir")print();
+  else if(b.id==="limpa-tco"){TCO=tcoPadrao();avisoTco="";guardar("jac_tco",TCO);render()}
+  else if(b.id==="salva-teste"){
+    let diz="Preencha km rodados e consumo dos dois veículos antes de salvar.";
+    if(testeVeiculo(TESTE.a)&&testeVeiculo(TESTE.b)){TESTES=[...lerTestes([TESTE]),...TESTES].slice(0,50);diz=guardar("jac_testes",TESTES)?"Teste salvo neste navegador.":"Este navegador não guarda dados: exporte o CSV antes de sair.";render()}
+    $("#teste-aviso").textContent=diz}
+  else if(d.testeFora!==undefined){TESTES.splice(+d.testeFora,1);guardar("jac_testes",TESTES);render()}
+  else if(d.testeTco!==undefined){levarAoTco(TESTES[+d.testeTco]);guardar("jac_tco",TCO);aba=ABAS.indexOf("Simulador TCO");render();scrollTo(0,0)}
+  else if(b.id==="copia-briefing"){const t=$("#briefing").innerText, diz=x=>$("#copiou").textContent=x;navigator.clipboard?navigator.clipboard.writeText(t).then(()=>diz("Copiado."),()=>diz("Selecione o texto e copie.")):diz("Selecione o texto e copie.")}
+  else if(d.grupo){recolhidos.has(d.grupo)?recolhidos.delete(d.grupo):recolhidos.add(d.grupo);const f=chaveFoco();navUI();devolveFoco(f)}
+});
+document.addEventListener("submit",e=>{if(["tco2","campo-teste"].includes(e.target.id))e.preventDefault()});
+function campoMudou(e){
+  const f=e.target.form;if(!f||!["tco2","campo-teste"].includes(f.id))return;
+  const [a,b]=e.target.name.split("."), S=f.id==="tco2"?TCO:TESTE, v=e.target.type==="number"?(e.target.value===""?undefined:+e.target.value):e.target.value;
+  if(b)S[a][b]=v;else S[a]=v;
+  if(f.id==="tco2"){
+    if(b==="modelo"&&a==="a"&&e.type==="change"){TCO.a.energia=/^(E-|iEV)/.test(v)?"eletrico":"diesel";guardar("jac_tco",TCO);render();return}
+    if(b==="energia"&&e.type==="change"){guardar("jac_tco",TCO);render();return}
+    avisoTco="";guardar("jac_tco",TCO);$("#tco2-res").innerHTML=tcoResultado();
+  }else $("#teste-res").innerHTML=testeResultado();
+}
+document.addEventListener("input",campoMudou);document.addEventListener("change",campoMudou);
+
+const ICONES=["M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6", "M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0m5 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0", "M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z", "M4 5h6a2 2 0 0 1 2 2 2 2 0 0 1 2-2h6v14h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zm8 2v14", "M4 19V9m6 10V5m6 14v-7m4 7H2", "M12 3v9h9A9 9 0 1 1 12 3", "M7 7h11l-3-3m2 13H6l3 3", "M3 7h11v9H3zm11 3h4l3 3v3h-7", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 8v6m0-10v.1", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18", "M4 4v16h16M7 15l4-5 3 3 5-7",
+  "M3 12a9 9 0 0 1 18 0M12 12l4-4M5 18h14","M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14","M5 3h14v18H5zM8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1","M4 20l5-9 4 5 3-6 4 10zM17 4v4h3","M5 4h14v16H5zM8 8h8M8 12h8M8 16h5","M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4","M12 3a9 9 0 1 0 9 9h-9zM16 3.5A9 9 0 0 1 20.5 8H16z"];
+const CURTOS=["Mesa","Alvos","Praças","InfoJAC","Oportunidade","Share","Concorrência","Produtos","Método","Brasil","Evolução","Torre","Geo","TCO","Teste","Briefing","Governança","Segmentos"];
+if(LIC){ABAS.push("Licitações");CURTOS.push("Licitações");ICONES.push("M6 3h9l4 4v14H6zM9 12h7M9 16h7");TELAS_EXTRA.push(vLicit)}
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+// menu por decisão: nome da tela -> como aparece
+const GRUPOS=[["Decisão",{"Control Tower":0,"Oportunidade JAC":"Mercado","Share por segmento":0,"Praças":"Território"}],
+  ["Clientes",{"Segmentação":0,"Alvos de conquista":"Clientes alvo","Evolução e compradores":"Compradores e sazonalidade"}],
+  ["Carteira",{"Mesa de Ataque":0,"Agenda":0,"Funil":0,"Áreas":0,"Inteligência Geo":0,"Licitações":0}],
+  ["Simulação",{"Simulador TCO":0,"Teste em campo":0}],["Produto",{"InfoJAC":0,"Produtos concorrentes":"Produtos · Comparativo"}],
+  ["Diagnóstico",{"Concorrência":0,"Visão Brasil":0}],["Gestão",{"Briefing":0,"Governança":0,"Método e premissas":0}]];
+const rotulo=a=>GRUPOS.map(g=>g[1][a]).find(Boolean)||a, grupoDe=a=>GRUPOS.find(g=>a in g[1])?.[0]||"Gestão";
+const recolhidos=new Set(), PRINCIPAIS=["Control Tower","Mesa de Ataque","Alvos de conquista","Praças"];
+function navUI(){
+  const botao=(a,curto)=>{const i=ABAS.indexOf(a);return `<button type="button" data-aba="${i}" title="${a}" ${i===aba?'aria-current="page"':""}>${svg(ICONES[i])}<span>${curto?CURTOS[i]:rotulo(a)}</span></button>`};
+  const cel=celular(), grupos=GRUPOS.map(([g])=>{const t=ABAS.filter(a=>grupoDe(a)===g&&!(cel&&PRINCIPAIS.includes(a))), ordem_=Object.keys(GRUPOS.find(x=>x[0]===g)[1]);
+    t.sort((a,b)=>(ordem_.indexOf(a)+99)%99-(ordem_.indexOf(b)+99)%99);const fechado=!cel&&recolhidos.has(g);
+    return t.length?`<button type="button" class="grupo-nav" data-grupo="${g}" aria-expanded="${!fechado}">${g}<span>${t.length}</span></button>${fechado?"":t.map(a=>botao(a)).join("")}`:""}).join("");
+  $("#abas").innerHTML=cel?`<div class="folha-nav">${grupos}</div>`+PRINCIPAIS.map(a=>botao(a,1)).join("")+`<button type="button" id="mais" aria-expanded="false" ${PRINCIPAIS.includes(ABAS[aba])?"":'aria-current="page"'}>${svg("M5 12h.1M12 12h.1M19 12h.1")}<span>Mais</span></button>`:grupos;
+  $("#trilha").textContent=grupoDe(ABAS[aba]);$("#titulo").textContent=rotulo(ABAS[aba]);
+}
+const anos=()=>[...new Set(D.linhas.map(r=>r[ANO]))].sort();
+const dim=k=>D.dims[k].map((t,i)=>[i,t]);
+// chave, rótulo, opções, secundário
+const DEFS=()=>[["escopo","Abrangência",[["area","Área Tecar"]]],["jac","Modelo JAC",MODELOS().map(m=>[m,m])],["ano","Ano",anos().map(a=>[a,a])],["periodo","Período",PERIODOS],["seg","Segmento do veículo",dim("seg")],["mun","Município",dim("mun")],
+  ...(D.vend?[["vend","Vendedor JAC",D.vend.map((t,i)=>[i,t])]]:[]),
+  ...(D.segCli?[["ativ","Segmento do cliente",D.segCli.map(t=>[t,t]),1]]:[]),["marca","Marca",dim("marca"),1],["ader","Aderência",ADER.map(a=>[a,a]),1],["tipo","Tipo de proprietário",dim("tipo"),1]];
+let tudo=false;
+function filtrosUI(){
+  const defs=DEFS();
+  const sel=([k,rot,ops,x])=>`<label class="${x?"extra":""}">${rot}<select data-s="${k}"><option value="">${k==="escopo"?"Minas Gerais":"Todos"}</option>${ops.map(([v,t])=>`<option value="${esc(v)}" ${String(F[k])===String(v)?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+  const el=$("#filtros"); el.classList.toggle("tudo",tudo);
+  el.innerHTML=`<div class="folha-topo"><h2>Filtros</h2><button type="button" data-fechar>Fechar</button></div><label>Linha JAC<select id="linha"><option value="ambas">Diesel e elétrico</option><option value="diesel" ${linha==="diesel"?"selected":""}>Só diesel</option><option value="eletrico" ${linha==="eletrico"?"selected":""}>Só elétrico</option></select></label>`+
+  defs.map(sel).join("")+`<label class="extra">Cenário de conquista %<input id="meta" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="${meta}"></label>
+  <div class="botoes"><button type="button" id="mais-filtros" aria-expanded="${tudo}">${tudo?"Menos filtros":"Mais filtros"}</button><button type="button" id="loc" aria-pressed="${!!F.loc}">${F.loc?"✓ Sem locadoras":"Excluir locadoras"}</button><button type="button" id="limpar">Limpar</button></div>
+  <div class="folha-pe"><button type="button" data-fechar>Ver resultados</button></div>`;
+  const ativos=defs.filter(([k])=>F[k]!==""&&k!=="escopo").map(([k,rot,ops])=>[k,rot+": "+(ops.find(o=>String(o[0])===String(F[k]))?.[1]??F[k])]);
+  if(F.loc)ativos.push(["loc","Sem locadoras"]);
+  $("#chips").innerHTML=ativos.map(([k,t])=>`<button type="button" data-tira="${k}" aria-label="Remover filtro ${esc(t)}">${esc(t)} ✕</button>`).join("");
+  $("#abrir").textContent=ativos.length?`Filtros (${ativos.length})`:"Filtros";
+}
+function folha(aberta){document.body.classList.toggle("folha",aberta)}
+// redesenhar troca os elementos: o foco volta para o mesmo controle
+function chaveFoco(){
+  const e=document.activeElement;if(!e||e===document.body||e.closest("dialog"))return null;
+  if(e.id)return "#"+CSS.escape(e.id);
+  if(e.name)return `[name="${CSS.escape(e.name)}"]`;
+  const a=[...e.attributes].filter(x=>x.name.startsWith("data-")).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join("");
+  return a?e.tagName.toLowerCase()+a:null;
+}
+function devolveFoco(k){if(k&&document.activeElement===document.body){const e=document.querySelector(k);(e?.getClientRects().length?e:$("#titulo")).focus({preventScroll:true})}}
+function render(){
+  const foco=chaveFoco();
+  // visualizadores isolados (celular, iframe) proíbem mudar a URL; o painel segue sem guardar os filtros
+  try{history.replaceState(null,"","#"+new URLSearchParams({aba:ABAS[aba],linha,meta,...Object.fromEntries(Object.entries(F).filter(e=>e[1]!=="")),escopo:F.escopo||"mg"}))}catch(e){}
+  navUI();filtrosUI();
+  const rs=filtrar();kpis(rs);
+  const av=alerta();
+  $("#corpo").innerHTML=(av?`<details class="aviso"><summary>Base parcial: veja os limites antes de decidir</summary>${av}</details>`:"")+
+    (F.ativ&&!GESTAO?`<p class="alerta">Com o filtro de segmento, os números contam só os clientes da sua carteira, não o mercado.</p>`:"")+[vMesa,vAlvos,vPracas,vInfo,vOport,vShare,vConc,vProd,vDados,vBrasil,vEvol,vTorre,vGeo,vTco,vTeste,vBriefing,vGov,vSegm,...TELAS_EXTRA][aba](rs);
+  // InfoJAC é catálogo: não depende dos filtros de mercado
+  document.body.classList.toggle("catalogo",["InfoJAC","Visão Brasil","Simulador TCO","Teste em campo","Governança"].includes(ABAS[aba]));
+  document.body.classList.toggle("sem-kpi",!["Oportunidade JAC","Control Tower"].includes(ABAS[aba]));
+  devolveFoco(foco);
+}
+function csv(id){
+  const t=tabelas[id], cel=v=>{let s=v==null?"":typeof v==="number"?String(Math.round(v*100)/100).replace(".",","):String(v);if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const txt="\ufeff"+[t.cab.map(c=>c[0]),...t.linhas.map(l=>l.slice(0,t.cab.length))].map(l=>l.map(cel).join(";")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download=id+".csv";a.click();URL.revokeObjectURL(a.href);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,th");if(!b)return;const d=b.dataset;
+  if(b.id==="abrir"){folha(true);return}
+  if(d.fechar!==undefined){folha(false);return}
+  if(b.id==="mais"){const a=$("#abas").classList.toggle("aberto");b.setAttribute("aria-expanded",a);if(a)$(".folha-nav [data-aba]").focus();return}
+  if(d.ver!==undefined){const a=b.closest("tr").classList.toggle("aberta");b.textContent=a?"Ver menos":"Ver mais";b.setAttribute("aria-expanded",a);return}
+  if(d.aba!==undefined){aba=+d.aba;visiveis={};$("#abas").classList.remove("aberto");scrollTo(0,0)}
+  else if(b.id==="mais-filtros")tudo=!tudo;
+  else if(d.tira)F[d.tira]="";
+  else if(d.mais)visiveis[d.mais]=(visiveis[d.mais]||10)+10;
+  else if(b.id==="geo"){geojson();return}
+  else if(d.f)F[d.f]=String(F[d.f])===d.v?"":d.v;
+  else if(d.csv){csv(d.csv);return}
+  else if(d.t){const o=ordem[d.t];ordem[d.t]=[+d.c,o&&o[0]===+d.c?-o[1]:-1]}
+  else if(b.id==="loc")F.loc=F.loc?"":"1";
+  else if(b.id==="limpar"){for(const k in F)F[k]="";busca=""}
+  else if(b.id==="tema"){const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";return}
+  else return;
+  render();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="TH")e.target.click()});
+$("#veu").addEventListener("click",()=>folha(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){folha(false);fechaMais(true)}});
+function fechaMais(foca){if(!$("#abas").classList.contains("aberto"))return;$("#abas").classList.remove("aberto");$("#mais")?.setAttribute("aria-expanded","false");if(foca)$("#mais")?.focus()}
+document.addEventListener("click",e=>{if(!e.target.closest("#abas"))fechaMais()});
+matchMedia("(max-width:760px)").addEventListener("change",()=>{folha(false);render()});
+document.addEventListener("change",e=>{if(e.target.dataset.ord!==undefined){const id=e.target.dataset.ord,v=e.target.value;if(v==="")delete ordem[id];else ordem[id]=[+v,v==="0"?1:-1];render();return}if(e.target.id==="medida"){medida=e.target.value;render();return}if(e.target.id==="linha"){linha=e.target.value;F.jac="";render();return}if(e.target.id==="meta"){const v=parseFloat(e.target.value);meta=v>=0&&v<=100?v:1.5;render();return}if(e.target.dataset.s){F[e.target.dataset.s]=e.target.value;render()}});
+let espera;document.addEventListener("input",e=>{if(e.target.id!=="busca")return;busca=e.target.value;clearTimeout(espera);espera=setTimeout(()=>{render();const i=$("#busca");i.focus();i.setSelectionRange(busca.length,busca.length)},300)});
+const h=new URLSearchParams(location.hash.slice(1)), TELA_PEDIDA=h.get("aba")||"";
+aba=ABAS.indexOf(TELA_PEDIDA);if(aba<0)aba=/^\d+$/.test(TELA_PEDIDA)&&+TELA_PEDIDA<ABAS.length?+TELA_PEDIDA:ABAS.indexOf(GESTAO?"Control Tower":"Mesa de Ataque");
+// filtro da URL só vale se existir na base atual
+const OPCOES=Object.fromEntries([...DEFS(),["conc","",dim("conc")],["canal","",dim("canal")],["loc","",[["1"]]]].map(d=>[d[0],d[2].map(o=>String(o[0]))]));
+for(const k in F)if(k!=="escopo"&&OPCOES[k]?.includes(h.get(k)))F[k]=h.get(k);
+if(h.get("escopo")==="mg")F.escopo="";
+if(["diesel","eletrico"].includes(h.get("linha")))linha=h.get("linha");
+if(parseFloat(h.get("meta"))>=0&&parseFloat(h.get("meta"))<=100)meta=parseFloat(h.get("meta"));
+$("#marcas").textContent="Marcas concorrentes na base: "+rotMarcas();
+$("#periodo").textContent=`Base de ${D.meta.ini} a ${D.meta.ref}. Ano de ${D.meta.refAno} parcial.`;
+render();
+</script>
+<dialog id="dossie" aria-label="Dossiê de visita"></dialog>
+<dialog id="origem" aria-label="Origem do indicador"></dialog>
+</body>
+</html>

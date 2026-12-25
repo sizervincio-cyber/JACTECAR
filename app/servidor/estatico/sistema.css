@@ -1,0 +1,18 @@
+.sis-barra{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:8px;font-size:14px;color:var(--mu)}
+.sis-barra button{min-height:40px}
+.sis-extra #filtros,.sis-extra #kpis,.sis-extra #corpo .aviso{display:none}
+.sis-tela h2{margin:0 0 4px}
+.sis-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.sis-cartao,.sis-passos>div{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:var(--sh)}
+.sis-cartao h3{margin:8px 0 2px;font-size:15px;overflow-wrap:anywhere}
+.sis-tag{display:inline-block;background:var(--acs);color:var(--ac);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.sis-acoes{display:flex;gap:8px;margin-top:10px}
+.sis-botao,.sis-primario{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ac);text-decoration:none;color:var(--ac);font:inherit;cursor:pointer;background:none}
+button.sis-primario{background:var(--ac);color:var(--on);font-weight:600}
+.sis-periodo{display:flex;gap:8px;align-items:center;margin:8px 0}
+.sis-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 18px}
+.sis-passos b{display:block;font-size:28px}.sis-passos small{display:block}
+.sis-registro{border:1px solid var(--ac);border-radius:12px;padding:0 14px 8px;margin:12px 0}
+.sis-registro form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.sis-registro label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+.sis-registro select,.sis-registro input{min-height:44px;width:100%}.sis-largo{grid-column:1/-1}

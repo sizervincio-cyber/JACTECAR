@@ -1,0 +1,26 @@
+# dados e saídas: nunca entram no repositório, que é público
+saida/
+site/
+*.xlsx
+*.xls
+*.csv
+*.db
+.env*
+ACESSOS.txt
+
+# arquivos privados da Tecar: ficam só na máquina de quem gera a base real
+painel/territorio_tecar.txt
+painel/referencia_modelos.csv
+painel/grupos_concessionarias.json
+painel/infojac.json
+app/servidor/piloto.py
+app/testes/test_piloto.py
+docs/INFOJAC.md
+docs/engineering/
+docs/AUDITORIA_FASE_0_1.md
+docs/PLANO_AJUSTADO.md
+
+__pycache__/
+.pytest_cache/
+app/web/node_modules/
+app/web/dist/

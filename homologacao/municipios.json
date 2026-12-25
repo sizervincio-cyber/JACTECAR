@@ -1,0 +1,902 @@
+{
+"BELO HORIZONTE": {
+"ibge": "3106200",
+"municipio": "Belo Horizonte",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 2315560,
+"pib_mil": 130197671.0,
+"lat": -19.9148,
+"lon": -43.9601,
+"dist_sede_km": 2.2
+},
+"UBERLANDIA": {
+"ibge": "3170206",
+"municipio": "Uberlândia",
+"regiao_imediata": "Uberlândia",
+"populacao": 713224,
+"pib_mil": 51065684.0,
+"lat": -19.0143,
+"lon": -48.3222,
+"dist_sede_km": 470.3
+},
+"CONTAGEM": {
+"ibge": "3118601",
+"municipio": "Contagem",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 621863,
+"pib_mil": 45092393.0,
+"lat": -19.8974,
+"lon": -44.0767,
+"dist_sede_km": 14.5
+},
+"JUIZ DE FORA": {
+"ibge": "3136702",
+"municipio": "Juiz de Fora",
+"regiao_imediata": "Juiz de Fora",
+"populacao": 540756,
+"pib_mil": 23271627.0,
+"lat": -21.757,
+"lon": -43.4102,
+"dist_sede_km": 211.6
+},
+"MONTES CLAROS": {
+"ibge": "3143302",
+"municipio": "Montes Claros",
+"regiao_imediata": "Montes Claros",
+"populacao": 414240,
+"pib_mil": 13326239.0,
+"lat": -16.5976,
+"lon": -43.9528,
+"dist_sede_km": 369.4
+},
+"BETIM": {
+"ibge": "3106705",
+"municipio": "Betim",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 411846,
+"pib_mil": 52614325.0,
+"lat": -19.9507,
+"lon": -44.1931,
+"dist_sede_km": 26.7
+},
+"UBERABA": {
+"ibge": "3170107",
+"municipio": "Uberaba",
+"regiao_imediata": "Uberaba",
+"populacao": 337836,
+"pib_mil": 23689377.0,
+"lat": -19.5866,
+"lon": -47.9698,
+"dist_sede_km": 423.3
+},
+"RIBEIRAO DAS NEVES": {
+"ibge": "3154606",
+"municipio": "Ribeirão das Neves",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 329794,
+"pib_mil": 6336695.0,
+"lat": -19.7763,
+"lon": -44.0798,
+"dist_sede_km": 21.7
+},
+"GOVERNADOR VALADARES": {
+"ibge": "3127701",
+"municipio": "Governador Valadares",
+"regiao_imediata": "Governador Valadares",
+"populacao": 257171,
+"pib_mil": 8612266.0,
+"lat": -18.7845,
+"lon": -41.9577,
+"dist_sede_km": 243.3
+},
+"DIVINOPOLIS": {
+"ibge": "3122306",
+"municipio": "Divinópolis",
+"regiao_imediata": "Divinópolis",
+"populacao": 231091,
+"pib_mil": 9339332.0,
+"lat": -20.1099,
+"lon": -44.9217,
+"dist_sede_km": 104.7
+},
+"IPATINGA": {
+"ibge": "3131307",
+"municipio": "Ipatinga",
+"regiao_imediata": "Ipatinga",
+"populacao": 227731,
+"pib_mil": 16870239.0,
+"lat": -19.4348,
+"lon": -42.6073,
+"dist_sede_km": 149.6
+},
+"SETE LAGOAS": {
+"ibge": "3167202",
+"municipio": "Sete Lagoas",
+"regiao_imediata": "Sete Lagoas",
+"populacao": 227397,
+"pib_mil": 14904465.0,
+"lat": -19.4436,
+"lon": -44.2597,
+"dist_sede_km": 62.7
+},
+"SANTA LUZIA": {
+"ibge": "3157807",
+"municipio": "Santa Luzia",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 219132,
+"pib_mil": 6608097.0,
+"lat": -19.7231,
+"lon": -43.8282,
+"dist_sede_km": 24.8
+},
+"IBIRITE": {
+"ibge": "3129806",
+"municipio": "Ibirité",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 170537,
+"pib_mil": 3235632.0,
+"lat": -20.0195,
+"lon": -44.0824,
+"dist_sede_km": 18.6
+},
+"POCOS DE CALDAS": {
+"ibge": "3151800",
+"municipio": "Poços de Caldas",
+"regiao_imediata": "Poços de Caldas",
+"populacao": 163742,
+"pib_mil": 10732908.0,
+"lat": -21.8082,
+"lon": -46.5466,
+"dist_sede_km": 342.7
+},
+"PATOS DE MINAS": {
+"ibge": "3148004",
+"municipio": "Patos de Minas",
+"regiao_imediata": "Patos de Minas",
+"populacao": 159235,
+"pib_mil": 8151369.0,
+"lat": -18.6107,
+"lon": -46.4736,
+"dist_sede_km": 303.2
+},
+"POUSO ALEGRE": {
+"ibge": "3152501",
+"municipio": "Pouso Alegre",
+"regiao_imediata": "Pouso Alegre",
+"populacao": 152217,
+"pib_mil": 14201206.0,
+"lat": -22.2807,
+"lon": -45.9377,
+"dist_sede_km": 334.4
+},
+"TEOFILO OTONI": {
+"ibge": "3168606",
+"municipio": "Teófilo Otoni",
+"regiao_imediata": "Teófilo Otoni",
+"populacao": 137418,
+"pib_mil": 3540248.0,
+"lat": -17.7231,
+"lon": -41.3722,
+"dist_sede_km": 364.3
+},
+"VARGINHA": {
+"ibge": "3170701",
+"municipio": "Varginha",
+"regiao_imediata": "Varginha",
+"populacao": 136467,
+"pib_mil": 10068568.0,
+"lat": -21.5713,
+"lon": -45.4145,
+"dist_sede_km": 239.2
+},
+"CONSELHEIRO LAFAIETE": {
+"ibge": "3118304",
+"municipio": "Conselheiro Lafaiete",
+"regiao_imediata": "Conselheiro Lafaiete",
+"populacao": 131621,
+"pib_mil": 3482648.0,
+"lat": -20.6676,
+"lon": -43.8024,
+"dist_sede_km": 84.4
+},
+"SABARA": {
+"ibge": "3156700",
+"municipio": "Sabará",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 129380,
+"pib_mil": 3837192.0,
+"lat": -19.8393,
+"lon": -43.7959,
+"dist_sede_km": 17.5
+},
+"VESPASIANO": {
+"ibge": "3171204",
+"municipio": "Vespasiano",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 129246,
+"pib_mil": 3619031.0,
+"lat": -19.7264,
+"lon": -43.9528,
+"dist_sede_km": 21.6
+},
+"BARBACENA": {
+"ibge": "3105608",
+"municipio": "Barbacena",
+"regiao_imediata": "Barbacena",
+"populacao": 125317,
+"pib_mil": 4108617.0,
+"lat": -21.2586,
+"lon": -43.8257,
+"dist_sede_km": 149.3
+},
+"ARAGUARI": {
+"ibge": "3103504",
+"municipio": "Araguari",
+"regiao_imediata": "Uberlândia",
+"populacao": 117808,
+"pib_mil": 6858534.0,
+"lat": -18.569,
+"lon": -48.245,
+"dist_sede_km": 476.2
+},
+"ITABIRA": {
+"ibge": "3131703",
+"municipio": "Itabira",
+"regiao_imediata": "Itabira",
+"populacao": 113343,
+"pib_mil": 7434200.0,
+"lat": -19.5848,
+"lon": -43.2987,
+"dist_sede_km": 76.8
+},
+"PASSOS": {
+"ibge": "3147907",
+"municipio": "Passos",
+"regiao_imediata": "Passos",
+"populacao": 111939,
+"pib_mil": 4080106.0,
+"lat": -20.7295,
+"lon": -46.6356,
+"dist_sede_km": 295.1
+},
+"NOVA LIMA": {
+"ibge": "3144805",
+"municipio": "Nova Lima",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 111697,
+"pib_mil": 12447551.0,
+"lat": -20.0803,
+"lon": -43.8874,
+"dist_sede_km": 18.6
+},
+"ARAXA": {
+"ibge": "3104007",
+"municipio": "Araxá",
+"regiao_imediata": "Araxá",
+"populacao": 111691,
+"pib_mil": 8847240.0,
+"lat": -19.6362,
+"lon": -46.991,
+"dist_sede_km": 320.8
+},
+"NOVA SERRANA": {
+"ibge": "3145208",
+"municipio": "Nova Serrana",
+"regiao_imediata": "Divinópolis",
+"populacao": 105552,
+"pib_mil": 3936358.0,
+"lat": -19.8466,
+"lon": -44.9944,
+"dist_sede_km": 110.6
+},
+"LAVRAS": {
+"ibge": "3138203",
+"municipio": "Lavras",
+"regiao_imediata": "Lavras",
+"populacao": 104761,
+"pib_mil": 3916682.0,
+"lat": -21.2568,
+"lon": -45.0318,
+"dist_sede_km": 187.1
+},
+"CORONEL FABRICIANO": {
+"ibge": "3119401",
+"municipio": "Coronel Fabriciano",
+"regiao_imediata": "Ipatinga",
+"populacao": 104736,
+"pib_mil": 2387846.0,
+"lat": -19.4547,
+"lon": -42.685,
+"dist_sede_km": 141.2
+},
+"MURIAE": {
+"ibge": "3143906",
+"municipio": "Muriaé",
+"regiao_imediata": "Muriaé",
+"populacao": 104108,
+"pib_mil": 3211391.0,
+"lat": -21.0907,
+"lon": -42.4357,
+"dist_sede_km": 203.7
+},
+"UBA": {
+"ibge": "3169901",
+"municipio": "Ubá",
+"regiao_imediata": "Ubá",
+"populacao": 103365,
+"pib_mil": 4462212.0,
+"lat": -21.1167,
+"lon": -42.9801,
+"dist_sede_km": 166.4
+},
+"ITUIUTABA": {
+"ibge": "3134202",
+"municipio": "Ituiutaba",
+"regiao_imediata": "Ituiutaba",
+"populacao": 102217,
+"pib_mil": 4975265.0,
+"lat": -18.9793,
+"lon": -49.5265,
+"dist_sede_km": 595.0
+},
+"ITAUNA": {
+"ibge": "3133808",
+"municipio": "Itaúna",
+"regiao_imediata": "Divinópolis",
+"populacao": 97669,
+"pib_mil": 4975969.0,
+"lat": -20.07,
+"lon": -44.6007,
+"dist_sede_km": 71.0
+},
+"PARA DE MINAS": {
+"ibge": "3147105",
+"municipio": "Pará de Minas",
+"regiao_imediata": "Pará de Minas",
+"populacao": 97139,
+"pib_mil": 5161430.0,
+"lat": -19.829,
+"lon": -44.596,
+"dist_sede_km": 69.3
+},
+"PARACATU": {
+"ibge": "3147006",
+"municipio": "Paracatu",
+"regiao_imediata": "Patos de Minas",
+"populacao": 94023,
+"pib_mil": 6798922.0,
+"lat": -17.1728,
+"lon": -46.9208,
+"dist_sede_km": 438.2
+},
+"ITAJUBA": {
+"ibge": "3132404",
+"municipio": "Itajubá",
+"regiao_imediata": "Itajubá",
+"populacao": 93073,
+"pib_mil": 4497959.0,
+"lat": -22.4249,
+"lon": -45.4135,
+"dist_sede_km": 317.7
+},
+"MANHUACU": {
+"ibge": "3139409",
+"municipio": "Manhuaçu",
+"regiao_imediata": "Manhuaçu",
+"populacao": 91886,
+"pib_mil": 3710638.0,
+"lat": -20.1984,
+"lon": -42.0933,
+"dist_sede_km": 195.4
+},
+"SAO JOAO DEL REI": {
+"ibge": "3162500",
+"municipio": "São João del Rei",
+"regiao_imediata": "São João del Rei",
+"populacao": 90225,
+"pib_mil": 3505346.0,
+"lat": -21.2511,
+"lon": -44.2983,
+"dist_sede_km": 152.6
+},
+"PATROCINIO": {
+"ibge": "3148103",
+"municipio": "Patrocínio",
+"regiao_imediata": "Patrocínio",
+"populacao": 89826,
+"pib_mil": 4895785.0,
+"lat": -18.9505,
+"lon": -47.0374,
+"dist_sede_km": 342.2
+},
+"CARATINGA": {
+"ibge": "3113404",
+"municipio": "Caratinga",
+"regiao_imediata": "Caratinga",
+"populacao": 87360,
+"pib_mil": 2871549.0,
+"lat": -19.6969,
+"lon": -42.1395,
+"dist_sede_km": 190.0
+},
+"UNAI": {
+"ibge": "3170404",
+"municipio": "Unaí",
+"regiao_imediata": "Unaí",
+"populacao": 86619,
+"pib_mil": 5221529.0,
+"lat": -16.4532,
+"lon": -46.7708,
+"dist_sede_km": 487.8
+},
+"ESMERALDAS": {
+"ibge": "3124104",
+"municipio": "Esmeraldas",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 85598,
+"pib_mil": 1314691.0,
+"lat": -19.7437,
+"lon": -44.2969,
+"dist_sede_km": 42.2
+},
+"TIMOTEO": {
+"ibge": "3168705",
+"municipio": "Timóteo",
+"regiao_imediata": "Ipatinga",
+"populacao": 81579,
+"pib_mil": 4648992.0,
+"lat": -19.5538,
+"lon": -42.6072,
+"dist_sede_km": 145.3
+},
+"CURVELO": {
+"ibge": "3120904",
+"municipio": "Curvelo",
+"regiao_imediata": "Curvelo",
+"populacao": 80665,
+"pib_mil": 2706326.0,
+"lat": -18.7926,
+"lon": -44.4011,
+"dist_sede_km": 134.4
+},
+"JOAO MONLEVADE": {
+"ibge": "3136207",
+"municipio": "João Monlevade",
+"regiao_imediata": "João Monlevade",
+"populacao": 80187,
+"pib_mil": 4286349.0,
+"lat": -19.8295,
+"lon": -43.1769,
+"dist_sede_km": 80.4
+},
+"ALFENAS": {
+"ibge": "3101607",
+"municipio": "Alfenas",
+"regiao_imediata": "Alfenas",
+"populacao": 78970,
+"pib_mil": 3669899.0,
+"lat": -21.3943,
+"lon": -45.9842,
+"dist_sede_km": 268.5
+},
+"VICOSA": {
+"ibge": "3171303",
+"municipio": "Viçosa",
+"regiao_imediata": "Viçosa",
+"populacao": 76430,
+"pib_mil": 2234764.0,
+"lat": -20.7331,
+"lon": -42.8775,
+"dist_sede_km": 143.0
+},
+"TRES CORACOES": {
+"ibge": "3169307",
+"municipio": "Três Corações",
+"regiao_imediata": "Três Corações",
+"populacao": 75485,
+"pib_mil": 3568710.0,
+"lat": -21.7088,
+"lon": -45.2336,
+"dist_sede_km": 240.1
+},
+"LAGOA SANTA": {
+"ibge": "3137601",
+"municipio": "Lagoa Santa",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 75145,
+"pib_mil": 2825380.0,
+"lat": -19.6268,
+"lon": -43.8835,
+"dist_sede_km": 33.1
+},
+"OURO PRETO": {
+"ibge": "3146107",
+"municipio": "Ouro Preto",
+"regiao_imediata": "Santa Bárbara - Ouro Preto",
+"populacao": 74821,
+"pib_mil": 6765810.0,
+"lat": -20.4084,
+"lon": -43.6305,
+"dist_sede_km": 63.2
+},
+"SAO SEBASTIAO DO PARAISO": {
+"ibge": "3164704",
+"municipio": "São Sebastião do Paraíso",
+"regiao_imediata": "São Sebastião do Paraíso",
+"populacao": 71796,
+"pib_mil": 2834250.0,
+"lat": -20.9178,
+"lon": -47.0287,
+"dist_sede_km": 340.4
+},
+"JANAUBA": {
+"ibge": "3135100",
+"municipio": "Janaúba",
+"regiao_imediata": "Janaúba",
+"populacao": 70699,
+"pib_mil": 1965161.0,
+"lat": -15.7866,
+"lon": -43.3684,
+"dist_sede_km": 463.6
+},
+"FORMIGA": {
+"ibge": "3126109",
+"municipio": "Formiga",
+"regiao_imediata": "Formiga",
+"populacao": 68248,
+"pib_mil": 2969264.0,
+"lat": -20.5407,
+"lon": -45.5013,
+"dist_sede_km": 176.9
+},
+"CATAGUASES": {
+"ibge": "3115300",
+"municipio": "Cataguases",
+"regiao_imediata": "Cataguases",
+"populacao": 66261,
+"pib_mil": 2139616.0,
+"lat": -21.3431,
+"lon": -42.656,
+"dist_sede_km": 207.1
+},
+"JANUARIA": {
+"ibge": "3135209",
+"municipio": "Januária",
+"regiao_imediata": "Januária",
+"populacao": 65150,
+"pib_mil": 1040489.0,
+"lat": -15.2663,
+"lon": -44.8306,
+"dist_sede_km": 526.0
+},
+"PEDRO LEOPOLDO": {
+"ibge": "3149309",
+"municipio": "Pedro Leopoldo",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 62580,
+"pib_mil": 2514377.0,
+"lat": -19.6377,
+"lon": -44.0444,
+"dist_sede_km": 33.2
+},
+"MARIANA": {
+"ibge": "3140001",
+"municipio": "Mariana",
+"regiao_imediata": "Santa Bárbara - Ouro Preto",
+"populacao": 61387,
+"pib_mil": 4656946.0,
+"lat": -20.3101,
+"lon": -43.3291,
+"dist_sede_km": 77.1
+},
+"FRUTAL": {
+"ibge": "3127107",
+"municipio": "Frutal",
+"regiao_imediata": "Frutal",
+"populacao": 58588,
+"pib_mil": 4026769.0,
+"lat": -20.0856,
+"lon": -48.9991,
+"dist_sede_km": 528.9
+},
+"PONTE NOVA": {
+"ibge": "3152105",
+"municipio": "Ponte Nova",
+"regiao_imediata": "Ponte Nova",
+"populacao": 57776,
+"pib_mil": 2594059.0,
+"lat": -20.4025,
+"lon": -42.9199,
+"dist_sede_km": 119.2
+},
+"PIRAPORA": {
+"ibge": "3151206",
+"municipio": "Pirapora",
+"regiao_imediata": "Pirapora",
+"populacao": 55606,
+"pib_mil": 3361259.0,
+"lat": -17.385,
+"lon": -44.8621,
+"dist_sede_km": 298.1
+},
+"TRES PONTAS": {
+"ibge": "3169406",
+"municipio": "Três Pontas",
+"regiao_imediata": "Três Pontas - Boa Esperança",
+"populacao": 55255,
+"pib_mil": 2288500.0,
+"lat": -21.4147,
+"lon": -45.5061,
+"dist_sede_km": 232.7
+},
+"EXTREMA": {
+"ibge": "3125101",
+"municipio": "Extrema",
+"regiao_imediata": "Pouso Alegre",
+"populacao": 53482,
+"pib_mil": 20204999.0,
+"lat": -22.8288,
+"lon": -46.2813,
+"dist_sede_km": 404.2
+},
+"ITABIRITO": {
+"ibge": "3131901",
+"municipio": "Itabirito",
+"regiao_imediata": "Santa Bárbara - Ouro Preto",
+"populacao": 53365,
+"pib_mil": 7160444.0,
+"lat": -20.252,
+"lon": -43.8138,
+"dist_sede_km": 39.2
+},
+"CONGONHAS": {
+"ibge": "3118007",
+"municipio": "Congonhas",
+"regiao_imediata": "Conselheiro Lafaiete",
+"populacao": 52890,
+"pib_mil": 7693794.0,
+"lat": -20.5339,
+"lon": -43.8539,
+"dist_sede_km": 68.9
+},
+"SAO FRANCISCO": {
+"ibge": "3161106",
+"municipio": "São Francisco",
+"regiao_imediata": "São Francisco",
+"populacao": 52762,
+"pib_mil": 859289.0,
+"lat": -15.8955,
+"lon": -44.8063,
+"dist_sede_km": 456.8
+},
+"CAMPO BELO": {
+"ibge": "3111200",
+"municipio": "Campo Belo",
+"regiao_imediata": "Campo Belo",
+"populacao": 52277,
+"pib_mil": 1458096.0,
+"lat": -20.9157,
+"lon": -45.2454,
+"dist_sede_km": 175.4
+},
+"BOM DESPACHO": {
+"ibge": "3107406",
+"municipio": "Bom Despacho",
+"regiao_imediata": "Dores do Indaiá",
+"populacao": 51737,
+"pib_mil": 2193212.0,
+"lat": -19.6964,
+"lon": -45.3117,
+"dist_sede_km": 145.6
+},
+"LAGOA DA PRATA": {
+"ibge": "3137205",
+"municipio": "Lagoa da Prata",
+"regiao_imediata": "Divinópolis",
+"populacao": 51412,
+"pib_mil": 2471545.0,
+"lat": -19.9996,
+"lon": -45.5048,
+"dist_sede_km": 163.8
+},
+"LEOPOLDINA": {
+"ibge": "3138401",
+"municipio": "Leopoldina",
+"regiao_imediata": "Cataguases",
+"populacao": 51145,
+"pib_mil": 1344583.0,
+"lat": -21.5336,
+"lon": -42.6511,
+"dist_sede_km": 224.0
+},
+"GUAXUPE": {
+"ibge": "3128709",
+"municipio": "Guaxupé",
+"regiao_imediata": "Guaxupé",
+"populacao": 50911,
+"pib_mil": 2431560.0,
+"lat": -21.2848,
+"lon": -46.6854,
+"dist_sede_km": 323.5
+},
+"BOCAIUVA": {
+"ibge": "3107307",
+"municipio": "Bocaiúva",
+"regiao_imediata": "Montes Claros",
+"populacao": 48032,
+"pib_mil": 1435951.0,
+"lat": -17.3125,
+"lon": -43.6696,
+"dist_sede_km": 291.3
+},
+"DIAMANTINA": {
+"ibge": "3121605",
+"municipio": "Diamantina",
+"regiao_imediata": "Diamantina",
+"populacao": 47702,
+"pib_mil": 1201221.0,
+"lat": -17.9863,
+"lon": -43.5849,
+"dist_sede_km": 218.2
+},
+"MONTE CARMELO": {
+"ibge": "3143104",
+"municipio": "Monte Carmelo",
+"regiao_imediata": "Monte Carmelo",
+"populacao": 47692,
+"pib_mil": 1957161.0,
+"lat": -18.6864,
+"lon": -47.5013,
+"dist_sede_km": 398.1
+},
+"JOAO PINHEIRO": {
+"ibge": "3136306",
+"municipio": "João Pinheiro",
+"regiao_imediata": "Patos de Minas",
+"populacao": 46801,
+"pib_mil": 2562732.0,
+"lat": -17.5334,
+"lon": -45.9318,
+"dist_sede_km": 338.2
+},
+"IGARAPE": {
+"ibge": "3130101",
+"municipio": "Igarapé",
+"regiao_imediata": "Belo Horizonte",
+"populacao": 45847,
+"pib_mil": 1401824.0,
+"lat": -20.0666,
+"lon": -44.3161,
+"dist_sede_km": 42.5
+},
+"SANTANA DO PARAISO": {
+"ibge": "3158953",
+"municipio": "Santana do Paraíso",
+"regiao_imediata": "Ipatinga",
+"populacao": 44800,
+"pib_mil": 1250978.0,
+"lat": -19.3882,
+"lon": -42.5236,
+"dist_sede_km": 159.7
+},
+"SAO LOURENCO": {
+"ibge": "3163706",
+"municipio": "São Lourenço",
+"regiao_imediata": "São Lourenço",
+"populacao": 44798,
+"pib_mil": 1412020.0,
+"lat": -22.1184,
+"lon": -45.0436,
+"dist_sede_km": 270.0
+},
+"SANTOS DUMONT": {
+"ibge": "3160702",
+"municipio": "Santos Dumont",
+"regiao_imediata": "Juiz de Fora",
+"populacao": 42406,
+"pib_mil": 1259406.0,
+"lat": -21.4745,
+"lon": -43.5389,
+"dist_sede_km": 177.8
+},
+"ARCOS": {
+"ibge": "3104205",
+"municipio": "Arcos",
+"regiao_imediata": "Formiga",
+"populacao": 41416,
+"pib_mil": 3058033.0,
+"lat": -20.2568,
+"lon": -45.5629,
+"dist_sede_km": 173.6
+},
+"SAO GOTARDO": {
+"ibge": "3162104",
+"municipio": "São Gotardo",
+"regiao_imediata": "Patos de Minas",
+"populacao": 40910,
+"pib_mil": 1555361.0,
+"lat": -19.3396,
+"lon": -46.0039,
+"dist_sede_km": 225.6
+},
+"SANTA RITA DO SAPUCAI": {
+"ibge": "3159605",
+"municipio": "Santa Rita do Sapucaí",
+"regiao_imediata": "Pouso Alegre",
+"populacao": 40635,
+"pib_mil": 2514298.0,
+"lat": -22.2518,
+"lon": -45.69,
+"dist_sede_km": 316.5
+},
+"ANDRADAS": {
+"ibge": "3102605",
+"municipio": "Andradas",
+"regiao_imediata": "Poços de Caldas",
+"populacao": 40553,
+"pib_mil": 1483245.0,
+"lat": -22.0803,
+"lon": -46.5742,
+"dist_sede_km": 364.0
+},
+"ALMENARA": {
+"ibge": "3101706",
+"municipio": "Almenara",
+"regiao_imediata": "Almenara",
+"populacao": 40364,
+"pib_mil": 813917.0,
+"lat": -16.0941,
+"lon": -40.7604,
+"dist_sede_km": 542.2
+},
+"SALINAS": {
+"ibge": "3157005",
+"municipio": "Salinas",
+"regiao_imediata": "Salinas",
+"populacao": 40178,
+"pib_mil": 903694.0,
+"lat": -16.0908,
+"lon": -42.1943,
+"dist_sede_km": 464.1
+},
+"BOA ESPERANCA": {
+"ibge": "3107109",
+"municipio": "Boa Esperança",
+"regiao_imediata": "Três Pontas - Boa Esperança",
+"populacao": 39848,
+"pib_mil": 1413664.0,
+"lat": -21.0553,
+"lon": -45.6447,
+"dist_sede_km": 217.9
+},
+"CAPELINHA": {
+"ibge": "3112307",
+"municipio": "Capelinha",
+"regiao_imediata": "Capelinha",
+"populacao": 39626,
+"pib_mil": 1111827.0,
+"lat": -17.678,
+"lon": -42.5037,
+"dist_sede_km": 291.6
+},
+"OLIVEIRA": {
+"ibge": "3145604",
+"municipio": "Oliveira",
+"regiao_imediata": "Oliveira",
+"populacao": 39262,
+"pib_mil": 1463237.0,
+"lat": -20.75,
+"lon": -44.7194,
+"dist_sede_km": 123.0
+},
+"VISCONDE DO RIO BRANCO": {
+"ibge": "3172004",
+"municipio": "Visconde do Rio Branco",
+"regiao_imediata": "Ubá",
+"populacao": 39160,
+"pib_mil": 2052278.0,
+"lat": -21.0059,
+"lon": -42.8603,
+"dist_sede_km": 165.0
+}
+}

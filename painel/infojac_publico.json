@@ -1,0 +1,1081 @@
+{
+ "atualizado": "23/12/2026",
+ "aviso": "Especificações dos sites e fichas oficiais da JAC. Argumentos, perguntas e objeções são exemplos de homologação.",
+ "modelos": [
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "E-JT 3.5",
+   "resumo": "VUC leve elétrico, pode ser dirigido com CNH B.",
+   "specs": [
+    [
+     "PBT",
+     "3.495 kg"
+    ],
+    [
+     "Carga útil",
+     "1.695 kg"
+    ],
+    [
+     "Motor",
+     "143 cv, 300 Nm"
+    ],
+    [
+     "Bateria",
+     "63,75 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "230 km (C-WTVC)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "8h30 AC, 1h15 DC (40 kW)"
+    ],
+    [
+     "Velocidade máxima",
+     "90 km/h"
+    ],
+    [
+     "Comprimento / entre-eixos",
+     "5.300 / 3.100 mm"
+    ],
+    [
+     "Baú",
+     "8 a 15 m³"
+    ]
+   ],
+   "usos": "Entrega urbana, e-commerce, bebidas e perecíveis em rota curta com retorno à base.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/caminhoes/e-jt35/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejt35.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "iEV1200T",
+   "resumo": "Urbano elétrico de 7,5 t.",
+   "specs": [
+    [
+     "PBT",
+     "7.500 kg"
+    ],
+    [
+     "Carga útil (sem carroceria)",
+     "4.150 kg"
+    ],
+    [
+     "Motor",
+     "177 cv, 1.200 Nm"
+    ],
+    [
+     "Bateria",
+     "97 kWh LFP (Guoxuan)"
+    ],
+    [
+     "Autonomia",
+     "200 km (NEDC)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "13 h AC, 1 h DC (50 kW)"
+    ],
+    [
+     "Entre-eixos",
+     "3.365 mm"
+    ]
+   ],
+   "usos": "Distribuição urbana com peso intermediário.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/caminhoes/iev1200t/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/iev1200t.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "E-JT 9.5 ER",
+   "resumo": "Versão nova (anunciada em novembro de 2026), com motor no eixo.",
+   "specs": [
+    [
+     "PBT",
+     "9.500 kg"
+    ],
+    [
+     "Carga útil (chassi)",
+     "6.510 kg (outra fonte: 6.150 kg)"
+    ],
+    [
+     "Bateria",
+     "100,46 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "cerca de 200 km em PBT"
+    ],
+    [
+     "Recarga",
+     "CCS2: 11 kW AC, 75 kW DC"
+    ],
+    [
+     "Tempo de 20 a 100%",
+     "cerca de 7 h AC, 1 h DC"
+    ],
+    [
+     "Preço noticiado",
+     "R$ 469.900, pré-venda jan/2027"
+    ],
+    [
+     "Garantia",
+     "bateria 8 anos, demais 3 anos"
+    ]
+   ],
+   "usos": "Distribuição urbana e metropolitana com rota previsível.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.cargapesada.com.br/jac-motors-lanca-caminhao-eletrico-com-maior-capacidade-de-carga/",
+    "https://portalfreteoficina.com.br/jac-ejt-9-5-er-eletrico-chega-com-carga-util-de-65-t/",
+    "https://www.autoindustria.com.br/2026/11/04/jac-motors-mais-caminhoes-eletricos-menos-automoveis/"
+   ],
+   "conf": "Média (imprensa, fora do site lido)"
+  },
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "E-JT 9.5",
+   "resumo": "Leve elétrico de 9,5 t, versão publicada no site.",
+   "specs": [
+    [
+     "PBT",
+     "9.500 kg"
+    ],
+    [
+     "Carga útil (sem carroceria)",
+     "6.170 kg"
+    ],
+    [
+     "Motor",
+     "235 cv, 1.050 Nm"
+    ],
+    [
+     "Bateria",
+     "89 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "200 km (NEDC)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "11 h AC, 50 min DC (50 kW)"
+    ],
+    [
+     "Velocidade máxima",
+     "90 km/h"
+    ],
+    [
+     "Entre-eixos",
+     "3.365 mm"
+    ]
+   ],
+   "usos": "Distribuição urbana.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/caminhoes/e-jt95/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejt95.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "E-JT 12.5",
+   "resumo": "Médio elétrico para operação urbana.",
+   "specs": [
+    [
+     "PBT",
+     "12.500 kg"
+    ],
+    [
+     "Carga útil (sem carroceria)",
+     "8.630 kg"
+    ],
+    [
+     "Motor",
+     "235 cv, 1.050 Nm"
+    ],
+    [
+     "Bateria",
+     "89 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "150 km com carga (NEDC)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "11 h AC, 50 min DC (50 kW)"
+    ],
+    [
+     "Tração",
+     "6x2"
+    ],
+    [
+     "Entre-eixos",
+     "3.365 + 1.000 mm"
+    ]
+   ],
+   "usos": "Coleta e distribuição em rota fixa e curta.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/caminhoes/e-jt125/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejt125.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Caminhões elétricos",
+   "nome": "E-JT 18",
+   "resumo": "Pesado elétrico, versões urbana e rodoviária.",
+   "specs": [
+    [
+     "PBT",
+     "16.000 kg homologado (18.000 técnico)"
+    ],
+    [
+     "Carga útil (sem carroceria)",
+     "11.150 kg"
+    ],
+    [
+     "Motor",
+     "248 cv, 1.000 Nm, 6 marchas"
+    ],
+    [
+     "Bateria",
+     "282 kWh rodoviária, 141 kWh urbana"
+    ],
+    [
+     "Autonomia",
+     "300 a 500 km (NEDC)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "2h30 DC (90 kW)"
+    ],
+    [
+     "Tração",
+     "4x2, CMT 17.000 kg"
+    ],
+    [
+     "Comprimento / entre-eixos",
+     "8.725 / 5.000 mm"
+    ]
+   ],
+   "usos": "Rotas dedicadas de maior peso com recarga programada.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/caminhoes/e-jt18/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejt18.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Caminhões diesel",
+   "nome": "N 9.170",
+   "resumo": "Leve diesel 4x2, Euro 6 (Proconve P8).",
+   "specs": [
+    [
+     "PBT",
+     "9.500 kg homologado (9.700 técnico)"
+    ],
+    [
+     "Carga útil + carroceria",
+     "6.375 kg (EE 3.845) / 6.286 kg (EE 4.475)"
+    ],
+    [
+     "Motor",
+     "Cummins B4.0, 170 cv, 600 Nm"
+    ],
+    [
+     "Câmbio",
+     "Eaton ESO 6106A, manual, 6 marchas"
+    ],
+    [
+     "Tração",
+     "4x2"
+    ],
+    [
+     "Entre-eixos",
+     "3.845 ou 4.475 mm"
+    ],
+    [
+     "Freios",
+     "a ar, disco dianteiro e tambor traseiro, ABS, ESC, Hill Holder"
+    ],
+    [
+     "Tanque / ARLA",
+     "200 L / 18 L"
+    ],
+    [
+     "PBTC",
+     "12.000 kg"
+    ],
+    [
+     "Garantia",
+     "veículo 2 anos (até 200.000 km); trem de força 3 anos sem limite de km"
+    ]
+   ],
+   "usos": "Distribuição urbana e regional, baú e carroceria aberta.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://jac-caminhoes.com.br/caminhoes/n-9-170/",
+    "https://jac-caminhoes.com.br/wp-content/uploads/2026/01/1010.3-JAC-CAMINHOES-Ficha-tecnica_N_9.170.pdf",
+    "https://jac-caminhoes.com.br/garantia/"
+   ],
+   "conf": "Alta (ficha oficial JAC Caminhões)"
+  },
+  {
+   "cat": "Caminhões diesel",
+   "nome": "N 13.210",
+   "resumo": "Médio diesel 4x2 com câmbio automatizado.",
+   "specs": [
+    [
+     "PBT",
+     "12.080 kg homologado (12.500 técnico)"
+    ],
+    [
+     "Carga útil + carroceria",
+     "7.835 kg (EE 4.200) / 7.635 kg (EE 4.700)"
+    ],
+    [
+     "Motor",
+     "Cummins B4.5, 210 cv, 760 Nm"
+    ],
+    [
+     "Câmbio",
+     "Fast Gear automatizado, 8 marchas"
+    ],
+    [
+     "Tração",
+     "4x2"
+    ],
+    [
+     "Entre-eixos",
+     "4.200 ou 4.700 mm"
+    ],
+    [
+     "Freios",
+     "a ar, tambor, ABS, ESC, Hill Holder"
+    ],
+    [
+     "Tanque / ARLA",
+     "200 L / 18 L"
+    ],
+    [
+     "PBTC",
+     "14.000 kg"
+    ],
+    [
+     "Garantia",
+     "veículo 2 anos (até 200.000 km); trem de força 3 anos sem limite de km"
+    ]
+   ],
+   "usos": "Distribuição regional e carga seca ou refrigerada.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://jac-caminhoes.com.br/caminhoes/n-13-210/",
+    "https://jac-caminhoes.com.br/wp-content/uploads/2026/01/1010.3-JAC-CAMINHOES-Ficha-tecnica_N_13.210.pdf",
+    "https://jac-caminhoes.com.br/garantia/"
+   ],
+   "conf": "Alta (ficha oficial JAC Caminhões)"
+  },
+  {
+   "cat": "Caminhões diesel",
+   "nome": "A 18.290",
+   "resumo": "Pesado diesel 4x2 com cabine leito.",
+   "specs": [
+    [
+     "PBT",
+     "16.000 kg homologado (18.000 técnico)"
+    ],
+    [
+     "Carga útil + carroceria",
+     "EE 4.700: 9.560 kg legal (11.560 técnico); EE 5.300: 9.360 kg (11.360)"
+    ],
+    [
+     "Motor",
+     "Cummins D6.7, 290 cv, 1.110 Nm"
+    ],
+    [
+     "Câmbio",
+     "ZF 9AS1517TO automatizado, 9 marchas"
+    ],
+    [
+     "Tração",
+     "4x2"
+    ],
+    [
+     "Entre-eixos",
+     "4.700 ou 5.300 mm"
+    ],
+    [
+     "Cabine",
+     "leito"
+    ],
+    [
+     "Freio auxiliar",
+     "freio de cabeçote e borboleta"
+    ],
+    [
+     "Tanque",
+     "400 L (440 + 200 L opcional)"
+    ],
+    [
+     "PBTC",
+     "35.000 kg"
+    ],
+    [
+     "Garantia",
+     "veículo 2 anos (até 200.000 km); trem de força 3 anos sem limite de km"
+    ]
+   ],
+   "usos": "Transferência regional, baú longo, sider.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://jac-caminhoes.com.br/caminhoes/a-18-290/",
+    "https://jac-caminhoes.com.br/wp-content/uploads/2026/08/1010.3-JAC-CAMINHOES-Ficha-tecnica_A_18.290.pdf",
+    "https://jac-caminhoes.com.br/garantia/"
+   ],
+   "conf": "Alta (ficha oficial JAC Caminhões)"
+  },
+  {
+   "cat": "Caminhões diesel",
+   "nome": "A 25.290",
+   "resumo": "Pesado diesel 6x2 com cabine leito.",
+   "specs": [
+    [
+     "PBT",
+     "23.000 kg homologado"
+    ],
+    [
+     "Capacidade técnica",
+     "25.000 kg na ficha, 26.500 kg na página"
+    ],
+    [
+     "Carga útil + carroceria",
+     "15.060 kg (EE 4.700) / 14.860 kg (EE 5.300)"
+    ],
+    [
+     "Motor",
+     "Cummins D6.7, 290 cv, 1.110 Nm"
+    ],
+    [
+     "Câmbio",
+     "ZF 9AS1517TO automatizado, 9 marchas"
+    ],
+    [
+     "Tração",
+     "6x2, terceiro eixo com suspensor"
+    ],
+    [
+     "Entre-eixos",
+     "4.700 ou 5.300 mm, + 1.224 mm"
+    ],
+    [
+     "Cabine",
+     "leito"
+    ],
+    [
+     "Tanque",
+     "400 L (440 + 200 L opcional)"
+    ],
+    [
+     "PBTC",
+     "35.000 kg"
+    ],
+    [
+     "Garantia",
+     "veículo 2 anos (até 200.000 km); trem de força 3 anos sem limite de km"
+    ]
+   ],
+   "usos": "Carga de maior volume e peso em rodovia regional.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://jac-caminhoes.com.br/caminhoes/a-25-290/",
+    "https://jac-caminhoes.com.br/wp-content/uploads/2026/01/1010.3-JAC-CAMINHOES-Ficha-tecnica_A_25.290.pdf",
+    "https://jac-caminhoes.com.br/garantia/"
+   ],
+   "conf": "Alta (ficha oficial JAC Caminhões)"
+  },
+  {
+   "cat": "Vans elétricas",
+   "nome": "E-JV5.5",
+   "resumo": "Furgão elétrico compacto.",
+   "specs": [
+    [
+     "PBT",
+     "2.928 kg"
+    ],
+    [
+     "Carga útil",
+     "1.020 kg"
+    ],
+    [
+     "Volume",
+     "5,5 m³"
+    ],
+    [
+     "Motor",
+     "204 cv, 295 Nm"
+    ],
+    [
+     "Bateria",
+     "50,23 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "260 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "6h45 AC, 1 h DC"
+    ],
+    [
+     "Comprimento / entre-eixos",
+     "5.115 / 3.080 mm"
+    ],
+    [
+     "Preço no site",
+     "a partir de R$ 344.900"
+    ]
+   ],
+   "usos": "Última milha, serviços técnicos, entregas em área central.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-jv55/",
+    "https://www.jacmotors.com.br/wp-content/uploads/2026/10/Ficha-Tecnica-Frotas-EJV5-5-out-26.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Vans elétricas",
+   "nome": "E-JV12",
+   "resumo": "Furgão elétrico grande.",
+   "specs": [
+    [
+     "PBT",
+     "3.450 kg"
+    ],
+    [
+     "Carga útil",
+     "850 kg"
+    ],
+    [
+     "Volume",
+     "12 m³"
+    ],
+    [
+     "Motor",
+     "150 cv, 950 Nm"
+    ],
+    [
+     "Bateria",
+     "77,28 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "220 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "10h20 AC, 1h15 DC"
+    ],
+    [
+     "Comprimento / altura",
+     "5.990 / 2.647 mm"
+    ]
+   ],
+   "usos": "Carga volumosa e leve: e-commerce, moda, autopeças.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-jv12/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejv12.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Vans elétricas",
+   "nome": "E-JV12 VIP",
+   "resumo": "Van elétrica de passageiros, 15 + condutor.",
+   "specs": [
+    [
+     "Lotação",
+     "15 passageiros + condutor"
+    ],
+    [
+     "PBT",
+     "4.200 kg"
+    ],
+    [
+     "Motor",
+     "150 cv, 950 Nm"
+    ],
+    [
+     "Bateria",
+     "77,28 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "220 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "9h30 AC, 1h15 DC"
+    ]
+   ],
+   "usos": "Fretamento, transporte corporativo, traslado.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-jv12-vip/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejv12vip.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Vans elétricas",
+   "nome": "E-JV7L",
+   "resumo": "Van executiva elétrica, 6 + motorista.",
+   "specs": [
+    [
+     "Lotação",
+     "6 passageiros + motorista"
+    ],
+    [
+     "Porta-malas",
+     "1.980 L"
+    ],
+    [
+     "Motor",
+     "204 cv, 295 Nm"
+    ],
+    [
+     "Bateria",
+     "50,23 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "260 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "6h45 AC, 1 h DC"
+    ],
+    [
+     "PBT",
+     "2.928 kg"
+    ]
+   ],
+   "usos": "Transporte executivo, hotéis, traslado de aeroporto.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-jv7l/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejv7l.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Vans elétricas",
+   "nome": "E-JVCC (chassi-cabine)",
+   "resumo": "Chassi-cabine elétrico para baú ou carga seca.",
+   "specs": [
+    [
+     "PBT",
+     "3.500 kg (CC Plus 4.200 kg)"
+    ],
+    [
+     "Carga útil",
+     "1.350 kg"
+    ],
+    [
+     "Motor",
+     "150 cv, 950 Nm"
+    ],
+    [
+     "Bateria",
+     "77,28 kWh LFP (CATL)"
+    ],
+    [
+     "Autonomia",
+     "240 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "10h20 AC, 1h15 DC"
+    ],
+    [
+     "Entre-eixos",
+     "3.570 mm"
+    ]
+   ],
+   "usos": "Baú urbano, carga seca, serviços com implemento.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-jvcc/",
+    "https://www.jacmotors.com.br/wp-content/uploads/2026/09/ejvcc.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Utilitários",
+   "nome": "E-JS1 City Cargo",
+   "resumo": "Microfurgão elétrico.",
+   "specs": [
+    [
+     "PBT",
+     "1.550 kg"
+    ],
+    [
+     "Carga (PBT menos ordem de marcha)",
+     "370 kg, inclui ocupantes"
+    ],
+    [
+     "Porta-malas",
+     "1.200 L"
+    ],
+    [
+     "Motor",
+     "62 cv, 150 Nm"
+    ],
+    [
+     "Bateria",
+     "31,4 kWh LFP (Guoxuan)"
+    ],
+    [
+     "Autonomia",
+     "181 km (Inmetro)"
+    ],
+    [
+     "Recarga 20 a 100%",
+     "cerca de 10 h portátil, 1h10 DC com adaptador"
+    ],
+    [
+     "Conector",
+     "GB/T (chinês)"
+    ]
+   ],
+   "usos": "Serviços urbanos, assistência técnica, entrega de pequenos volumes.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/vans/e-js1-city-cargo/",
+    "https://www.jacmotors.com.br/fichas-tecnicas/ejs1citycargo.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  },
+  {
+   "cat": "Utilitários",
+   "nome": "Hunter (picape diesel)",
+   "resumo": "Picape média 2.0 turbodiesel, versões 4Work, HD e HDX.",
+   "specs": [
+    [
+     "Motor",
+     "2.0 turbodiesel, 191 cv, 460 Nm"
+    ],
+    [
+     "Câmbio",
+     "ZF automático, 8 marchas (há versão 4Work manual)"
+    ],
+    [
+     "Tração",
+     "4x4 com reduzida e bloqueio"
+    ],
+    [
+     "Carga útil",
+     "1.400 kg (4Work: 1.460 kg)"
+    ],
+    [
+     "Reboque",
+     "1.800 kg com freio, 750 kg sem freio"
+    ],
+    [
+     "PBT",
+     "3.450 kg"
+    ],
+    [
+     "Caçamba (C x L x A)",
+     "1.520 x 1.590 x 470 mm"
+    ],
+    [
+     "Tanque",
+     "80 L"
+    ],
+    [
+     "Garantia",
+     "8 anos (conferir condições)"
+    ]
+   ],
+   "usos": "Agro, mineração, construção, equipes de campo.",
+   "args": [
+    "Exemplo de argumento para homologação.",
+    "Segundo exemplo de argumento."
+   ],
+   "perguntas": [
+    "Exemplo de pergunta ao cliente?"
+   ],
+   "objecoes": [
+    [
+     "Exemplo de objeção.",
+     "Exemplo de resposta."
+    ]
+   ],
+   "atencao": [
+    "Exemplo de ponto de atenção."
+   ],
+   "fontes": [
+    "https://www.jacmotors.com.br/picapes/hunter/",
+    "https://www.jacmotors.com.br/picapes/hunter-4work/",
+    "https://www.jacmotors.com.br/wp-content/uploads/2026/02/Ficha-Tecnica-Catalogo-Hunter-HD-4X4-AT-2.0CTI-Diesel.pdf"
+   ],
+   "conf": "Alta (ficha oficial JAC)"
+  }
+ ]
+}

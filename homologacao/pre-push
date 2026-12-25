@@ -1,0 +1,5 @@
+#!/bin/sh
+# Roda a trava antes de cada envio. Com a base real na máquina, compara também os nomes reais.
+P=${PYTHON:-python3}
+if [ -f saida/inteligencia_jac.html ]; then exec "$P" -m homologacao.seguranca --sem-site --reais saida/inteligencia_jac.html; fi
+exec "$P" -m homologacao.seguranca --sem-site
