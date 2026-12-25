@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 5.3.0 (25/12/2026)
+- Cliente 360: tela de busca por nome ou CNPJ e ficha única com nota explicada, próxima compra estimada, responsável, relacionamento, compras, proposta e cadastro.
+- Situação comercial calculada pelos registros: sem contato, contatado, visitado, proposta em aberto, ganho ou perdido.
+- Órgão público mostra na ficha os próprios editais abertos, ligados pelo CNPJ.
+- Visitas e compras na mesma linha do tempo.
+- A nota do cliente é a mesma em qualquer Linha JAC: o filtro escolhe quem aparece, a oferta e as unidades.
+- Queda de rede não faz mais um registro gravado parecer falha.
+- Arquivo de áreas parcial mantém o vendedor das cidades que não estão nele. O painel em arquivo lê CSV do Excel em português.
+
 ## 5.2.0 (25/12/2026)
 - Trava de qualidade na carga: planilha com erro é recusada, com todos os motivos de uma vez e sem alterar a base atual.
 - Avisos da última carga na tela Governança.

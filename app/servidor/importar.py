@@ -84,6 +84,11 @@ def contar_alvos(dados):
     return base, alvos
 
 
+def cidades_de_rua(dados, base, alvos):
+    return {a["cidade"] for a in alvos if a["cidade"] in dados["area"]
+            and regras.segmento(a["tipo"], base.info(a["k"]), a["unidades"], a["nome"]) == "rua"}
+
+
 def gravar(motor, dados, forcar: bool = False, dividir: bool = False, areas: dict | None = None) -> int:
     base, alvos = contar_alvos(dados)
     if not forcar:
@@ -118,7 +123,7 @@ def gravar(motor, dados, forcar: bool = False, dividir: bool = False, areas: dic
 
 
 def ler_areas(g, motor, arquivo: str, da_carga):
-    """Divisão de áreas conferida antes de gravar a carga: {cidade: vendedor}. da_carga: cidades da área com registro."""
+    """Divisão de áreas conferida antes de gravar a carga: {cidade: vendedor}. da_carga: cidades da área com cliente de rua."""
     nome, U = Path(arquivo).name, banco.usuarios
     if not Path(arquivo).is_file():
         raise ValueError(f"Carga rejeitada: {nome}: arquivo de áreas não encontrado")
@@ -131,16 +136,19 @@ def ler_areas(g, motor, arquivo: str, da_carga):
         raise ValueError(f"Carga rejeitada: {nome}: há cidade repetida; deixe uma linha por cidade")
     da_carga = {g.chave_mun(m) for m in da_carga}
     if not areas.keys() & da_carga:
-        raise ValueError(f"Carga rejeitada: {nome}: nenhuma cidade do arquivo está na área com registro na planilha")
+        raise ValueError(f"Carga rejeitada: {nome}: nenhuma cidade do arquivo tem cliente de rua na área")
     if motor:
         with motor.connect() as c:
-            vend = {g.chave_mun(n) for n in c.scalars(select(U.c.nome).where(U.c.papel == "vendedor", U.c.carteira == "rua", U.c.ativo))}
+            nomes = [g.chave_mun(n) for n in c.scalars(select(U.c.nome).where(U.c.papel == "vendedor", U.c.carteira == "rua", U.c.ativo))]
+        vend = set(nomes)
         if not vend:
             raise ValueError(f"Carga rejeitada: {nome}: cadastre os vendedores antes de informar a divisão de áreas")
+        if any(nomes.count(v) > 1 for v in areas.values()):
+            raise ValueError(f"Carga rejeitada: {nome}: há dois vendedores ativos com o mesmo nome; diferencie os nomes antes de dividir")
         if (q := sum(v not in vend for v in areas.values())):
             raise ValueError(f"Carga rejeitada: {nome}: {q} cidades com vendedor que não é usuário ativo da carteira de rua")
-    if q := len(da_carga - areas.keys()):
-        print(f"Aviso: {q} cidades da área ficaram sem vendedor no arquivo {nome}.")
+    if q := len(areas.keys() - da_carga):
+        print(f"Aviso: {q} cidades do arquivo {nome} não têm cliente de rua na área e foram ignoradas.")
     return areas
 
 
@@ -163,8 +171,13 @@ def _dividir(c, areas: dict | None):
         chave = gerador().chave_mun
         por_nome = {chave(n): i for i, n in vend}
         mapa = {m: por_nome.get(v) for m, v in areas.items()}
-        c.execute(delete(T))
-        c.execute(insert(T), [{"cidade": x[0], "vendedor_id": mapa.get(chave(x[0]))} for x in cidades])
+        for cidade, *_ in cidades:  # quem não está no arquivo continua com o vendedor atual
+            if chave(cidade) in mapa:
+                c.execute(delete(T).where(T.c.cidade == cidade))
+                c.execute(insert(T).values(cidade=cidade, vendedor_id=mapa[chave(cidade)]))
+        com_dono = set(c.scalars(select(T.c.cidade).where(T.c.vendedor_id.in_([i for i, _ in vend]))))
+        if q := sum(x[0] not in com_dono for x in cidades):
+            print(f"Aviso: {q} cidades da área ficaram sem vendedor. Atribua na tela Áreas.")
         return
     ja = set(c.scalars(select(T.c.cidade)))
     carga = {i: 0 for i, _ in vend}
@@ -187,18 +200,19 @@ def main():
     try:
         g, dados = ler(a.planilhas, Path(a.cache))
         validar(g, dados)
-        _, alvos = contar_alvos(dados)
+        base, alvos = contar_alvos(dados)
+        rua = cidades_de_rua(dados, base, alvos)
         if a.conferir:
             motor = banco.existente()
             if a.areas:
-                ler_areas(g, motor, a.areas, dados["area"])
+                ler_areas(g, motor, a.areas, rua)
             comparada = motor is not None and not a.forcar and comparar(motor, dados["meta"], len(alvos))
             print(f"Planilha aprovada: {dados['meta']['total']} registros até {dados['meta']['ref']}. Nada foi gravado. "
                   + ("Comparada com a carga atual." if comparada else "A comparação com a carga atual foi dispensada por --forcar."
                      if motor is not None and a.forcar else "Ainda sem carga anterior para comparar."))
             return
         motor = banco.conectar()
-        areas = ler_areas(g, motor, a.areas, dados["area"]) if a.areas else None
+        areas = ler_areas(g, motor, a.areas, rua) if a.areas else None
         n = gravar(motor, dados, a.forcar, dividir=True, areas=areas)
     except ValueError as e:
         # só as recusas desta importação têm texto seguro para mostrar

@@ -23,7 +23,7 @@ jobs:
           - {nome: regressao, arquivos: test_command_center test_segmentacao test_achados test_replicacao}
           - {nome: redteam, arquivos: test_redteam2 test_redteam3}
           - {nome: homologacao, arquivos: test_homologacao}
-          - {nome: servidor, arquivos: test_api test_atualizacao test_carteiras test_licitacoes test_painel test_paridade test_qualidade}
+          - {nome: servidor, arquivos: test_api test_atualizacao test_carteiras test_licitacoes test_painel test_paridade test_qualidade test_cliente360}
     name: testes (${{ matrix.nome }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -63,7 +63,9 @@
         if (corpo.segmento === atual) erro(422, 'O cliente já está neste segmento.')
         e.correcoes.push({ raiz, segmento: corpo.segmento, motivo: corpo.motivo.trim(), quando: agora(), autor: eu.nome }); salvar(); return {}
       }
-      return { historico: doCliente(e.atividades, raiz) }
+      const c = minha.get(raiz), novo = c.segmento === 'rua' && c.cidade in e.territorio ? e.territorio[c.cidade] : undefined
+      const v = novo && B.territorio && B.territorio.vendedores.find((x) => x.id === novo)
+      return { historico: doCliente(e.atividades, raiz), responsavel: novo === undefined || !B.territorio ? c.responsavel : v ? v.nome : null }
     }
     return erro(404, 'Esta função depende do servidor e não existe na homologação.')
   }

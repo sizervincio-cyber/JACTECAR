@@ -125,7 +125,8 @@ def editais():
     s, saida = random.Random(7), []
     for i, v in enumerate(list(cidades().values())[:14]):
         ele = i % 6 == 2
-        saida.append({"orgao": f"PREFEITURA SIMULADA {i + 1:02d}", "municipio": v["municipio"],
+        n = CLIENTES + i + 1  # a prefeitura desta cidade em base(): o edital aparece na ficha dela
+        saida.append({"orgao": f"PREFEITURA SIMULADA {n:04d}", "raiz": f"{90000000 + n:08d}", "municipio": v["municipio"],
                       "objeto": f"[EDITAL SIMULADO] {'Aquisição de van elétrica' if ele else 'Aquisição de caminhão leve com carroceria' if i % 3 else 'Locação de caminhão'} para a prefeitura",
                       "tipo": "Compra" if ele or i % 3 else "Locação", "eletrico": ele, "encerra": f"2099-{i % 12 + 1:02d}-{s.randint(1, 28):02d}T09:00:00",
                       "valor": 1000.0 * s.randint(180, 900), "modalidade": "Pregão - Eletrônico", "link": "https://pncp.gov.br/app/editais"})

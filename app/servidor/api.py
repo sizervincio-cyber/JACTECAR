@@ -42,6 +42,15 @@ class Atribuicao(BaseModel):
     vendedor_id: int | None
 
 
+def responsavel(c, cliente):
+    """Quem atende: na rua, o vendedor da cidade; nas carteiras especiais, o vendedor da carteira."""
+    U, T = banco.usuarios, banco.territorio
+    q = select(U.c.nome).where(U.c.papel == "vendedor", U.c.ativo, U.c.carteira == cliente["segmento"]).order_by(U.c.id)
+    if cliente["segmento"] == "rua":
+        q = q.join(T, T.c.vendedor_id == U.c.id).where(T.c.cidade == cliente["cidade"])
+    return ", ".join(c.scalars(q)) or None
+
+
 def criar_app(motor=None):
     motor = motor or banco.conectar()
     licitacoes = atualizacao.Atualizador(RAIZ / "saida" / "licitacoes.json")
@@ -163,9 +172,10 @@ def criar_app(motor=None):
             x = cliente_de(c, u, raiz)
             hist = c.execute(select(A.c.tipo, A.c.motivo, A.c.nota, A.c.quando, U.c.nome.label("autor"))
                              .join(U, U.c.id == A.c.usuario_id).where(A.c.raiz == raiz).order_by(A.c.id.desc())).mappings().all()
+            dono = responsavel(c, x)
             c.execute(insert(banco.acessos).values(usuario_id=u["id"], acao="abriu dossiê", alvo=raiz))
         ofertas = {o for o in [x["oferta"], *[f["oferta"] for f in x["frota"]]] if o}
-        return {**resumo(x), "cadastro": x["cadastro"], "frota": x["frota"], "historico": [dict(h) for h in hist],
+        return {**resumo(x), "cadastro": x["cadastro"], "frota": x["frota"], "historico": [dict(h) for h in hist], "responsavel": dono,
                 "fichas": {o: fichas.get({"E-JV (van)": "E-JV5.5"}.get(o, o)) for o in ofertas}}
 
     @app.post("/api/clientes/{raiz}/atividades")

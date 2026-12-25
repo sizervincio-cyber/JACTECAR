@@ -85,7 +85,7 @@ def coletar(ate, uf="MG", abrir=urllib.request.urlopen, pausa=0.5, tentativas=4)
                 if not tipo or unidade.get("ufSigla") != uf:
                     continue
                 editais[c.get("numeroControlePNCP")] = {
-                    "orgao": orgao.get("razaoSocial"), "municipio": unidade.get("municipioNome"), "objeto": c.get("objetoCompra"),
+                    "orgao": orgao.get("razaoSocial"), "raiz": (orgao.get("cnpj") or "")[:8], "municipio": unidade.get("municipioNome"), "objeto": c.get("objetoCompra"),
                     "tipo": tipo, "eletrico": bool(re.search(r"\bELETRIC[OA]S?\b", ELETRICO_PARTE.sub(" ", _sem_acento(c.get("objetoCompra"))))),
                     "encerra": c.get("dataEncerramentoProposta"), "valor": c.get("valorTotalEstimado"), "modalidade": c.get("modalidadeNome"),
                     "link": f"https://pncp.gov.br/app/editais/{orgao.get('cnpj')}/{c.get('anoCompra')}/{c.get('sequencialCompra')}"}

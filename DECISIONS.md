@@ -2,6 +2,8 @@
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 25/12/2026 | Cliente 360 substitui o dossiê, em vez de virar tela paralela | Uma ficha só: ninguém compara dois lugares |
+| 25/12/2026 | Nota da ficha ignora os filtros da tela | A mesma empresa não pode ter duas notas |
 | 25/12/2026 | Data em texto recusa a planilha | Converter pode trocar dia e mês sem ninguém notar |
 | 25/12/2026 | `--forcar` não ignora erro da planilha | Ele só aceita carga menor ou mais antiga |
 | 25/12/2026 | Homologação usa dados sintéticos, não anonimizados | Data, cidade e modelo de uma compra real permitem reconhecer o comprador |

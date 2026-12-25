@@ -92,7 +92,8 @@ def construir():
             with motor.connect() as cx:
                 linhas = cx.execute(select(C.raiz, C.nome, C.cidade, C.score, C.faixa, C.acao, C.oferta, C.unidades, C.ciclo, C.segmento)
                                     .where(C.na_carga, C.na_area, C.raiz.in_(raizes)).order_by(C.score.desc(), C.unidades.desc())).mappings().all()
-            mock = {"usuario": {"nome": nome, "papel": papel}, "clientes": [dict(x) for x in linhas],
+                linhas = [{**x, "responsavel": api.responsavel(cx, x)} for x in linhas]
+            mock = {"usuario": {"nome": nome, "papel": papel}, "clientes": linhas,
                     "segmentos": d["segCli"], "territorio": c.get("/api/territorio").json() if papel != "vendedor" else None}
             (SITE / f"{pag}.html").write_text(pagina(html, v, pag, mock), encoding="utf-8")
         motor.dispose()

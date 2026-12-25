@@ -16,3 +16,4 @@ button.sis-primario{background:var(--ac);color:var(--on);font-weight:600}
 .sis-registro form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
 .sis-registro label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
 .sis-registro select,.sis-registro input{min-height:44px;width:100%}.sis-largo{grid-column:1/-1}
+.sis-situacao{margin:0 0 10px}.d360-lista .sis-feito{border-left-color:var(--ac)}#d360-rel .sis-primario:disabled{opacity:.6}

@@ -7,9 +7,10 @@ Grafo de tarefas: só comece uma tarefa quando todas as de "Depende de" estivere
 | H1 | Site de homologação com dados simulados | | suíte e trava passam numa cópia limpa | feito |
 | H2 | Publicação automática no GitHub Pages | H1 | URL abre com o commit atual | feito |
 | Q1 | Trava de qualidade na carga | | carga ruim é recusada com motivo | feito |
-| Q1b | Arquivo de áreas (`--areas`): manter o vendedor das cidades fora do arquivo, comparar só com cidades que têm cliente de rua, ler cp1252 no painel em arquivo | Q1 | importar com áreas parciais não deixa cidade sem dono; não usar `--areas` com dados reais antes disso | a fazer |
+| Q1b | Arquivo de áreas (`--areas`): manter o vendedor das cidades fora do arquivo, comparar só com cidades que têm cliente de rua, ler cp1252 no painel em arquivo | Q1 | importar com áreas parciais não deixa cidade sem dono | feito |
 | Q2 | Linhagem do número na tela | Q1 | cada KPI mostra fonte e data | a fazer |
-| C1 | Cliente 360 | Q1 | ficha única testada por perfil | a fazer |
+| C1 | Cliente 360 | Q1 | ficha única testada por perfil | feito |
+| C1b | Registro com identificador único | C1 | resposta perdida na rede não duplica a visita ao tentar de novo | a fazer |
 | O1 | Tela de usuários e troca de senha | | teste de permissão por papel | a fazer |
 | O2 | Agenda com data e metas | O1 | visita futura aparece no dia | a fazer |
 | O3 | Filtros com mais de uma opção | | filtros salvos na URL | a fazer |

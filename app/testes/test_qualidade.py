@@ -385,6 +385,49 @@ def test_areas_avisa_cidade_sem_dono_e_aceita_csv_do_excel(com_vendedor):
     assert cargas == 1 and "1 cidades da área ficaram sem vendedor" in texto, texto
 
 
+def donos():
+    from sqlalchemy import select
+
+    from app.servidor import banco
+    T, U = banco.territorio, banco.usuarios
+    with banco.conectar().connect() as c:
+        return dict(c.execute(select(T.c.cidade, U.c.nome).join(U, U.c.id == T.c.vendedor_id)).all())
+
+
+def test_areas_parciais_mantem_o_vendedor_das_outras_cidades(com_vendedor, carga_real):
+    from app.servidor import banco, usuarios
+    usuarios.criar(banco.conectar(), "beto", "vendedor", "Beto", "senha-do-beto")
+    d = detalhada()
+    d.loc[:59, "MUNICIPIO"] = "CONTAGEM"
+    com_vendedor("BELO HORIZONTE;Ana\nCONTAGEM;Ana\n", d)
+    texto, _ = com_vendedor("CONTAGEM;Beto\n", d)
+    assert donos() == {"BELO HORIZONTE": "Ana", "CONTAGEM": "Beto"} and "sem vendedor" not in texto, texto
+
+
+def test_areas_so_com_cidade_sem_cliente_de_rua_e_recusada(com_vendedor, carga_real):
+    d = detalhada()
+    d.loc[:9, "MUNICIPIO"] = "CONTAGEM"
+    d.loc[:9, "C_TIPOCNPJPROPRIETARIO"] = "FISICA"
+    carga_real(d)
+    texto, cargas = com_vendedor("CONTAGEM;Ana\n", d)
+    assert cargas == 1 and "nenhuma cidade" in texto and donos() == {"BELO HORIZONTE": "Ana"}, texto
+    texto, cargas = com_vendedor("CONTAGEM;Ana\nBELO HORIZONTE;Ana\n", d)
+    assert cargas == 2 and "1 cidades do arquivo" in texto, texto
+
+
+def test_painel_em_arquivo_le_areas_do_excel(tmp_path):
+    from painel import gerar_painel as g
+    ar = tmp_path / "areas.csv"
+    ar.write_text("municipio;vendedor\nSÃO JOÃO DEL REI;Zoé\n", encoding="cp1252")
+    nomes, indices = g.areas(str(ar), ["SÃO JOÃO DEL REI", "OUTRA"])
+    assert [nomes[i] for i in indices] == ["Zoé", "Sem vendedor"]
+    ar.write_text("municipio;vendedor\nBELO HORIZONTE;Ana\nBelo Horizonte;Beto\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="repetida"):
+        g.areas(str(ar), ["BELO HORIZONTE"])
+    with pytest.raises(SystemExit, match="não encontrado"):
+        g.areas(str(tmp_path / "nada.csv"), [])
+
+
 def test_carga_fora_da_area_nao_quebra_nem_grava_pela_metade(com_vendedor, carga_real):
     d = detalhada()
     d["MUNICIPIO"] = "UBERLANDIA"
@@ -429,3 +472,21 @@ def test_painel_gerado_ja_traz_a_avaliacao():
         pytest.skip("painel não gerado")
     d = json.loads(PAINEL.read_text(encoding="utf-8").split("const D=", 1)[1].split(";\n", 1)[0])
     assert isinstance(d["meta"]["qualidade"]["avisos"], list)
+
+
+def test_areas_dono_inativo_conta_como_sem_vendedor_e_homonimo_e_recusado(com_vendedor):
+    from sqlalchemy import update
+
+    from app.servidor import banco, usuarios
+    m = banco.conectar()
+    usuarios.criar(m, "beto", "vendedor", "Beto", "senha-do-beto")
+    d = detalhada()
+    d.loc[:59, "MUNICIPIO"] = "CONTAGEM"
+    com_vendedor("BELO HORIZONTE;Ana\nCONTAGEM;Beto\n", d)
+    with m.begin() as c:
+        c.execute(update(banco.usuarios).where(banco.usuarios.c.nome == "Beto").values(ativo=False))
+    texto, _ = com_vendedor("BELO HORIZONTE;Ana\n", d)
+    assert "1 cidades da área ficaram sem vendedor" in texto, texto
+    usuarios.criar(m, "ana2", "vendedor", "ANÁ", "senha-da-ana2")
+    texto, cargas = com_vendedor("BELO HORIZONTE;Ana\n", d)
+    assert "mesmo nome" in texto and cargas == 2, texto

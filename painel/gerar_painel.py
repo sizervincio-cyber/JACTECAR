@@ -528,12 +528,14 @@ def montar(df: pd.DataFrame, cnpj_cache: dict[str, Any], ibge_cache: dict[str, A
 
 def areas(caminho: str, municipios: list[str]) -> tuple[list[str], list[int]]:
     """Liga cada município a um vendedor. Devolve (nomes, índice por município)."""
-    df = pd.read_csv(caminho, sep=";", dtype=str, encoding="utf-8-sig").rename(columns=str.lower)
+    df = abrir(caminho, qualidade.csv).rename(columns=str.lower)
     if not {"municipio", "vendedor"} <= set(df.columns):
         sys.exit("areas.csv precisa das colunas municipio;vendedor")
 
     df = df.dropna(subset=["municipio", "vendedor"])
     mapa = {chave_mun(m): limpa(v) for m, v in zip(df["municipio"], df["vendedor"]) if limpa(v)}
+    if len(mapa) < len(df):
+        sys.exit("areas.csv com cidade repetida ou vendedor em branco; deixe uma linha por cidade. Nada foi gerado.")
     if not mapa:
         sys.exit("areas.csv sem nenhum vendedor preenchido. Nada foi gerado.")
     sobra = set(mapa) - {chave_mun(m) for m in municipios}
